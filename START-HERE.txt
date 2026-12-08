@@ -1,0 +1,25 @@
+NILOY JHAN PORTFOLIO — START HERE
+
+This is the complete website folder. It contains all required pages, scripts, styles and your profile photograph.
+
+FOLDER STRUCTURE
+- index.html
+- about.html
+- projects.html
+- finance-business.html
+- research.html
+- cv.html
+- contact.html
+- README.md
+- START-HERE.txt
+- assets/
+    - styles.css
+    - script.js
+    - niloy-jhan-profile.png
+
+IMPORTANT
+1. Keep the assets folder beside the HTML files. Do not move its contents to the root.
+2. For GitHub upload, upload the contents of this folder so index.html is at the repository root.
+3. Do not upload an extra nested copy of this folder.
+4. Do not commit the earlier incomplete upload. Remove any duplicate root-level styles.css and script.js if present; use the versions inside assets/.
+5. Your CV and contact form are still provisional and should be updated before public launch.
