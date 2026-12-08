@@ -1,0 +1,218 @@
+
+media:
+  - name: images
+    label: Images
+    input: assets/uploads/images
+    output: /assets/uploads/images
+    extensions: [jpg, jpeg, png, webp, gif, svg]
+
+  - name: documents
+    label: Documents & Presentations
+    input: assets/uploads/documents
+    output: /assets/uploads/documents
+    extensions: [pdf, ppt, pptx, doc, docx, xls, xlsx, csv]
+
+content:
+  - name: home
+    label: Home
+    type: file
+    path: index.html
+
+  - name: about
+    label: About
+    type: file
+    path: about.html
+
+  - name: projects
+    label: Projects Page
+    type: file
+    path: projects.html
+
+  - name: finance-business
+    label: Finance & Business
+    type: file
+    path: finance-business.html
+
+  - name: research
+    label: Research Page
+    type: file
+    path: research.html
+
+  - name: cv
+    label: CV & Credentials
+    type: file
+    path: cv.html
+
+  - name: contact
+    label: Contact
+    type: file
+    path: contact.html
+
+  - name: articles
+    label: Articles & Publications
+    type: collection
+    path: content/articles
+    filename: "{year}-{month}-{day}-{primary}.md"
+    view:
+      primary: title
+      fields: [title, date, category, published]
+      default:
+        sort: date
+        order: desc
+      search: [title, category, tags]
+    fields:
+      - name: title
+        type: string
+        required: true
+      - name: date
+        type: date
+      - name: category
+        type: string
+      - name: summary
+        type: text
+      - name: cover
+        type: image
+        options:
+          media: images
+      - name: tags
+        type: string
+        list: true
+      - name: published
+        type: boolean
+        default: false
+      - name: body
+        type: rich-text
+        options:
+          media: images
+
+  - name: research-reports
+    label: Research & Analysis Reports
+    type: collection
+    path: content/research
+    filename: "{year}-{month}-{day}-{primary}.md"
+    view:
+      primary: title
+      fields: [title, date, category, published]
+      default:
+        sort: date
+        order: desc
+      search: [title, category]
+    fields:
+      - name: title
+        type: string
+        required: true
+      - name: date
+        type: date
+      - name: category
+        type: string
+      - name: summary
+        type: text
+      - name: cover
+        type: image
+        options:
+          media: images
+      - name: report_file
+        label: Report and supporting files
+        type: file
+        options:
+          media: documents
+          multiple: true
+      - name: published
+        type: boolean
+        default: false
+      - name: body
+        type: rich-text
+        options:
+          media: images
+
+  - name: case-studies
+    label: Business Case Studies
+    type: collection
+    path: content/case-studies
+    filename: "{year}-{month}-{day}-{primary}.md"
+    fields:
+      - name: title
+        type: string
+        required: true
+      - name: date
+        type: date
+      - name: industry
+        type: string
+      - name: summary
+        type: text
+      - name: cover
+        type: image
+        options:
+          media: images
+      - name: attachments
+        type: file
+        options:
+          media: documents
+          multiple: true
+      - name: published
+        type: boolean
+        default: false
+      - name: body
+        type: rich-text
+        options:
+          media: images
+
+  - name: project-library
+    label: Projects & Technical Work
+    type: collection
+    path: content/projects
+    filename: "{year}-{month}-{day}-{primary}.md"
+    fields:
+      - name: title
+        type: string
+        required: true
+      - name: date
+        type: date
+      - name: category
+        type: string
+      - name: tools
+        type: string
+        list: true
+      - name: summary
+        type: text
+      - name: cover
+        type: image
+        options:
+          media: images
+      - name: attachments
+        type: file
+        options:
+          media: documents
+          multiple: true
+      - name: published
+        type: boolean
+        default: false
+      - name: body
+        type: rich-text
+        options:
+          media: images
+
+  - name: presentations
+    label: Presentations & Documents
+    type: collection
+    path: content/presentations
+    filename: "{year}-{month}-{day}-{primary}.md"
+    fields:
+      - name: title
+        type: string
+        required: true
+      - name: date
+        type: date
+      - name: description
+        type: text
+      - name: preview
+        type: image
+        options:
+          media: images
+      - name: presentation_file
+        type: file
+        options:
+          media: documents
+      - name: published
+        type: boolean
+        default: false
