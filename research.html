@@ -1,73 +1,1606 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Research & Insights — Niloy Jhan, Finance × Technology × Business Intelligence.">
-  <meta name="theme-color" content="#10213d">
-  <title>Research & Insights | Niloy Jhan</title>
-  <link rel="stylesheet" href="assets/styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#14233D">
+<meta name="description" content="Academic research, business analysis, economics and independent writing by Niloy Jhan.">
+<title>Research & Knowledge | Niloy Jhan</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --navy:#14233D;
+  --navy2:#203653;
+  --gold:#B49B58;
+  --ivory:#F8F7F3;
+  --white:#FFFFFF;
+  --ink:#263247;
+  --muted:#747C89;
+  --line:#E8E5DD;
+  --soft:#F0EFE9;
+}
+
+* {box-sizing:border-box}
+
+html {
+  scroll-behavior:smooth;
+  scroll-padding-top:100px;
+}
+
+body {
+  margin:0;
+  background:var(--ivory);
+  color:var(--ink);
+  font-family:'DM Sans',sans-serif;
+}
+
+a {color:inherit}
+button {font-family:inherit}
+
+.container {
+  width:min(1160px,89%);
+  margin:auto;
+}
+
+/* NAVIGATION */
+
+.site-header {
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:rgba(248,247,243,.97);
+  border-bottom:1px solid var(--line);
+  backdrop-filter:blur(14px);
+}
+
+.nav-wrap {
+  min-height:76px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+}
+
+.brand {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  color:var(--navy);
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:3px;
+  text-decoration:none;
+}
+
+.brand-mark {
+  width:38px;
+  height:38px;
+  display:grid;
+  place-items:center;
+  border:1px solid var(--gold);
+  border-radius:50%;
+  font-family:'Playfair Display',serif;
+}
+
+.nav-links {
+  display:flex;
+  align-items:center;
+  gap:18px;
+}
+
+.nav-links a {
+  color:var(--muted);
+  text-decoration:none;
+  font-size:10px;
+  transition:.2s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {color:var(--navy)}
+
+.nav-links a.active {
+  border-bottom:2px solid var(--gold);
+  padding-bottom:8px;
+}
+
+.menu-toggle {
+  display:none;
+  padding:9px 13px;
+  background:transparent;
+  border:1px solid var(--line);
+  color:var(--navy);
+  cursor:pointer;
+}
+
+/* GENERAL */
+
+.eyebrow {
+  color:var(--gold);
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:3px;
+  text-transform:uppercase;
+}
+
+.section {padding:80px 0}
+
+.section-heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  gap:30px;
+  margin-bottom:35px;
+}
+
+.section-heading h2 {
+  font-family:'Playfair Display',serif;
+  color:var(--navy);
+  font-size:39px;
+  font-weight:500;
+  margin:12px 0 0;
+}
+
+.section-heading > p {
+  max-width:440px;
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.9;
+}
+
+/* HERO */
+
+.page-hero {
+  padding:85px 0;
+  background:
+    radial-gradient(circle at 85% 20%,rgba(180,155,88,.12),transparent 30%),
+    var(--ivory);
+  border-bottom:1px solid var(--line);
+}
+
+.hero-grid {
+  display:grid;
+  grid-template-columns:1.15fr .85fr;
+  align-items:center;
+  gap:65px;
+}
+
+.page-hero h1 {
+  font-family:'Playfair Display',serif;
+  color:var(--navy);
+  font-size:clamp(43px,5.5vw,68px);
+  font-weight:500;
+  line-height:1.15;
+  margin:22px 0;
+}
+
+.page-hero h1 span {color:var(--gold)}
+
+.hero-description {
+  max-width:590px;
+  color:var(--muted);
+  font-size:13px;
+  line-height:2;
+}
+
+.hero-buttons {
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-top:27px;
+}
+
+.button {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:14px 20px;
+  background:var(--navy);
+  border:1px solid var(--navy);
+  color:white;
+  text-decoration:none;
+  font-size:11px;
+  font-weight:600;
+  transition:.2s;
+}
+
+.button:hover {
+  background:var(--navy2);
+  transform:translateY(-3px);
+}
+
+.button.outline {
+  background:transparent;
+  color:var(--navy);
+}
+
+.button.outline:hover {background:white}
+
+/* HERO VISUAL */
+
+.research-visual {
+  min-height:340px;
+  padding:30px;
+  background:var(--navy);
+  position:relative;
+  overflow:hidden;
+}
+
+.visual-top {
+  display:flex;
+  justify-content:space-between;
+  color:#D6BF82;
+  font-size:9px;
+  letter-spacing:2px;
+}
+
+.visual-title {
+  margin:38px 0 30px;
+  color:white;
+  font-family:'Playfair Display',serif;
+  font-size:31px;
+  line-height:1.35;
+}
+
+.visual-line {
+  height:1px;
+  background:rgba(255,255,255,.2);
+  margin:20px 0;
+}
+
+.visual-item {
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  padding:12px 0;
+  border-bottom:1px solid rgba(255,255,255,.12);
+  color:#D5DDE8;
+  font-size:10px;
+}
+
+.visual-item span:last-child {color:#D6BF82}
+
+/* RESEARCH CATEGORIES */
+
+.category-section {background:white}
+
+.category-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:17px;
+}
+
+.category-card {
+  padding:27px;
+  background:var(--ivory);
+  border:1px solid var(--line);
+  transition:.25s;
+}
+
+.category-card:hover {
+  transform:translateY(-4px);
+  border-color:var(--gold);
+}
+
+.card-number {
+  color:var(--gold);
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:2px;
+}
+
+.category-card h3 {
+  color:var(--navy);
+  font-family:'Playfair Display',serif;
+  font-size:23px;
+  font-weight:500;
+  line-height:1.35;
+  margin:18px 0 10px;
+}
+
+.category-card > p {
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.9;
+}
+
+.category-type {
+  display:inline-block;
+  margin-top:12px;
+  padding:7px 10px;
+  background:white;
+  border:1px solid var(--line);
+  color:var(--navy);
+  font-size:9px;
+}
+
+/* SEARCH AND FILTER */
+
+.library-section {background:var(--ivory)}
+
+.library-controls {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  flex-wrap:wrap;
+  margin-bottom:27px;
+}
+
+.search-box {
+  width:min(370px,100%);
+  padding:13px 15px;
+  border:1px solid var(--line);
+  background:white;
+  color:var(--ink);
+  font-family:inherit;
+  font-size:11px;
+  outline:none;
+}
+
+.search-box:focus {border-color:var(--gold)}
+
+.filter-buttons {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+}
+
+.filter-btn {
+  padding:11px 14px;
+  border:1px solid var(--line);
+  background:white;
+  color:var(--muted);
+  font-size:10px;
+  cursor:pointer;
+  transition:.2s;
+}
+
+.filter-btn:hover {border-color:var(--gold)}
+
+.filter-btn.active {
+  background:var(--navy);
+  border-color:var(--navy);
+  color:white;
+}
+
+.result-count {
+  width:100%;
+  color:var(--muted);
+  font-size:10px;
+}
+
+.research-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px;
+}
+
+.research-card {
+  padding:25px;
+  background:white;
+  border:1px solid var(--line);
+  transition:.2s;
+}
+
+.research-card:hover {
+  border-color:var(--gold);
+  transform:translateY(-3px);
+}
+
+.research-card[hidden] {display:none}
+
+.research-meta {
+  color:var(--gold);
+  font-size:9px;
+  font-weight:700;
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+
+.research-card h3 {
+  color:var(--navy);
+  font-family:'Playfair Display',serif;
+  font-size:21px;
+  font-weight:500;
+  line-height:1.4;
+  margin:17px 0 10px;
+}
+
+.research-card > p {
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.9;
+}
+
+.research-card details {
+  border-top:1px solid var(--line);
+  margin-top:17px;
+}
+
+.research-card summary {
+  padding:14px 0 3px;
+  color:var(--navy);
+  font-size:10px;
+  font-weight:700;
+  cursor:pointer;
+  list-style:none;
+}
+
+.research-card summary::-webkit-details-marker {display:none}
+
+.research-card summary:after {
+  content:"+";
+  float:right;
+  color:var(--gold);
+  font-size:17px;
+}
+
+.research-card details[open] summary:after {content:"−"}
+
+.research-card details p,
+.research-card details ul {
+  color:var(--muted);
+  font-size:10px;
+  line-height:1.9;
+}
+
+.research-card details ul {padding-left:18px}
+
+.empty-message {
+  display:none;
+  padding:35px;
+  border:1px dashed var(--line);
+  color:var(--muted);
+  text-align:center;
+  font-size:12px;
+}
+
+.empty-message.visible {display:block}
+
+/* DOCUMENT LIBRARY */
+
+.document-section {background:white}
+
+.document-grid {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:14px;
+}
+
+.document-card {
+  padding:23px;
+  border:1px solid var(--line);
+  background:var(--ivory);
+}
+
+.document-icon {
+  width:42px;
+  height:42px;
+  display:grid;
+  place-items:center;
+  background:var(--navy);
+  color:#D6BF82;
+  font-family:'Playfair Display',serif;
+  font-size:17px;
+}
+
+.document-card h3 {
+  color:var(--navy);
+  font-family:'Playfair Display',serif;
+  font-size:18px;
+  font-weight:500;
+  margin:17px 0 9px;
+}
+
+.document-card p {
+  color:var(--muted);
+  font-size:10px;
+  line-height:1.9;
+}
+
+/* METHODOLOGY */
+
+.method-section {
+  background:var(--navy);
+  color:white;
+}
+
+.method-section .section-heading h2 {color:white}
+
+.method-section .section-heading > p {color:#D2DAE5}
+
+.method-grid {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:15px;
+}
+
+.method-card {
+  padding:24px;
+  border:1px solid rgba(255,255,255,.17);
+  background:rgba(255,255,255,.035);
+  transition:.2s;
+}
+
+.method-card:hover {
+  border-color:var(--gold);
+  transform:translateY(-4px);
+}
+
+.method-card > span {
+  color:#D6BF82;
+  font-size:11px;
+  letter-spacing:2px;
+}
+
+.method-card h3 {
+  color:white;
+  font-family:'Playfair Display',serif;
+  font-size:20px;
+  font-weight:500;
+  margin:17px 0 10px;
+}
+
+.method-card p {
+  color:#D2DAE5;
+  font-size:10px;
+  line-height:1.9;
+}
+
+/* PUBLISHING */
+
+.publishing-section {background:var(--soft)}
+
+.publishing-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+}
+
+.publishing-card {
+  padding:30px;
+  background:white;
+  border:1px solid var(--line);
+}
+
+.publishing-card h3 {
+  color:var(--navy);
+  font-family:'Playfair Display',serif;
+  font-size:26px;
+  font-weight:500;
+  margin:16px 0 10px;
+}
+
+.publishing-card p {
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.9;
+}
+
+.text-link {
+  display:inline-block;
+  margin-top:15px;
+  padding-bottom:5px;
+  border-bottom:1px solid var(--gold);
+  color:var(--navy);
+  font-size:11px;
+  font-weight:700;
+  text-decoration:none;
+}
+
+/* CTA AND FOOTER */
+
+.cta {
+  background:var(--navy);
+  padding:65px 0;
+  color:white;
+}
+
+.cta-inner {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:30px;
+}
+
+.cta h2 {
+  font-family:'Playfair Display',serif;
+  font-size:36px;
+  font-weight:500;
+  margin:12px 0;
+}
+
+.cta p {
+  max-width:550px;
+  color:#D2DAE5;
+  font-size:11px;
+  line-height:1.9;
+}
+
+.cta .button {
+  background:var(--gold);
+  border-color:var(--gold);
+  color:var(--navy);
+  white-space:nowrap;
+}
+
+.site-footer {
+  background:#0C182B;
+  color:white;
+  padding:30px 0;
+}
+
+.footer-inner {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+  flex-wrap:wrap;
+}
+
+.footer-name {
+  font-family:'Playfair Display',serif;
+  font-size:21px;
+}
+
+.footer-subtitle {
+  color:#AAB5C5;
+  font-size:10px;
+  margin-top:6px;
+}
+
+.footer-links {
+  display:flex;
+  flex-wrap:wrap;
+  gap:19px;
+}
+
+.footer-links a {
+  color:#D4DCE7;
+  text-decoration:none;
+  font-size:10px;
+}
+
+.footer-links a:hover {color:#D6BF82}
+
+.footer-bottom {
+  border-top:1px solid #29374D;
+  margin-top:23px;
+  padding-top:17px;
+  color:#8E9BAE;
+  font-size:10px;
+}
+
+/* ANIMATION */
+
+.reveal {
+  opacity:0;
+  transform:translateY(15px);
+  transition:opacity .6s ease,transform .6s ease;
+}
+
+.reveal.visible {
+  opacity:1;
+  transform:translateY(0);
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    scroll-behavior:auto!important;
+    transition:none!important;
+  }
+  .reveal {opacity:1;transform:none}
+}
+
+/* RESPONSIVE */
+
+@media(max-width:950px) {
+  .nav-links {gap:11px}
+  .nav-links a {font-size:9px}
+  .category-grid,.research-grid {grid-template-columns:repeat(2,1fr)}
+  .document-grid,.method-grid {grid-template-columns:repeat(2,1fr)}
+}
+
+@media(max-width:760px) {
+  .nav-wrap {min-height:68px}
+  .menu-toggle {display:block}
+
+  .nav-links {
+    display:none;
+    position:absolute;
+    top:68px;
+    left:0;
+    right:0;
+    padding:20px 6%;
+    background:var(--ivory);
+    border-bottom:1px solid var(--line);
+    flex-direction:column;
+    align-items:flex-start;
+    gap:17px;
+  }
+
+  .nav-links.open {display:flex}
+  .nav-links a {font-size:13px}
+
+  .hero-grid {grid-template-columns:1fr}
+  .page-hero {padding:60px 0}
+  .section {padding:60px 0}
+  .section-heading {display:block}
+  .section-heading > p {margin-top:15px}
+  .research-visual {min-height:290px}
+  .cta-inner {flex-direction:column;align-items:flex-start}
+}
+
+@media(max-width:500px) {
+  .page-hero h1 {font-size:43px}
+  .section-heading h2 {font-size:33px}
+  .category-grid,.research-grid,.document-grid,
+  .method-grid,.publishing-grid {grid-template-columns:1fr}
+  .library-controls {align-items:flex-start}
+  .filter-buttons {width:100%}
+  .footer-inner {align-items:flex-start;flex-direction:column}
+}
+</style>
 </head>
+
 <body data-page="research">
 
 <header class="site-header">
   <div class="container nav-wrap">
-    <a class="brand" href="index.html" aria-label="Niloy Jhan home">
-      <span class="brand-mark">NJ</span><span class="brand-name">NILOY JHAN</span>
+
+    <a class="brand" href="index.html">
+      <span class="brand-mark">NJ</span>
+      <span>NILOY JHAN</span>
     </a>
-    <button class="menu-toggle" aria-expanded="false" aria-label="Open navigation">Menu</button>
-    <nav class="nav-links" aria-label="Main navigation">
-      <a href="index.html" data-page="home">Home</a>
-      <a href="about.html" data-page="about">About</a>
-      <a href="projects.html" data-page="projects">Projects</a>
-      <a href="finance-business.html" data-page="finance">Finance & Business</a>
-      <a href="research.html" data-page="research">Research</a>
-      <a href="cv.html" data-page="cv">CV & Credentials</a>
-      <a href="contact.html" data-page="contact">Contact</a>
+
+    <button class="menu-toggle" id="menuToggle"
+      aria-expanded="false" aria-controls="mainNav">
+      Menu
+    </button>
+
+    <nav class="nav-links" id="mainNav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="projects.html">Projects</a>
+      <a href="articles.html">Articles & Publications</a>
+      <a href="finance-business.html">Finance & Business</a>
+      <a href="research.html" class="active">Research</a>
+      <a href="cv.html">CV & Credentials</a>
+      <a href="contact.html">Contact</a>
     </nav>
+
   </div>
 </header>
 
 <main>
 
-<section class="page-hero"><div class="container">
-  <div class="eyebrow">Research & insights</div><h1>Exploring ideas through evidence and analysis.</h1>
-  <p class="lead">A developing library of academic research, business analysis and independent writing. The aim is to explain the reasoning behind a conclusion, not simply repeat a headline.</p>
-</div></section>
-<section class="section"><div class="container">
-  <div class="section-head"><div><div class="eyebrow">Research library</div><h2>Areas of inquiry</h2></div><input class="search-input" type="search" placeholder="Search research topics…" data-search aria-label="Search research topics"></div>
-  <div class="grid-3">
-    <article class="card article-card reveal" data-searchable="digital payments fintech financial inclusion bangladesh"><div class="article-meta">Digital economy</div><h3>Digital payments and business activity</h3><p>Academic research interest in digital payment systems and their relationship with business activity in Bangladesh.</p><span class="tag">Academic research</span></article>
-    <article class="card article-card reveal" data-searchable="smes small medium enterprises bangladesh"><div class="article-meta">Business economics</div><h3>Small and medium-sized enterprises</h3><p>Research exposure to SMEs and the business environment in Bangladesh.</p><span class="tag">Academic research</span></article>
-    <article class="card article-card reveal" data-searchable="foreign direct investment fdi multinational corporations"><div class="article-meta">International business</div><h3>FDI and multinational corporations</h3><p>Exploring foreign investment, multinational business activity and their economic context.</p><span class="tag">Academic research</span></article>
-    <article class="card article-card reveal" data-searchable="remittances macroeconomics bangladesh"><div class="article-meta">Macroeconomics</div><h3>Remittances and the economy</h3><p>Research exposure to remittances and their place in Bangladesh's economic environment.</p><span class="tag">Academic research</span></article>
-    <article class="card article-card reveal" data-searchable="consumer behaviour electronic word of mouth eWOM"><div class="article-meta">Consumer research</div><h3>Consumer behaviour and eWOM</h3><p>Interest in how consumer decisions, online communication and electronic word-of-mouth interact.</p><span class="tag">Academic research</span></article>
-    <article class="card article-card reveal" data-searchable="global markets geopolitics energy trade industry"><div class="article-meta">Independent analysis</div><h3>Global markets and industry dynamics</h3><p>A developing interest in connecting geopolitical and economic developments with corporate and industry outcomes.</p><span class="tag">Writing in development</span></article>
+<!-- HERO -->
+
+<section class="page-hero">
+  <div class="container hero-grid">
+
+    <div class="reveal">
+
+      <div class="eyebrow">Research · Analysis · Knowledge</div>
+
+      <h1>
+        Exploring ideas.<br>
+        Examining evidence.<br>
+        <span>Building insight.</span>
+      </h1>
+
+      <p class="hero-description">
+        A space for academic research, independent investigation,
+        business analysis and evidence-based writing.
+      </p>
+
+      <p class="hero-description">
+        My research interests connect finance, economics,
+        international business, consumer behaviour and technology.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="#research-library" class="button">Explore Research ↓</a>
+        <a href="articles.html" class="button outline">Read Publications ↗</a>
+      </div>
+
+    </div>
+
+    <div class="research-visual reveal">
+
+      <div class="visual-top">
+        <span>RESEARCH FRAMEWORK</span>
+        <span>NJ / 01</span>
+      </div>
+
+      <div class="visual-title">
+        Questions lead<br>
+        to investigation.<br>
+        Evidence leads<br>
+        to understanding.
+      </div>
+
+      <div class="visual-line"></div>
+
+      <div class="visual-item">
+        <span>Research questions</span>
+        <span>01</span>
+      </div>
+
+      <div class="visual-item">
+        <span>Data and evidence</span>
+        <span>02</span>
+      </div>
+
+      <div class="visual-item">
+        <span>Analysis and interpretation</span>
+        <span>03</span>
+      </div>
+
+      <div class="visual-item">
+        <span>Findings and implications</span>
+        <span>04</span>
+      </div>
+
+    </div>
+
   </div>
-  <p class="form-note" style="margin-top:24px">These are research themes documented in your materials, not six completed publications. Individual article pages will be created when the original papers or published writing are supplied and reviewed.</p>
-</div></section>
-<section class="section dark-band"><div class="container grid-2">
-  <div><div class="eyebrow">Independent publishing</div><h2>Legatus</h2><p class="lead">My Substack profile and publication space.</p><p>Selected published articles can be indexed here with publication dates, summaries, references and links to the original pieces.</p><a class="btn gold" href="https://substack.com/@niloyjhan" target="_blank" rel="noreferrer">Visit Substack ↗</a></div>
-  <div><div class="eyebrow">Other public writing</div><h2>Across platforms</h2><p>Selected public commentary may be featured when it contributes to the professional portfolio and has enough context to stand on its own.</p><div class="btn-row"><a class="btn secondary" style="color:white;border-color:#71809a" href="https://www.linkedin.com/in/niloy-jha/" target="_blank" rel="noreferrer">LinkedIn ↗</a><a class="btn secondary" style="color:white;border-color:#71809a" href="https://x.com/nilujha48519100" target="_blank" rel="noreferrer">X ↗</a></div></div>
-</div></section>
+</section>
+
+
+<!-- RESEARCH AREAS -->
+
+<section class="section category-section">
+  <div class="container">
+
+    <div class="section-heading reveal">
+      <div>
+        <div class="eyebrow">Research interests</div>
+        <h2>Questions worth investigating.</h2>
+      </div>
+
+      <p>
+        These areas reflect my academic exposure and
+        developing independent interests. They are research
+        directions, not claims of completed publications.
+      </p>
+    </div>
+
+    <div class="category-grid">
+
+      <article class="category-card reveal">
+        <div class="card-number">01 / DIGITAL ECONOMY</div>
+        <h3>Digital Payments & Financial Inclusion</h3>
+        <p>
+          Exploring digital payment systems, financial access,
+          fintech adoption and their relationship with
+          business activity in Bangladesh.
+        </p>
+        <span class="category-type">Academic research interest</span>
+      </article>
+
+      <article class="category-card reveal">
+        <div class="card-number">02 / BUSINESS ECONOMICS</div>
+        <h3>Small & Medium Enterprises</h3>
+        <p>
+          Examining SMEs, business development, financing
+          conditions and the wider business environment
+          in Bangladesh.
+        </p>
+        <span class="category-type">Academic research interest</span>
+      </article>
+
+      <article class="category-card reveal">
+        <div class="card-number">03 / INTERNATIONAL BUSINESS</div>
+        <h3>FDI & Multinational Corporations</h3>
+        <p>
+          Understanding foreign investment, multinational
+          enterprises, cross-border operations and
+          international business activity.
+        </p>
+        <span class="category-type">Academic research interest</span>
+      </article>
+
+      <article class="category-card reveal">
+        <div class="card-number">04 / MACROECONOMICS</div>
+        <h3>Remittances & Economic Development</h3>
+        <p>
+          Investigating remittance flows, household
+          economic conditions and their place in
+          Bangladesh's wider economy.
+        </p>
+        <span class="category-type">Academic research interest</span>
+      </article>
+
+      <article class="category-card reveal">
+        <div class="card-number">05 / CONSUMER RESEARCH</div>
+        <h3>Consumer Behaviour & eWOM</h3>
+        <p>
+          Exploring consumer decision-making, online reviews,
+          electronic word-of-mouth and digital influence
+          on purchasing behaviour.
+        </p>
+        <span class="category-type">Academic research interest</span>
+      </article>
+
+      <article class="category-card reveal">
+        <div class="card-number">06 / GLOBAL ANALYSIS</div>
+        <h3>Geopolitics, Markets & Industry</h3>
+        <p>
+          Connecting international developments,
+          global markets, trade, energy and geopolitical
+          changes with business and industry outcomes.
+        </p>
+        <span class="category-type">Developing independent interest</span>
+      </article>
+
+    </div>
+
+  </div>
+</section>
+
+
+<!-- INTERACTIVE RESEARCH LIBRARY -->
+
+<section class="section library-section" id="research-library">
+
+  <div class="container">
+
+    <div class="section-heading reveal">
+      <div>
+        <div class="eyebrow">Research collection</div>
+        <h2>Research & analytical work.</h2>
+      </div>
+
+      <p>
+        Search and explore research themes. Original papers,
+        reports and supporting materials will be added to
+        this collection as they are reviewed and published.
+      </p>
+    </div>
+
+
+    <div class="library-controls reveal">
+
+      <input
+        type="search"
+        class="search-box"
+        id="researchSearch"
+        placeholder="Search research topics..."
+        aria-label="Search research topics"
+      >
+
+      <div class="filter-buttons">
+
+        <button class="filter-btn active"
+          data-filter="all" aria-pressed="true">
+          All
+        </button>
+
+        <button class="filter-btn"
+          data-filter="academic" aria-pressed="false">
+          Academic
+        </button>
+
+        <button class="filter-btn"
+          data-filter="business" aria-pressed="false">
+          Business
+        </button>
+
+        <button class="filter-btn"
+          data-filter="economics" aria-pressed="false">
+          Economics
+        </button>
+
+        <button class="filter-btn"
+          data-filter="independent" aria-pressed="false">
+          Independent
+        </button>
+
+      </div>
+
+      <div class="result-count" id="resultCount" aria-live="polite">
+        Showing 6 research themes
+      </div>
+
+    </div>
+
+
+    <div class="research-grid" id="researchGrid">
+
+
+      <article class="research-card reveal"
+        data-category="academic"
+        data-searchable="digital payments fintech financial inclusion bangladesh digital economy">
+
+        <div class="research-meta">Academic research · Digital economy</div>
+
+        <h3>Digital Payments & Business Activity in Bangladesh</h3>
+
+        <p>
+          Research interest in the relationship between
+          digital financial services, payment adoption
+          and business activity.
+        </p>
+
+        <details>
+          <summary>Explore research direction</summary>
+          <p>
+            Potential areas of investigation include:
+          </p>
+          <ul>
+            <li>Digital payment adoption</li>
+            <li>Financial inclusion</li>
+            <li>Business transaction efficiency</li>
+            <li>Digital financial services</li>
+          </ul>
+        </details>
+
+      </article>
+
+
+      <article class="research-card reveal"
+        data-category="academic business"
+        data-searchable="smes small medium enterprises business development bangladesh">
+
+        <div class="research-meta">Academic research · Business</div>
+
+        <h3>SMEs & the Business Environment</h3>
+
+        <p>
+          An area of academic research exposure focusing
+          on small businesses and the economic
+          environment in Bangladesh.
+        </p>
+
+        <details>
+          <summary>Explore research direction</summary>
+          <p>Potential areas of investigation include:</p>
+          <ul>
+            <li>SME financing</li>
+            <li>Business growth constraints</li>
+            <li>Entrepreneurship</li>
+            <li>Business development</li>
+          </ul>
+        </details>
+
+      </article>
+
+
+      <article class="research-card reveal"
+        data-category="academic business economics"
+        data-searchable="foreign direct investment fdi multinational corporations international business">
+
+        <div class="research-meta">Academic research · International business</div>
+
+        <h3>Foreign Direct Investment & Multinational Corporations</h3>
+
+        <p>
+          Exploring the relationship between international
+          investment, multinational companies and
+          economic development.
+        </p>
+
+        <details>
+          <summary>Explore research direction</summary>
+          <p>Potential areas of investigation include:</p>
+          <ul>
+            <li>Foreign direct investment</li>
+            <li>Multinational enterprises</li>
+            <li>International capital flows</li>
+            <li>Investment environments</li>
+          </ul>
+        </details>
+
+      </article>
+
+
+      <article class="research-card reveal"
+        data-category="academic economics"
+        data-searchable="remittances bangladesh macroeconomics economic development">
+
+        <div class="research-meta">Academic research · Macroeconomics</div>
+
+        <h3>Remittances & the Bangladesh Economy</h3>
+
+        <p>
+          Examining remittances within the broader
+          macroeconomic environment and their
+          economic significance.
+        </p>
+
+        <details>
+          <summary>Explore research direction</summary>
+          <p>Potential areas of investigation include:</p>
+          <ul>
+            <li>Remittance inflows</li>
+            <li>Household income</li>
+            <li>Foreign exchange</li>
+            <li>Economic development</li>
+          </ul>
+        </details>
+
+      </article>
+
+
+      <article class="research-card reveal"
+        data-category="academic business"
+        data-searchable="consumer behaviour ewom electronic word of mouth online reviews purchasing decisions">
+
+        <div class="research-meta">Academic research · Consumer behaviour</div>
+
+        <h3>Consumer Behaviour & Electronic Word-of-Mouth</h3>
+
+        <p>
+          Investigating how digital communication,
+          online reviews and consumer perceptions
+          influence purchasing decisions.
+        </p>
+
+        <details>
+          <summary>Explore research direction</summary>
+          <p>Potential areas of investigation include:</p>
+          <ul>
+            <li>Electronic word-of-mouth</li>
+            <li>Consumer trust</li>
+            <li>Online purchasing behaviour</li>
+            <li>Digital marketing</li>
+          </ul>
+        </details>
+
+      </article>
+
+
+      <article class="research-card reveal"
+        data-category="independent economics business"
+        data-searchable="global markets geopolitics energy international trade supply chains industry">
+
+        <div class="research-meta">Independent analysis · Global economy</div>
+
+        <h3>Geopolitics, Global Markets & Industry</h3>
+
+        <p>
+          Developing an analytical perspective on how
+          geopolitical and economic developments
+          affect international business.
+        </p>
+
+        <details>
+          <summary>Explore research direction</summary>
+          <p>Potential areas of investigation include:</p>
+          <ul>
+            <li>International trade</li>
+            <li>Global supply chains</li>
+            <li>Energy and commodity markets</li>
+            <li>Industry and corporate exposure</li>
+          </ul>
+        </details>
+
+      </article>
+
+    </div>
+
+    <div class="empty-message" id="emptyMessage">
+      No matching research themes found. Try another search.
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- DOCUMENT AND DATA SUPPORT -->
+
+<section class="section document-section">
+
+  <div class="container">
+
+    <div class="section-heading reveal">
+      <div>
+        <div class="eyebrow">Research presentation</div>
+        <h2>More than written research.</h2>
+      </div>
+
+      <p>
+        Research can involve several types of evidence.
+        The website is being designed to support complete
+        analytical work and its accompanying materials.
+      </p>
+    </div>
+
+    <div class="document-grid">
+
+      <article class="document-card reveal">
+        <div class="document-icon">TXT</div>
+        <h3>Full Research Papers</h3>
+        <p>
+          Complete articles, academic papers,
+          explanations and analytical writing.
+        </p>
+      </article>
+
+      <article class="document-card reveal">
+        <div class="document-icon">FIG</div>
+        <h3>Images & Visuals</h3>
+        <p>
+          Research photographs, figures, diagrams,
+          infographics and visual evidence.
+        </p>
+      </article>
+
+      <article class="document-card reveal">
+        <div class="document-icon">XLS</div>
+        <h3>Data & Spreadsheets</h3>
+        <p>
+          Excel workbooks, CSV datasets,
+          calculations, statistical tables and charts.
+        </p>
+      </article>
+
+      <article class="document-card reveal">
+        <div class="document-icon">PDF</div>
+        <h3>Reports & Presentations</h3>
+        <p>
+          Complete PDF reports, PowerPoint presentations,
+          supporting documents and downloadable files.
+        </p>
+      </article>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- RESEARCH METHODOLOGY -->
+
+<section class="section method-section">
+
+  <div class="container">
+
+    <div class="section-heading reveal">
+      <div>
+        <div class="eyebrow">Research approach</div>
+        <h2>How I approach an investigation.</h2>
+      </div>
+
+      <p>
+        A structured approach to moving from a research
+        question towards evidence-based interpretation.
+      </p>
+    </div>
+
+    <div class="method-grid">
+
+      <article class="method-card reveal">
+        <span>01</span>
+        <h3>Define the question</h3>
+        <p>
+          Identify the research problem, objectives,
+          scope and questions to be investigated.
+        </p>
+      </article>
+
+      <article class="method-card reveal">
+        <span>02</span>
+        <h3>Gather evidence</h3>
+        <p>
+          Review relevant literature and identify
+          suitable sources, data and research methods.
+        </p>
+      </article>
+
+      <article class="method-card reveal">
+        <span>03</span>
+        <h3>Analyse findings</h3>
+        <p>
+          Organise information, examine patterns,
+          interpret results and consider limitations.
+        </p>
+      </article>
+
+      <article class="method-card reveal">
+        <span>04</span>
+        <h3>Communicate insights</h3>
+        <p>
+          Present findings through structured writing,
+          charts, tables and clear explanations.
+        </p>
+      </article>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- PUBLICATIONS -->
+
+<section class="section publishing-section">
+
+  <div class="container">
+
+    <div class="section-heading reveal">
+      <div>
+        <div class="eyebrow">Writing & publishing</div>
+        <h2>Research beyond the classroom.</h2>
+      </div>
+
+      <p>
+        Academic research and independent writing
+        are different forms of intellectual work.
+        Both have a place in this portfolio.
+      </p>
+    </div>
+
+    <div class="publishing-grid">
+
+      <article class="publishing-card reveal">
+
+        <div class="eyebrow">Independent publishing</div>
+
+        <h3>Legatus</h3>
+
+        <p>
+          My Substack publishing space for articles,
+          developing ideas and independent writing
+          on business, economics and related subjects.
+        </p>
+
+        <a class="text-link"
+          href="https://substack.com/@niloyjhan"
+          target="_blank" rel="noopener noreferrer">
+          Visit Substack →
+        </a>
+
+      </article>
+
+
+      <article class="publishing-card reveal">
+
+        <div class="eyebrow">Professional writing</div>
+
+        <h3>Public Commentary & Analysis</h3>
+
+        <p>
+          Selected professional writing, commentary
+          and public contributions can be featured
+          with their original links and publication details.
+        </p>
+
+        <a class="text-link"
+          href="https://www.linkedin.com/in/niloy-jha/"
+          target="_blank" rel="noopener noreferrer">
+          Visit LinkedIn →
+        </a>
+
+      </article>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- CTA -->
+
+<section class="cta">
+
+  <div class="container cta-inner">
+
+    <div class="reveal">
+
+      <div class="eyebrow">Research & collaboration</div>
+
+      <h2>Ideas become valuable when shared.</h2>
+
+      <p>
+        Interested in research collaboration,
+        analytical projects and opportunities
+        involving finance, economics and technology.
+      </p>
+
+    </div>
+
+    <div class="reveal">
+      <a href="contact.html" class="button">
+        Get in Touch ↗
+      </a>
+    </div>
+
+  </div>
+
+</section>
 
 </main>
 
+
+<!-- FOOTER -->
+
 <footer class="site-footer">
+
   <div class="container">
+
     <div class="footer-inner">
-      <div><div class="footer-name">Niloy Jhan</div><div class="small" style="color:#9eabba">Finance × Technology × Business Intelligence</div></div>
-      <div class="footer-links">
-        <a href="https://www.linkedin.com/in/niloy-jha/" target="_blank" rel="noreferrer">LinkedIn</a>
-        <a href="https://github.com/NiloyJhan" target="_blank" rel="noreferrer">GitHub</a>
-        <a href="https://substack.com/@niloyjhan" target="_blank" rel="noreferrer">Substack</a>
-        <a href="https://x.com/nilujha48519100" target="_blank" rel="noreferrer">X</a>
+
+      <div>
+        <div class="footer-name">Niloy Jhan</div>
+        <div class="footer-subtitle">
+          Finance × Technology × Business Intelligence
+        </div>
       </div>
+
+      <div class="footer-links">
+
+        <a href="https://www.linkedin.com/in/niloy-jha/"
+          target="_blank" rel="noopener noreferrer">LinkedIn</a>
+
+        <a href="https://github.com/NiloyJhan"
+          target="_blank" rel="noopener noreferrer">GitHub</a>
+
+        <a href="https://substack.com/@niloyjhan"
+          target="_blank" rel="noopener noreferrer">Substack</a>
+
+        <a href="https://x.com/nilujha48519100"
+          target="_blank" rel="noopener noreferrer">X</a>
+
+        <a href="contact.html">Contact</a>
+
+      </div>
+
     </div>
-    <div class="footer-bottom">© <span data-year></span> Niloy Jhan. Personal portfolio. Built for GitHub Pages.</div>
+
+    <div class="footer-bottom">
+      © <span id="currentYear"></span> Niloy Jhan. All rights reserved.
+    </div>
+
   </div>
+
 </footer>
 
-<script src="assets/script.js"></script>
+
+<script>
+
+/* MOBILE NAVIGATION */
+
+const menuToggle = document.getElementById("menuToggle");
+const mainNav = document.getElementById("mainNav");
+
+menuToggle.addEventListener("click", function() {
+
+  const open = mainNav.classList.toggle("open");
+
+  menuToggle.setAttribute("aria-expanded", String(open));
+  menuToggle.textContent = open ? "Close" : "Menu";
+
+});
+
+mainNav.querySelectorAll("a").forEach(link => {
+
+  link.addEventListener("click", function() {
+
+    mainNav.classList.remove("open");
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.textContent = "Menu";
+
+  });
+
+});
+
+
+/* SEARCH AND FILTER */
+
+const searchInput = document.getElementById("researchSearch");
+const filterButtons = document.querySelectorAll(".filter-btn");
+const researchCards = document.querySelectorAll(".research-card");
+const resultCount = document.getElementById("resultCount");
+const emptyMessage = document.getElementById("emptyMessage");
+
+let selectedFilter = "all";
+
+function updateResearch() {
+
+  const query = searchInput.value.toLowerCase().trim();
+  let visible = 0;
+
+  researchCards.forEach(card => {
+
+    const categories = card.dataset.category.split(" ");
+    const searchable =
+      (card.dataset.searchable + " " + card.innerText).toLowerCase();
+
+    const matchesCategory =
+      selectedFilter === "all" ||
+      categories.includes(selectedFilter);
+
+    const matchesSearch = searchable.includes(query);
+
+    const show = matchesCategory && matchesSearch;
+
+    card.hidden = !show;
+
+    if (show) visible++;
+
+  });
+
+  resultCount.textContent =
+    `Showing ${visible} ${visible === 1 ? "result" : "results"}`;
+
+  emptyMessage.classList.toggle("visible", visible === 0);
+
+}
+
+searchInput.addEventListener("input", updateResearch);
+
+filterButtons.forEach(button => {
+
+  button.addEventListener("click", function() {
+
+    filterButtons.forEach(item => {
+
+      item.classList.remove("active");
+      item.setAttribute("aria-pressed", "false");
+
+    });
+
+    button.classList.add("active");
+    button.setAttribute("aria-pressed", "true");
+
+    selectedFilter = button.dataset.filter;
+
+    updateResearch();
+
+  });
+
+});
+
+
+/* CURRENT YEAR */
+
+document.getElementById("currentYear").textContent =
+  new Date().getFullYear();
+
+
+/* SCROLL ANIMATIONS */
+
+const revealElements = document.querySelectorAll(".reveal");
+
+if ("IntersectionObserver" in window) {
+
+  const observer = new IntersectionObserver(entries => {
+
+    entries.forEach(entry => {
+
+      if (entry.isIntersecting) {
+
+        entry.target.classList.add("visible");
+        observer.unobserve(entry.target);
+
+      }
+
+    });
+
+  }, {threshold:0.12});
+
+  revealElements.forEach(element => observer.observe(element));
+
+} else {
+
+  revealElements.forEach(element => {
+    element.classList.add("visible");
+  });
+
+}
+
+</script>
+
 </body>
 </html>
