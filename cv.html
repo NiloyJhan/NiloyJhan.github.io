@@ -1,77 +1,997 @@
+
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="CV & Credentials — Niloy Jhan, Finance × Technology × Business Intelligence.">
-  <meta name="theme-color" content="#10213d">
-  <title>CV & Credentials | Niloy Jhan</title>
-  <link rel="stylesheet" href="assets/styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Niloy Jhan — CV, education, projects, technical skills and professional credentials.">
+<meta name="theme-color" content="#10213d">
+<title>CV & Credentials | Niloy Jhan</title>
+<link rel="stylesheet" href="assets/styles.css">
+
+<style>
+:root {
+  --cv-navy:#14233d;
+  --cv-gold:#b49b58;
+  --cv-bg:#f8f7f3;
+  --cv-muted:#747c89;
+  --cv-line:#e7e4dc;
+}
+
+.cv-hero {
+  padding:75px 0;
+  background:var(--cv-navy);
+  color:white;
+}
+
+.cv-hero-grid {
+  display:grid;
+  grid-template-columns:1.4fr .6fr;
+  gap:45px;
+  align-items:center;
+}
+
+.cv-hero h1 {
+  font-family:Georgia,serif;
+  font-size:clamp(42px,5vw,64px);
+  font-weight:400;
+  line-height:1.15;
+  margin:18px 0;
+}
+
+.cv-hero h1 span {color:#d3b978}
+
+.cv-hero p {
+  color:#d2dbe6;
+  font-size:13px;
+  line-height:1.9;
+  max-width:650px;
+}
+
+.cv-label {
+  color:var(--cv-gold);
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:3px;
+  text-transform:uppercase;
+}
+
+.cv-actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-top:25px;
+}
+
+.cv-actions .btn {cursor:pointer}
+
+.cv-actions .btn.secondary {
+  color:white;
+  border-color:#71809a;
+}
+
+.cv-profile-card {
+  padding:30px;
+  border:1px solid rgba(255,255,255,.2);
+  background:rgba(255,255,255,.06);
+}
+
+.cv-monogram {
+  width:70px;
+  height:70px;
+  display:grid;
+  place-items:center;
+  border:1px solid var(--cv-gold);
+  color:#e4cc91;
+  font-family:Georgia,serif;
+  font-size:28px;
+  margin-bottom:24px;
+}
+
+.cv-profile-card h2 {
+  font-family:Georgia,serif;
+  font-size:24px;
+  font-weight:400;
+  margin:0 0 8px;
+}
+
+.cv-profile-card p {
+  font-size:11px;
+  margin:7px 0;
+}
+
+.cv-quick-facts {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:12px;
+  margin-top:-1px;
+}
+
+.cv-fact {
+  padding:22px;
+  background:white;
+  border:1px solid var(--cv-line);
+}
+
+.cv-fact strong {
+  display:block;
+  color:var(--cv-navy);
+  font-family:Georgia,serif;
+  font-size:17px;
+  margin-bottom:7px;
+}
+
+.cv-fact span {
+  color:var(--cv-muted);
+  font-size:10px;
+}
+
+.cv-layout {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 300px;
+  gap:30px;
+  align-items:start;
+}
+
+.cv-main-section {
+  padding:38px;
+  background:white;
+  border:1px solid var(--cv-line);
+  margin-bottom:18px;
+  scroll-margin-top:100px;
+}
+
+.cv-section-heading {
+  display:flex;
+  align-items:center;
+  gap:13px;
+  margin-bottom:23px;
+}
+
+.cv-section-number {
+  width:35px;
+  height:35px;
+  display:grid;
+  place-items:center;
+  background:var(--cv-navy);
+  color:#dfc687;
+  font-size:11px;
+}
+
+.cv-section-heading h2 {
+  color:var(--cv-navy);
+  font-family:Georgia,serif;
+  font-size:25px;
+  font-weight:400;
+  margin:0;
+}
+
+.cv-main-section p {
+  color:var(--cv-muted);
+  font-size:12px;
+  line-height:1.9;
+}
+
+.cv-main-section h3 {
+  color:var(--cv-navy);
+  font-size:14px;
+  margin:18px 0 8px;
+}
+
+.cv-timeline {
+  border-left:1px solid var(--cv-gold);
+  margin-left:9px;
+  padding-left:25px;
+}
+
+.cv-timeline-item {
+  position:relative;
+  padding-bottom:25px;
+}
+
+.cv-timeline-item:last-child {padding-bottom:0}
+
+.cv-timeline-item:before {
+  content:"";
+  position:absolute;
+  left:-30px;
+  top:5px;
+  width:9px;
+  height:9px;
+  background:var(--cv-gold);
+  border-radius:50%;
+}
+
+.cv-date {
+  color:var(--cv-gold);
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:1px;
+}
+
+.cv-timeline-item h3 {
+  font-family:Georgia,serif;
+  font-size:20px;
+  font-weight:400;
+  margin:8px 0;
+}
+
+.cv-timeline-item p {margin:5px 0}
+
+.cv-project {
+  padding:25px;
+  background:var(--cv-bg);
+  border:1px solid var(--cv-line);
+}
+
+.cv-project-top {
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  align-items:center;
+}
+
+.cv-project-top span {
+  color:var(--cv-gold);
+  font-size:9px;
+  font-weight:700;
+  letter-spacing:1.5px;
+}
+
+.cv-project h3 {
+  font-family:Georgia,serif;
+  font-size:27px;
+  font-weight:400;
+  margin:17px 0 10px;
+}
+
+.cv-project-links {
+  display:flex;
+  flex-wrap:wrap;
+  gap:18px;
+  margin-top:17px;
+}
+
+.cv-project-links a {
+  color:var(--cv-navy);
+  font-size:11px;
+  font-weight:700;
+  text-decoration:none;
+  border-bottom:1px solid var(--cv-gold);
+  padding-bottom:4px;
+}
+
+.cv-skills {
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+}
+
+.cv-skill {
+  padding:10px 13px;
+  background:var(--cv-bg);
+  border:1px solid var(--cv-line);
+  color:var(--cv-navy);
+  font-size:10px;
+}
+
+.cv-cert {
+  padding:17px 0;
+  border-bottom:1px solid var(--cv-line);
+}
+
+.cv-cert:last-child {border-bottom:0}
+
+.cv-cert h3 {
+  margin:0 0 6px;
+  font-size:13px;
+}
+
+.cv-cert p {
+  margin:0;
+  font-size:11px;
+}
+
+.cv-sidebar {
+  position:sticky;
+  top:100px;
+}
+
+.cv-side-card {
+  padding:23px;
+  background:white;
+  border:1px solid var(--cv-line);
+  margin-bottom:16px;
+}
+
+.cv-side-card h3 {
+  color:var(--cv-navy);
+  font-family:Georgia,serif;
+  font-size:19px;
+  font-weight:400;
+  margin:0 0 17px;
+}
+
+.cv-side-card ul {
+  list-style:none;
+  padding:0;
+  margin:0;
+}
+
+.cv-side-card li {
+  padding:10px 0;
+  border-bottom:1px solid var(--cv-line);
+  color:var(--cv-muted);
+  font-size:11px;
+  line-height:1.7;
+}
+
+.cv-side-card li:last-child {border:0}
+
+.cv-side-card a {
+  color:var(--cv-navy);
+  text-decoration:none;
+}
+
+.cv-side-card a:hover {color:var(--cv-gold)}
+
+.cv-nav-links {
+  display:grid;
+  gap:10px;
+}
+
+.cv-nav-links a {
+  font-size:11px;
+  color:var(--cv-muted);
+  text-decoration:none;
+}
+
+.cv-nav-links a:hover {color:var(--cv-gold)}
+
+.cv-download-section {
+  padding:35px;
+  background:var(--cv-navy);
+  color:white;
+  margin-bottom:20px;
+}
+
+.cv-download-section h2 {
+  font-family:Georgia,serif;
+  font-size:27px;
+  font-weight:400;
+  margin:10px 0;
+}
+
+.cv-download-section p {
+  color:#d2dbe6;
+  font-size:11px;
+  line-height:1.8;
+}
+
+.cv-pdf {
+  background:white;
+  border:1px solid var(--cv-line);
+  padding:25px;
+  margin-top:20px;
+  scroll-margin-top:100px;
+}
+
+.cv-pdf iframe {
+  display:block;
+  width:100%;
+  height:720px;
+  border:1px solid var(--cv-line);
+}
+
+.cv-pdf a {
+  display:inline-block;
+  margin-top:15px;
+  color:var(--cv-navy);
+  font-size:12px;
+  font-weight:700;
+}
+
+.cv-print-note {
+  color:var(--cv-muted);
+  font-size:10px;
+  margin-top:15px;
+}
+
+@media(max-width:850px) {
+  .cv-hero-grid {grid-template-columns:1fr}
+  .cv-layout {grid-template-columns:1fr}
+  .cv-sidebar {position:static}
+  .cv-quick-facts {grid-template-columns:repeat(2,1fr)}
+}
+
+@media(max-width:550px) {
+  .cv-main-section {padding:23px}
+  .cv-hero {padding:50px 0}
+  .cv-pdf iframe {height:480px}
+  .cv-quick-facts {gap:7px}
+  .cv-fact {padding:15px}
+}
+
+@media print {
+  .site-header,.site-footer,.cv-sidebar,.cv-actions,
+  .cv-download-section,.cv-pdf {display:none!important}
+
+  body {background:white}
+  .cv-hero {background:white;color:black;padding:25px 0}
+  .cv-hero p {color:#333}
+  .cv-layout {display:block}
+  .cv-main-section {border:0;break-inside:avoid}
+  .cv-fact {break-inside:avoid}
+  .cv-hero h1 {color:var(--cv-navy)}
+  .cv-hero h1 span {color:var(--cv-navy)}
+}
+</style>
 </head>
+
 <body data-page="cv">
 
 <header class="site-header">
   <div class="container nav-wrap">
+
     <a class="brand" href="index.html" aria-label="Niloy Jhan home">
-      <span class="brand-mark">NJ</span><span class="brand-name">NILOY JHAN</span>
+      <span class="brand-mark">NJ</span>
+      <span class="brand-name">NILOY JHAN</span>
     </a>
-    <button class="menu-toggle" aria-expanded="false" aria-label="Open navigation">Menu</button>
+
+    <button class="menu-toggle" aria-expanded="false"
+      aria-label="Open navigation">Menu</button>
+
     <nav class="nav-links" aria-label="Main navigation">
       <a href="index.html" data-page="home">Home</a>
       <a href="about.html" data-page="about">About</a>
       <a href="projects.html" data-page="projects">Projects</a>
+      <a href="articles.html" data-page="articles">Articles & Publications</a>
       <a href="finance-business.html" data-page="finance">Finance & Business</a>
       <a href="research.html" data-page="research">Research</a>
       <a href="cv.html" data-page="cv">CV & Credentials</a>
       <a href="contact.html" data-page="contact">Contact</a>
     </nav>
+
   </div>
 </header>
 
 <main>
 
-<section class="page-hero"><div class="container">
-  <div class="eyebrow">CV & credentials</div><h1>A clear record of education, skills and development.</h1>
-  <p class="lead">This page will provide an online CV and a downloadable PDF. The final master CV needs to be approved before it is published.</p>
-</div></section>
-<section class="section"><div class="container content-grid">
-  <div class="reveal">
-    <div class="card">
-      <div class="eyebrow">CV preview</div><h2 style="font-size:34px">Niloy Jhan</h2>
-      <p><strong>Finance & Banking Undergraduate</strong><br>Shahjalal University of Science and Technology</p>
-      <div class="gold-rule"></div>
-      <h3>Professional focus</h3><p>Finance, financial analysis, business research, data analytics and technology-enabled decision-making.</p>
-      <h3>Education</h3><p>Bachelor of Business Administration (BBA), Major in Finance and Banking<br>Expected completion: 2027</p>
-      <h3>Research and analytical exposure</h3><p>Digital payments, SMEs, multinational corporations, FDI, remittances, consumer behaviour and business issues in Bangladesh.</p>
-      <h3>Tools identified</h3><p>Excel, SPSS, Python, PowerPoint, Git/GitHub, SQL and Power BI.</p>
-      <p class="small">This is a short online profile preview, not the final CV. Dates, CGPA, skill levels and contact details will be reconciled against your approved master document.</p>
+<!-- PROFESSIONAL INTRODUCTION -->
+
+<section class="cv-hero">
+  <div class="container cv-hero-grid">
+
+    <div>
+      <div class="cv-label">Curriculum Vitae · Professional Profile</div>
+
+      <h1>Niloy <span>Jhan</span></h1>
+
+      <p>
+        Finance and Banking undergraduate at Shahjalal University
+        of Science and Technology, with interests in financial
+        analysis, business research, data analytics and technology.
+      </p>
+
+      <p>
+        My work and interests connect financial understanding
+        with economic developments, analytical research and
+        practical technology applications.
+      </p>
+
+      <div class="cv-actions">
+        <a class="btn gold"
+          href="assets/uploads/documents/Niloy-Jhan-CV.pdf"
+          download>
+          Download Full CV ↓
+        </a>
+
+        <a class="btn secondary" href="#education">
+          View Credentials
+        </a>
+
+        <button class="btn secondary"
+          onclick="window.print()">
+          Print Profile
+        </button>
+      </div>
     </div>
-    <div class="btn-row"><span class="btn" aria-disabled="true">PDF download — awaiting approved CV</span></div>
+
+    <div class="cv-profile-card">
+      <div class="cv-monogram">NJ</div>
+      <h2>Professional Identity</h2>
+      <p>Finance × Technology × Business Intelligence</p>
+      <p>Shahjalal University of Science and Technology</p>
+      <p>Sylhet, Bangladesh</p>
+      <p>Open to relevant internships and professional opportunities.</p>
+    </div>
+
   </div>
-  <aside class="sidebar reveal">
-    <div class="sidebar-block"><h3>Professional development</h3><ul class="list-clean"><li>Career Essentials in Sustainable Tech — Microsoft & LinkedIn, 2024</li><li>Project Management Foundations: Communication — PMI, 2024</li><li>Project Management Foundations — LinkedIn Learning, 2024</li></ul></div>
-    <div class="sidebar-block"><h3>Languages</h3><ul class="list-clean"><li>Bangla — Native</li><li>English — Full professional proficiency (as stated in CVs)</li></ul></div>
-    <div class="sidebar-block"><h3>Community involvement</h3><ul class="list-clean"><li>Local flood support</li><li>Tree planting</li><li>Community tutoring</li><li>Local event assistance</li></ul></div>
-  </aside>
-</div></section>
+</section>
+
+
+<!-- QUICK FACTS -->
+
+<section class="section compact">
+  <div class="container">
+
+    <div class="cv-quick-facts">
+
+      <div class="cv-fact">
+        <strong>BBA</strong>
+        <span>Finance & Banking</span>
+      </div>
+
+      <div class="cv-fact">
+        <strong>SUST</strong>
+        <span>University</span>
+      </div>
+
+      <div class="cv-fact">
+        <strong>2027</strong>
+        <span>Expected completion</span>
+      </div>
+
+      <div class="cv-fact">
+        <strong>Finance × Tech</strong>
+        <span>Professional direction</span>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+
+<!-- MAIN CV CONTENT -->
+
+<section class="section">
+  <div class="container cv-layout">
+
+    <div class="cv-main">
+
+
+      <!-- PROFILE -->
+
+      <section class="cv-main-section" id="profile">
+
+        <div class="cv-section-heading">
+          <span class="cv-section-number">01</span>
+          <h2>Professional Profile</h2>
+        </div>
+
+        <p>
+          I am a Bachelor of Business Administration student
+          majoring in Finance and Banking at Shahjalal University
+          of Science and Technology.
+        </p>
+
+        <p>
+          My academic and independent interests span corporate
+          finance, financial markets, international business,
+          macroeconomics, research methodology and data analytics.
+          I enjoy examining business problems through financial,
+          economic and technological perspectives.
+        </p>
+
+        <p>
+          I am particularly interested in practical research,
+          financial analysis, analytical reporting and projects
+          that turn information into meaningful insights.
+        </p>
+
+      </section>
+
+
+      <!-- EDUCATION -->
+
+      <section class="cv-main-section" id="education">
+
+        <div class="cv-section-heading">
+          <span class="cv-section-number">02</span>
+          <h2>Education</h2>
+        </div>
+
+        <div class="cv-timeline">
+
+          <div class="cv-timeline-item">
+
+            <div class="cv-date">FEBRUARY 2023 – FEBRUARY 2027</div>
+
+            <h3>Bachelor of Business Administration (BBA)</h3>
+
+            <p><strong>Major:</strong> Finance and Banking</p>
+
+            <p>
+              Shahjalal University of Science and Technology (SUST)
+            </p>
+
+            <p>
+              Academic focus includes finance, banking, accounting,
+              economics, business management, international business,
+              marketing, research methodology and statistics.
+            </p>
+
+            <p><strong>Status:</strong> Expected completion 2027.</p>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- PROJECT -->
+
+      <section class="cv-main-section" id="projects">
+
+        <div class="cv-section-heading">
+          <span class="cv-section-number">03</span>
+          <h2>Selected Project</h2>
+        </div>
+
+        <div class="cv-project">
+
+          <div class="cv-project-top">
+            <span>INDEPENDENT PROJECT</span>
+            <span>PYTHON · STREAMLIT</span>
+          </div>
+
+          <h3>FINPATH AI</h3>
+
+          <p>
+            An independently developed and launched personal
+            finance analytics application.
+          </p>
+
+          <p>
+            The project uses historical market data and presents
+            financial-planning outputs through charts and reports.
+          </p>
+
+          <p>
+            <strong>Technology and focus:</strong>
+            Python, Streamlit, historical market data,
+            financial analysis and visual reporting.
+          </p>
+
+          <div class="cv-project-links">
+
+            <a href="https://lnkd.in/gGpZK9hp"
+              target="_blank" rel="noopener noreferrer">
+              Project announcement ↗
+            </a>
+
+            <a href="https://github.com/NiloyJhan"
+              target="_blank" rel="noopener noreferrer">
+              GitHub profile ↗
+            </a>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+      <!-- RESEARCH -->
+
+      <section class="cv-main-section" id="research">
+
+        <div class="cv-section-heading">
+          <span class="cv-section-number">04</span>
+          <h2>Research & Analytical Interests</h2>
+        </div>
+
+        <p>
+          My academic research exposure and developing areas
+          of interest include:
+        </p>
+
+        <div class="cv-skills">
+          <span class="cv-skill">Digital Payments</span>
+          <span class="cv-skill">Financial Technology</span>
+          <span class="cv-skill">SMEs</span>
+          <span class="cv-skill">Foreign Direct Investment</span>
+          <span class="cv-skill">Multinational Corporations</span>
+          <span class="cv-skill">Remittances</span>
+          <span class="cv-skill">Consumer Behaviour</span>
+          <span class="cv-skill">International Trade</span>
+          <span class="cv-skill">Financial Markets</span>
+          <span class="cv-skill">Macroeconomic Analysis</span>
+          <span class="cv-skill">Company Financial Analysis</span>
+          <span class="cv-skill">Business Strategy</span>
+        </div>
+
+      </section>
+
+
+      <!-- TECHNICAL SKILLS -->
+
+      <section class="cv-main-section" id="skills">
+
+        <div class="cv-section-heading">
+          <span class="cv-section-number">05</span>
+          <h2>Technical Skills & Tools</h2>
+        </div>
+
+        <h3>Programming & Data</h3>
+
+        <div class="cv-skills">
+          <span class="cv-skill">Python</span>
+          <span class="cv-skill">SQL</span>
+          <span class="cv-skill">SPSS</span>
+        </div>
+
+        <h3>Business & Analytics</h3>
+
+        <div class="cv-skills">
+          <span class="cv-skill">Microsoft Excel</span>
+          <span class="cv-skill">Power BI</span>
+          <span class="cv-skill">Financial Analysis</span>
+          <span class="cv-skill">Data Analysis</span>
+          <span class="cv-skill">Research & Reporting</span>
+        </div>
+
+        <h3>Development & Communication</h3>
+
+        <div class="cv-skills">
+          <span class="cv-skill">Git</span>
+          <span class="cv-skill">GitHub</span>
+          <span class="cv-skill">PowerPoint</span>
+          <span class="cv-skill">Presentations</span>
+          <span class="cv-skill">Analytical Writing</span>
+        </div>
+
+      </section>
+
+
+      <!-- CERTIFICATIONS -->
+
+      <section class="cv-main-section" id="certifications">
+
+        <div class="cv-section-heading">
+          <span class="cv-section-number">06</span>
+          <h2>Certifications & Professional Development</h2>
+        </div>
+
+        <div class="cv-cert">
+          <h3>Career Essentials in Sustainable Tech</h3>
+          <p>Microsoft & LinkedIn · September 2024</p>
+        </div>
+
+        <div class="cv-cert">
+          <h3>Project Management Foundations: Communication</h3>
+          <p>Project Management Institute (PMI) · July 2024</p>
+        </div>
+
+        <div class="cv-cert">
+          <h3>Project Management Foundations</h3>
+          <p>LinkedIn Learning · July 2024</p>
+        </div>
+
+      </section>
+
+
+      <!-- COMMUNITY -->
+
+      <section class="cv-main-section" id="community">
+
+        <div class="cv-section-heading">
+          <span class="cv-section-number">07</span>
+          <h2>Community Involvement</h2>
+        </div>
+
+        <p>
+          Community activities and voluntary contributions
+          have included:
+        </p>
+
+        <div class="cv-skills">
+          <span class="cv-skill">Local Flood Assistance</span>
+          <span class="cv-skill">Tree Planting</span>
+          <span class="cv-skill">Community Tutoring</span>
+          <span class="cv-skill">Durga Puja Event Assistance</span>
+        </div>
+
+      </section>
+
+
+      <!-- LANGUAGES -->
+
+      <section class="cv-main-section" id="languages">
+
+        <div class="cv-section-heading">
+          <span class="cv-section-number">08</span>
+          <h2>Languages</h2>
+        </div>
+
+        <div class="cv-cert">
+          <h3>Bangla</h3>
+          <p>Native proficiency</p>
+        </div>
+
+        <div class="cv-cert">
+          <h3>English</h3>
+          <p>Full professional proficiency</p>
+        </div>
+
+      </section>
+
+
+      <!-- ONLINE CV PDF -->
+
+      <section class="cv-pdf" id="pdf-preview">
+
+        <div class="cv-section-heading">
+          <span class="cv-section-number">PDF</span>
+          <h2>Full CV Document</h2>
+        </div>
+
+        <p>
+          View the complete PDF version of my curriculum vitae.
+        </p>
+
+        <iframe
+          src="assets/uploads/documents/Niloy-Jhan-CV.pdf"
+          title="Niloy Jhan full CV PDF"
+          loading="lazy">
+        </iframe>
+
+        <a href="assets/uploads/documents/Niloy-Jhan-CV.pdf"
+          target="_blank" rel="noopener noreferrer">
+          Open PDF in a new tab ↗
+        </a>
+
+      </section>
+
+    </div>
+
+
+    <!-- SIDEBAR -->
+
+    <aside class="cv-sidebar">
+
+      <div class="cv-side-card">
+
+        <h3>Quick Navigation</h3>
+
+        <nav class="cv-nav-links">
+
+          <a href="#profile">Professional Profile</a>
+          <a href="#education">Education</a>
+          <a href="#projects">Selected Project</a>
+          <a href="#research">Research Interests</a>
+          <a href="#skills">Technical Skills</a>
+          <a href="#certifications">Certifications</a>
+          <a href="#community">Community Involvement</a>
+          <a href="#languages">Languages</a>
+          <a href="#pdf-preview">Full CV PDF</a>
+
+        </nav>
+
+      </div>
+
+
+      <div class="cv-side-card">
+
+        <h3>Professional Direction</h3>
+
+        <ul>
+          <li>Finance & Corporate Finance</li>
+          <li>Business and Financial Analysis</li>
+          <li>Data Analytics</li>
+          <li>International Business</li>
+          <li>Research and Consulting</li>
+          <li>Finance & Technology</li>
+        </ul>
+
+      </div>
+
+
+      <div class="cv-side-card">
+
+        <h3>External Profiles</h3>
+
+        <ul>
+          <li>
+            <a href="https://www.linkedin.com/in/niloy-jha/"
+              target="_blank" rel="noopener noreferrer">
+              LinkedIn ↗
+            </a>
+          </li>
+
+          <li>
+            <a href="https://github.com/NiloyJhan"
+              target="_blank" rel="noopener noreferrer">
+              GitHub ↗
+            </a>
+          </li>
+
+          <li>
+            <a href="https://substack.com/@niloyjhan"
+              target="_blank" rel="noopener noreferrer">
+              Substack ↗
+            </a>
+          </li>
+
+          <li>
+            <a href="https://x.com/nilujha48519100"
+              target="_blank" rel="noopener noreferrer">
+              X ↗
+            </a>
+          </li>
+        </ul>
+
+      </div>
+
+    </aside>
+
+  </div>
+</section>
+
+
+<!-- CONTACT -->
+
+<section class="section dark-band">
+  <div class="container">
+
+    <div class="eyebrow">Professional opportunities</div>
+
+    <h2>Let's connect and collaborate.</h2>
+
+    <p>
+      Interested in opportunities involving finance,
+      business research, data analytics, technology
+      and international business.
+    </p>
+
+    <a class="btn gold" href="contact.html">
+      Contact Me ↗
+    </a>
+
+  </div>
+</section>
 
 </main>
 
+
 <footer class="site-footer">
   <div class="container">
+
     <div class="footer-inner">
-      <div><div class="footer-name">Niloy Jhan</div><div class="small" style="color:#9eabba">Finance × Technology × Business Intelligence</div></div>
-      <div class="footer-links">
-        <a href="https://www.linkedin.com/in/niloy-jha/" target="_blank" rel="noreferrer">LinkedIn</a>
-        <a href="https://github.com/NiloyJhan" target="_blank" rel="noreferrer">GitHub</a>
-        <a href="https://substack.com/@niloyjhan" target="_blank" rel="noreferrer">Substack</a>
-        <a href="https://x.com/nilujha48519100" target="_blank" rel="noreferrer">X</a>
+
+      <div>
+        <div class="footer-name">Niloy Jhan</div>
+        <div class="small" style="color:#9eabba">
+          Finance × Technology × Business Intelligence
+        </div>
       </div>
+
+      <div class="footer-links">
+        <a href="https://www.linkedin.com/in/niloy-jha/"
+          target="_blank" rel="noopener noreferrer">LinkedIn</a>
+
+        <a href="https://github.com/NiloyJhan"
+          target="_blank" rel="noopener noreferrer">GitHub</a>
+
+        <a href="https://substack.com/@niloyjhan"
+          target="_blank" rel="noopener noreferrer">Substack</a>
+
+        <a href="https://x.com/nilujha48519100"
+          target="_blank" rel="noopener noreferrer">X</a>
+      </div>
+
     </div>
-    <div class="footer-bottom">© <span data-year></span> Niloy Jhan. Personal portfolio. Built for GitHub Pages.</div>
+
+    <div class="footer-bottom">
+      © <span data-year></span> Niloy Jhan. Personal portfolio.
+    </div>
+
   </div>
 </footer>
 
 <script src="assets/script.js"></script>
+
 </body>
 </html>
