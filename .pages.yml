@@ -13,6 +13,7 @@ media:
     extensions: [pdf, ppt, pptx, pptm, doc, docx, xls, xlsx, xlsm, csv, ods, odt, odp, txt]
 
 content:
+
   # ==========================================
   # WEBSITE PAGES
   # ==========================================
@@ -107,7 +108,7 @@ content:
         list: true
 
       - name: attachments
-        label: Supporting Files (Excel, PDF, Word, PowerPoint)
+        label: Excel, PDF, Word & PowerPoint Files
         type: file
         options:
           media: documents
@@ -119,9 +120,10 @@ content:
         default: false
 
       - name: body
-        label: Complete Article Content
+        label: Paste Your Complete Article Here
         type: rich-text
         options:
+          format: html
           media: images
 
   # ==========================================
@@ -140,7 +142,7 @@ content:
       default:
         sort: date
         order: desc
-      search: [title, category]
+      search: [title, category, tags]
 
     fields:
       - name: title
@@ -173,6 +175,11 @@ content:
           media: images
           multiple: true
 
+      - name: tags
+        label: Research Keywords
+        type: string
+        list: true
+
       - name: report_file
         label: Complete Reports & Supporting Files
         type: file
@@ -180,20 +187,16 @@ content:
           media: documents
           multiple: true
 
-      - name: tags
-        label: Research Keywords
-        type: string
-        list: true
-
       - name: published
         label: Publish on Website
         type: boolean
         default: false
 
       - name: body
-        label: Full Research & Analysis
+        label: Paste Complete Research & Analysis
         type: rich-text
         options:
+          format: html
           media: images
 
   # ==========================================
@@ -221,7 +224,7 @@ content:
         required: true
 
       - name: date
-        label: Date
+        label: Publication Date
         type: date
 
       - name: industry
@@ -258,9 +261,10 @@ content:
         default: false
 
       - name: body
-        label: Complete Case Study
+        label: Paste Complete Case Study
         type: rich-text
         options:
+          format: html
           media: images
 
   # ==========================================
@@ -288,7 +292,7 @@ content:
         required: true
 
       - name: date
-        label: Date
+        label: Project Date
         type: date
 
       - name: category
@@ -330,9 +334,10 @@ content:
         default: false
 
       - name: body
-        label: Complete Project Details
+        label: Paste Complete Project Details
         type: rich-text
         options:
+          format: html
           media: images
 
   # ==========================================
@@ -374,7 +379,7 @@ content:
           media: images
 
       - name: presentation_file
-        label: Upload Presentation & Documents
+        label: Upload PowerPoint, PDF, Excel or Word
         type: file
         options:
           media: documents
@@ -386,7 +391,8 @@ content:
         default: false
 
       - name: body
-        label: Additional Description & Details
+        label: Additional Description
         type: rich-text
         options:
+          format: html
           media: images
