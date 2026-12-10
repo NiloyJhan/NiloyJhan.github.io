@@ -2,117 +2,852 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Niloy Jhan — Finance, Technology, Business Intelligence, Research and Data Analytics.">
-  <meta name="theme-color" content="#10213d">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#14233D">
+<meta name="description" content="Niloy Jhan — Finance, Technology and Business Intelligence. Explore my projects, research and professional interests.">
 
-  <meta property="og:title" content="Niloy Jhan | Finance × Technology × Business Intelligence">
-  <meta property="og:description" content="Explore my research, projects, publications and professional work.">
-  <meta property="og:type" content="website">
-  
+<title>Niloy Jhan | Personal Portfolio</title>
 
-  <title>Niloy Jhan | Finance × Technology × Business Intelligence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="assets/styles.css">
+<style>
+:root {
+  --navy:#14233D;
+  --navy2:#203653;
+  --gold:#B49B58;
+  --ivory:#F8F7F3;
+  --white:#FFFFFF;
+  --ink:#263247;
+  --muted:#747C89;
+  --line:#E8E5DD;
+}
+
+* { box-sizing:border-box; }
+
+html {
+  scroll-behavior:smooth;
+  scroll-padding-top:90px;
+}
+
+body {
+  margin:0;
+  background:var(--ivory);
+  color:var(--ink);
+  font-family:'DM Sans',sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+
+a { color:inherit; }
+
+.container {
+  width:min(1160px,89%);
+  margin:auto;
+}
+
+/* NAVIGATION */
+
+.header {
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:rgba(248,247,243,.96);
+  border-bottom:1px solid var(--line);
+  backdrop-filter:blur(15px);
+}
+
+.nav {
+  min-height:76px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:25px;
+}
+
+.brand {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  text-decoration:none;
+  color:var(--navy);
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:3px;
+}
+
+.brand-symbol {
+  width:38px;
+  height:38px;
+  display:grid;
+  place-items:center;
+  border:1px solid var(--gold);
+  border-radius:50%;
+  font-family:'Playfair Display',serif;
+  font-size:16px;
+  letter-spacing:0;
+}
+
+.nav-links {
+  display:flex;
+  align-items:center;
+  gap:23px;
+}
+
+.nav-links a {
+  text-decoration:none;
+  font-size:11px;
+  color:var(--muted);
+  transition:.2s;
+}
+
+.nav-links a:hover {
+  color:var(--gold);
+}
+
+.nav-links .contact-link {
+  border:1px solid var(--gold);
+  padding:11px 16px;
+  color:var(--navy);
+}
+
+.menu-button {
+  display:none;
+  background:none;
+  border:1px solid var(--line);
+  padding:9px 13px;
+  color:var(--navy);
+  cursor:pointer;
+}
+
+/* HERO */
+
+.hero {
+  padding:75px 0 85px;
+  overflow:hidden;
+  background:
+    radial-gradient(circle at 85% 20%,rgba(180,155,88,.09),transparent 28%),
+    var(--ivory);
+}
+
+.hero-grid {
+  display:grid;
+  grid-template-columns:1.08fr .92fr;
+  align-items:center;
+  gap:65px;
+}
+
+.eyebrow {
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:3px;
+  color:var(--gold);
+  text-transform:uppercase;
+}
+
+.hero h1 {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(44px,5.7vw,72px);
+  line-height:1.12;
+  letter-spacing:-1.5px;
+  font-weight:500;
+  color:var(--navy);
+  margin:24px 0 22px;
+}
+
+.hero h1 span {
+  color:var(--gold);
+}
+
+.hero-intro {
+  max-width:490px;
+  font-size:15px;
+  line-height:1.9;
+  color:#626C7C;
+}
+
+.hero-rule {
+  width:55px;
+  height:2px;
+  background:var(--gold);
+  margin:27px 0;
+}
+
+.education {
+  font-size:11px;
+  color:var(--muted);
+  line-height:1.8;
+  margin-top:24px;
+}
+
+.education strong {
+  color:var(--navy);
+}
+
+.actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-top:30px;
+}
+
+.button {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:12px;
+  min-height:46px;
+  padding:13px 21px;
+  background:var(--navy);
+  color:white;
+  text-decoration:none;
+  font-size:11px;
+  font-weight:600;
+  border:1px solid var(--navy);
+  transition:.25s;
+}
+
+.button:hover {
+  background:var(--navy2);
+  transform:translateY(-3px);
+}
+
+.button.outline {
+  background:transparent;
+  color:var(--navy);
+}
+
+.button.outline:hover {
+  background:white;
+}
+
+/* PORTRAIT */
+
+.photo-column {
+  display:flex;
+  justify-content:flex-end;
+}
+
+.photo-wrap {
+  width:min(100%,425px);
+  position:relative;
+  padding:0 0 27px 27px;
+}
+
+.photo-wrap::before {
+  content:"";
+  position:absolute;
+  left:0;
+  bottom:0;
+  width:78%;
+  height:80%;
+  border:1px solid var(--gold);
+}
+
+.photo-frame {
+  position:relative;
+  z-index:1;
+  width:100%;
+  height:520px;
+  overflow:hidden;
+  background:#E9E7E0;
+  border:8px solid white;
+  box-shadow:0 18px 55px rgba(20,35,61,.10);
+}
+
+.photo-frame img {
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center 20%;
+}
+
+.photo-caption {
+  position:absolute;
+  z-index:2;
+  right:-14px;
+  bottom:50px;
+  background:white;
+  border-left:3px solid var(--gold);
+  padding:15px 20px;
+  box-shadow:0 8px 30px rgba(20,35,61,.10);
+}
+
+.photo-caption strong {
+  display:block;
+  color:var(--navy);
+  font-size:11px;
+  letter-spacing:1.5px;
+}
+
+.photo-caption span {
+  display:block;
+  color:var(--muted);
+  font-size:10px;
+  margin-top:6px;
+}
+
+/* SOCIAL LINKS */
+
+.social-row {
+  display:flex;
+  align-items:center;
+  gap:20px;
+  margin-top:27px;
+}
+
+.social-row a {
+  color:var(--muted);
+  font-size:11px;
+  text-decoration:none;
+  border-bottom:1px solid transparent;
+  padding-bottom:4px;
+}
+
+.social-row a:hover {
+  color:var(--navy);
+  border-color:var(--gold);
+}
+
+/* INTERESTS */
+
+.interests {
+  background:white;
+  padding:82px 0;
+}
+
+.section-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  gap:30px;
+  margin-bottom:35px;
+}
+
+.section-top h2 {
+  font-family:'Playfair Display',serif;
+  font-size:40px;
+  line-height:1.2;
+  font-weight:500;
+  color:var(--navy);
+  margin:12px 0 0;
+}
+
+.section-top p {
+  max-width:390px;
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.9;
+  margin:0;
+}
+
+.interest-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+}
+
+.interest-card {
+  padding:32px 25px;
+  border-right:1px solid var(--line);
+  transition:background .25s;
+}
+
+.interest-card:first-child {
+  padding-left:0;
+}
+
+.interest-card:last-child {
+  border-right:0;
+}
+
+.interest-card:hover {
+  background:var(--ivory);
+}
+
+.interest-number {
+  color:var(--gold);
+  font-size:11px;
+  letter-spacing:2px;
+}
+
+.interest-card h3 {
+  font-family:'Playfair Display',serif;
+  font-size:23px;
+  font-weight:500;
+  color:var(--navy);
+  margin:25px 0 12px;
+}
+
+.interest-card p {
+  font-size:12px;
+  color:var(--muted);
+  line-height:1.9;
+  min-height:68px;
+}
+
+.interest-card a {
+  font-size:11px;
+  font-weight:700;
+  color:var(--navy);
+  text-decoration:none;
+  border-bottom:1px solid var(--gold);
+  padding-bottom:5px;
+}
+
+.interest-card a:hover {
+  color:var(--gold);
+}
+
+/* FEATURED WORK */
+
+.work-section {
+  padding:85px 0;
+}
+
+.featured {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  background:var(--navy);
+  color:white;
+  min-height:350px;
+}
+
+.featured-content {
+  padding:48px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+
+.featured-label {
+  color:#D2B978;
+  font-size:10px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  font-weight:700;
+}
+
+.featured h2 {
+  font-family:'Playfair Display',serif;
+  font-size:43px;
+  font-weight:500;
+  margin:20px 0;
+}
+
+.featured p {
+  color:#D4DCE7;
+  font-size:13px;
+  line-height:1.9;
+  max-width:450px;
+}
+
+.featured .button {
+  background:var(--gold);
+  color:var(--navy);
+  border-color:var(--gold);
+  align-self:flex-start;
+  margin-top:15px;
+}
+
+.featured-art {
+  position:relative;
+  overflow:hidden;
+  min-height:350px;
+  background:
+    radial-gradient(circle at 65% 40%,#526985 0,transparent 32%),
+    linear-gradient(140deg,#293F5D,#0C192D);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.art-panel {
+  width:76%;
+  padding:28px;
+  border:1px solid rgba(255,255,255,.22);
+  background:rgba(255,255,255,.055);
+  backdrop-filter:blur(8px);
+}
+
+.art-top {
+  display:flex;
+  justify-content:space-between;
+  font-size:9px;
+  letter-spacing:2px;
+  color:#D6C28D;
+  margin-bottom:30px;
+}
+
+.art-title {
+  font-family:'Playfair Display',serif;
+  font-size:32px;
+  color:white;
+}
+
+.art-subtitle {
+  color:#D4DCE7;
+  font-size:11px;
+  margin-top:9px;
+}
+
+.art-line {
+  height:1px;
+  background:rgba(255,255,255,.25);
+  margin:25px 0;
+}
+
+.art-bottom {
+  display:flex;
+  justify-content:space-between;
+  color:#D6C28D;
+  font-size:10px;
+  letter-spacing:1px;
+}
+
+/* WRITING */
+
+.writing {
+  padding:80px 0;
+  background:#EFEEE8;
+}
+
+.writing-content {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:35px;
+}
+
+.writing h2 {
+  font-family:'Playfair Display',serif;
+  font-size:37px;
+  font-weight:500;
+  color:var(--navy);
+  margin:12px 0;
+}
+
+.writing p {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.9;
+  max-width:520px;
+}
+
+/* CONTACT */
+
+.contact {
+  padding:70px 0;
+  background:var(--navy);
+  color:white;
+}
+
+.contact-content {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:30px;
+}
+
+.contact h2 {
+  font-family:'Playfair Display',serif;
+  font-size:39px;
+  font-weight:500;
+  margin:12px 0;
+}
+
+.contact p {
+  color:#C8D2E0;
+  font-size:12px;
+  line-height:1.8;
+  max-width:500px;
+}
+
+.contact .button {
+  background:var(--gold);
+  border-color:var(--gold);
+  color:var(--navy);
+  white-space:nowrap;
+}
+
+/* FOOTER */
+
+.footer {
+  background:#0C182B;
+  padding:30px 0;
+  color:white;
+}
+
+.footer-content {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+  flex-wrap:wrap;
+}
+
+.footer-name {
+  font-family:'Playfair Display',serif;
+  font-size:21px;
+}
+
+.footer-note {
+  color:#AAB5C5;
+  font-size:10px;
+  margin-top:6px;
+}
+
+.footer-links {
+  display:flex;
+  flex-wrap:wrap;
+  gap:20px;
+}
+
+.footer-links a {
+  color:#D4DCE7;
+  text-decoration:none;
+  font-size:10px;
+}
+
+.footer-links a:hover {
+  color:#D6C28D;
+}
+
+.copyright {
+  border-top:1px solid #29374D;
+  padding-top:17px;
+  margin-top:23px;
+  color:#8E9BAE;
+  font-size:10px;
+}
+
+/* SCROLL EFFECT */
+
+.reveal {
+  opacity:0;
+  transform:translateY(16px);
+  transition:opacity .7s ease,transform .7s ease;
+}
+
+.reveal.visible {
+  opacity:1;
+  transform:translateY(0);
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    scroll-behavior:auto!important;
+    transition:none!important;
+  }
+  .reveal {
+    opacity:1;
+    transform:none;
+  }
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1000px) {
+  .nav-links { gap:13px; }
+  .nav-links a { font-size:10px; }
+  .hero-grid { gap:35px; }
+  .photo-frame { height:460px; }
+}
+
+@media(max-width:760px) {
+  .nav { min-height:68px; }
+
+  .menu-button { display:block; }
+
+  .nav-links {
+    display:none;
+    position:absolute;
+    top:68px;
+    left:0;
+    right:0;
+    padding:20px 6%;
+    background:var(--ivory);
+    border-bottom:1px solid var(--line);
+    flex-direction:column;
+    align-items:flex-start;
+    gap:18px;
+  }
+
+  .nav-links.open { display:flex; }
+
+  .nav-links a { font-size:13px; }
+
+  .hero { padding:55px 0 70px; }
+
+  .hero-grid {
+    grid-template-columns:1fr;
+    gap:38px;
+  }
+
+  .photo-column {
+    justify-content:center;
+  }
+
+  .photo-wrap {
+    max-width:390px;
+  }
+
+  .photo-frame { height:460px; }
+
+  .section-top {
+    display:block;
+  }
+
+  .section-top p { margin-top:18px; }
+
+  .interest-grid {
+    grid-template-columns:1fr;
+  }
+
+  .interest-card,
+  .interest-card:first-child {
+    padding:27px 0;
+    border-right:0;
+    border-bottom:1px solid var(--line);
+  }
+
+  .interest-card:last-child { border-bottom:0; }
+
+  .interest-card p { min-height:0; }
+
+  .featured {
+    grid-template-columns:1fr;
+  }
+
+  .featured-art { min-height:270px; }
+
+  .writing-content,
+  .contact-content {
+    flex-direction:column;
+    align-items:flex-start;
+  }
+}
+
+@media(max-width:480px) {
+  .hero h1 { font-size:43px; }
+  .photo-frame { height:400px; }
+  .photo-caption { right:-5px; }
+  .section-top h2 { font-size:34px; }
+  .featured-content { padding:30px 24px; }
+  .featured h2 { font-size:36px; }
+  .writing h2,.contact h2 { font-size:33px; }
+  .footer-content { flex-direction:column; align-items:flex-start; }
+}
+</style>
 </head>
 
-<body data-page="home">
+<body>
 
-<a href="#main-content" class="skip-link">Skip to content</a>
+<!-- HEADER -->
 
-<!-- NAVIGATION -->
-<header class="site-header">
-  <div class="container nav-wrap">
+<header class="header">
+  <div class="container nav">
 
-    <a class="brand" href="index.html" aria-label="Niloy Jhan home">
-      <span class="brand-mark">NJ</span>
-      <span class="brand-name">NILOY JHAN</span>
+    <a href="index.html" class="brand">
+      <span class="brand-symbol">NJ</span>
+      <span>NILOY JHAN</span>
     </a>
 
-    <button class="menu-toggle"
-      aria-expanded="false"
-      aria-label="Open navigation">
+    <button class="menu-button" id="menuButton"
+      aria-expanded="false" aria-controls="navigation">
       Menu
     </button>
 
-    <nav class="nav-links" aria-label="Main navigation">
-      <a href="index.html" data-page="home">Home</a>
-      <a href="about.html" data-page="about">About</a>
-      <a href="projects.html" data-page="projects">Projects</a>
-      <a href="articles.html" data-page="articles">Articles & Publications</a>
-      <a href="finance-business.html" data-page="finance">Finance & Business</a>
-      <a href="research.html" data-page="research">Research</a>
-      <a href="cv.html" data-page="cv">CV & Credentials</a>
-      <a href="contact.html" data-page="contact">Contact</a>
+    <nav class="nav-links" id="navigation">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="projects.html">Projects</a>
+      <a href="articles.html">Publications</a>
+      <a href="finance-business.html">Finance & Business</a>
+      <a href="research.html">Research</a>
+      <a href="cv.html">CV</a>
+      <a href="contact.html" class="contact-link">Contact</a>
     </nav>
 
   </div>
 </header>
 
-<main id="main-content">
+<main>
 
-<!-- HERO SECTION -->
+<!-- HERO -->
+
 <section class="hero">
   <div class="container hero-grid">
 
-    <div class="reveal">
+    <div class="hero-copy reveal">
 
       <div class="eyebrow">
-        Personal Portfolio · Bangladesh
+        Finance · Technology · Global Business
       </div>
 
       <h1>
-        Finance <span>×</span><br>
-        Technology <span>×</span><br>
-        Business Intelligence
+        Ideas,<br>
+        Analysis <span>&</span><br>
+        Perspectives.
       </h1>
 
-      <div class="hero-kicker">
-        A multidisciplinary business perspective.
-      </div>
-
-      <div class="gold-rule"></div>
-
-      <p class="lead">
+      <p class="hero-intro">
         I explore the intersection of finance, technology and global
-        business through analytical research, data-driven projects
-        and independent investigations. My interests span financial
-        markets, economics, emerging technologies and the forces
-        shaping businesses and industries.
+        business through research, analytical thinking and practical
+        projects.
       </p>
 
-      <div class="btn-row">
-        <a class="btn" href="projects.html">
-          Explore my work <span>↗</span>
+      <div class="hero-rule"></div>
+
+      <div class="actions">
+        <a href="projects.html" class="button">
+          Explore My Work <span>↗</span>
         </a>
 
-        <a class="btn secondary" href="about.html">
-          About me
+        <a href="cv.html" class="button outline">
+          View My CV
         </a>
       </div>
 
-      <p class="small" style="margin-top:22px">
-        BBA Student · Finance and Banking · Shahjalal University
-        of Science and Technology
-      </p>
+      <div class="education">
+        <strong>BBA · Finance</strong><br>
+        Shahjalal University of Science and Technology (SUST), Bangladesh
+      </div>
+
+      <div class="social-row">
+        <a href="https://www.linkedin.com/in/niloy-jha/"
+           target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+
+        <a href="https://github.com/NiloyJhan"
+           target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+
+        <a href="https://substack.com/@niloyjhan"
+           target="_blank" rel="noopener noreferrer">Substack ↗</a>
+      </div>
 
     </div>
 
-    <!-- PROFESSIONAL PORTRAIT -->
-    <div class="hero-visual reveal">
+    <!-- YOUR ACTUAL PROFESSIONAL PHOTO -->
 
-      <div class="portrait-frame portrait-photo">
-        <img
-          src="assets/niloy-jhan-profile.png"
-          alt="Professional portrait of Niloy Jhan"
-          fetchpriority="high"
-        >
-      </div>
+    <div class="photo-column reveal">
 
-      <div class="hero-caption">
-        Curiosity across disciplines.<br>
-        Evidence in every project.
+      <div class="photo-wrap">
+
+        <div class="photo-frame">
+          <img
+            src="assets/niloy-jhan-profile.png"
+            alt="Niloy Jhan — professional portrait"
+            fetchpriority="high">
+        </div>
+
+        <div class="photo-caption">
+          <strong>NILOY JHAN</strong>
+          <span>Finance × Technology × Business</span>
+        </div>
+
       </div>
 
     </div>
@@ -122,673 +857,294 @@
 
 
 <!-- PROFESSIONAL INTERESTS -->
-<section class="container">
 
-  <div class="stat-strip reveal">
-
-    <div class="stat">
-      <strong>Finance</strong>
-      <span>Academic foundation</span>
-    </div>
-
-    <div class="stat">
-      <strong>Technology</strong>
-      <span>Practical exploration</span>
-    </div>
-
-    <div class="stat">
-      <strong>Global Business</strong>
-      <span>Intellectual focus</span>
-    </div>
-
-    <div class="stat">
-      <strong>Research</strong>
-      <span>Evidence-led thinking</span>
-    </div>
-
-  </div>
-
-</section>
-
-
-<!-- CORE DOMAINS -->
-<section class="section">
-
+<section class="interests">
   <div class="container">
 
-    <div class="section-head reveal">
-
+    <div class="section-top reveal">
       <div>
-        <div class="eyebrow">What I work across</div>
-        <h2>
-          One perspective.<br>
-          Multiple disciplines.
-        </h2>
+        <div class="eyebrow">Areas of interest</div>
+        <h2>Where my curiosity leads.</h2>
       </div>
 
       <p>
-        My interests connect financial understanding with technology,
-        business analysis and the wider economic environment in which
-        organisations operate.
+        Exploring connected disciplines through financial understanding,
+        business research and technology.
       </p>
-
     </div>
 
+    <div class="interest-grid">
 
-    <div class="grid-3">
-
-      <article class="card reveal">
-
-        <div class="number">01 / FINANCE</div>
-
+      <article class="interest-card reveal">
+        <div class="interest-number">01 / FINANCE</div>
         <h3>Finance & Investment</h3>
-
         <p>
-          Financial analysis, investment research, corporate finance,
-          portfolio management, financial markets and the relationship
-          between risk and return.
+          Financial markets, corporate finance, company analysis
+          and investment research.
         </p>
-
-        <a class="card-link" href="finance-business.html">
-          Explore focus
-        </a>
-
+        <a href="finance-business.html">Explore finance →</a>
       </article>
 
-
-      <article class="card reveal">
-
-        <div class="number">02 / TECHNOLOGY</div>
-
+      <article class="interest-card reveal">
+        <div class="interest-number">02 / TECHNOLOGY</div>
         <h3>Technology & Analytics</h3>
-
         <p>
-          Python, data analytics, artificial intelligence, machine
-          learning, automation and practical applications of
-          technology in business and finance.
+          Python, data analytics, artificial intelligence and
+          technology-driven problem-solving.
         </p>
-
-        <a class="card-link" href="projects.html">
-          Explore projects
-        </a>
-
+        <a href="projects.html">Explore projects →</a>
       </article>
 
-
-      <article class="card reveal">
-
-        <div class="number">03 / GLOBAL BUSINESS</div>
-
-        <h3>Economics & Industry</h3>
-
+      <article class="interest-card reveal">
+        <div class="interest-number">03 / GLOBAL BUSINESS</div>
+        <h3>Economics & Business</h3>
         <p>
-          International trade, geopolitics, macroeconomic developments,
-          foreign investment, industry structures and corporate strategy.
+          International trade, macroeconomics, foreign investment
+          and business strategy.
         </p>
-
-        <a class="card-link" href="finance-business.html">
-          Explore analysis
-        </a>
-
+        <a href="research.html">Explore research →</a>
       </article>
 
     </div>
-
   </div>
-
 </section>
 
 
-<!-- FEATURED PROJECT -->
-<section class="section dark-band">
+<!-- SELECTED WORK -->
 
-  <div class="container grid-2">
+<section class="work-section">
+  <div class="container">
+
+    <div class="section-top reveal">
+      <div>
+        <div class="eyebrow">Selected work</div>
+        <h2>From ideas to application.</h2>
+      </div>
+
+      <p>
+        A selection of practical work connecting financial concepts,
+        analytical research and technology.
+      </p>
+    </div>
+
+    <article class="featured reveal">
+
+      <div class="featured-content">
+
+        <div class="featured-label">
+          Featured Project · FINPATH AI
+        </div>
+
+        <h2>FINPATH AI</h2>
+
+        <p>
+          An independently developed personal finance analytics
+          application built using Python and Streamlit.
+        </p>
+
+        <p>
+          Exploring how programming and financial analysis can
+          support data-driven financial planning.
+        </p>
+
+        <a href="https://lnkd.in/gGpZK9hp"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="button">
+          View Project Announcement ↗
+        </a>
+
+      </div>
+
+      <div class="featured-art">
+
+        <div class="art-panel">
+
+          <div class="art-top">
+            <span>FINANCIAL ANALYTICS</span>
+            <span>01 / 01</span>
+          </div>
+
+          <div class="art-title">FINPATH AI</div>
+
+          <div class="art-subtitle">
+            Finance · Python · Data Analytics
+          </div>
+
+          <div class="art-line"></div>
+
+          <div class="art-bottom">
+            <span>DATA</span>
+            <span>ANALYSIS</span>
+            <span>INSIGHTS</span>
+          </div>
+
+        </div>
+
+      </div>
+
+    </article>
+
+  </div>
+</section>
+
+
+<!-- PUBLICATIONS -->
+
+<section class="writing">
+  <div class="container writing-content">
 
     <div class="reveal">
 
-      <div class="eyebrow">Featured project</div>
+      <div class="eyebrow">Research & independent writing</div>
 
-      <h2>FINPATH AI</h2>
-
-      <p class="lead" style="color:#d3dbe5">
-        An AI-powered financial planning and investment analysis project.
-      </p>
+      <h2>Ideas worth exploring.</h2>
 
       <p>
-        FINPATH AI explores the application of technology to financial
-        planning, portfolio optimisation, risk management and investment
-        forecasting. The project reflects my interest in combining
-        financial concepts with practical programming and analytical tools.
-      </p>
-
-      <div class="btn-row">
-
-        <a class="btn gold"
-           href="https://lnkd.in/gGpZK9hp"
-           target="_blank"
-           rel="noopener noreferrer">
-          View project announcement ↗
-        </a>
-
-        <a class="btn secondary"
-           style="color:white;border-color:#71809a"
-           href="projects.html">
-          Project details
-        </a>
-
-      </div>
-
-    </div>
-
-
-    <div class="project-visual reveal">
-
-      <div class="mini-label">
-        Project overview · Conceptual illustration
-      </div>
-
-      <div class="mini-title">
-        Financial planning through data and modelling.
-      </div>
-
-      <div class="flow-line">
-        <span class="flow-node">Financial data</span>
-        <span class="flow-arrow">→</span>
-        <span class="flow-node">Analysis</span>
-        <span class="flow-arrow">→</span>
-        <span class="flow-node">Insights</span>
-      </div>
-
-    </div>
-
-  </div>
-
-</section>
-
-
-<!-- RESEARCH AND WRITING -->
-<section class="section">
-
-  <div class="container">
-
-    <div class="section-head reveal">
-
-      <div>
-        <div class="eyebrow">Research & writing</div>
-        <h2>
-          Ideas examined,<br>
-          not just headlines repeated.
-        </h2>
-      </div>
-
-      <p>
-        I am interested in understanding why economic, financial
-        and business developments matter — and how they influence
-        companies, markets, industries and decisions.
+        My writing and analysis examine business, financial markets,
+        economics, technology and wider developments shaping the
+        global business environment.
       </p>
 
     </div>
 
-
-    <div class="grid-2">
-
-      <article class="card reveal">
-
-        <div class="article-meta">Academic research</div>
-
-        <h3>Business and Economic Research</h3>
-
-        <p>
-          My research interests include digital payments, SMEs,
-          multinational corporations, foreign direct investment,
-          international trade, remittances and consumer behaviour.
-        </p>
-
-        <a class="card-link" href="research.html">
-          Explore research
-        </a>
-
-      </article>
-
-
-      <article class="card reveal">
-
-        <div class="article-meta">Independent publishing</div>
-
-        <h3>Legatus — Substack</h3>
-
-        <p>
-          An independent publishing space for developing ideas,
-          sharing perspectives and exploring business, economics
-          and wider intellectual interests.
-        </p>
-
-        <a class="card-link"
-           href="https://substack.com/@niloyjhan"
-           target="_blank"
-           rel="noopener noreferrer">
-          Visit Substack
-        </a>
-
-      </article>
-
-    </div>
-
-  </div>
-
-</section>
-
-
-<!-- LATEST PUBLICATIONS: CONNECTED TO PAGES CMS -->
-<section class="section">
-
-  <div class="container">
-
-    <div class="section-head reveal">
-
-      <div>
-        <div class="eyebrow">Recently published</div>
-        <h2>
-          Latest Articles<br>
-          & Publications
-        </h2>
-      </div>
-
-      <p>
-        Original writing, financial analysis, research reports
-        and independent perspectives. New publications will
-        appear here automatically after publication.
-      </p>
-
-    </div>
-
-
-    <div id="latest-publications" class="grid-3">
-
-      <article class="card reveal">
-        <div class="card-content">
-          <div class="article-meta">Publications</div>
-          <h3>Loading latest publications...</h3>
-          <p>
-            Published articles will appear here.
-          </p>
-        </div>
-      </article>
-
-    </div>
-
-
-    <div class="btn-row reveal" style="margin-top:35px">
-
-      <a class="btn" href="articles.html">
-        Explore all publications <span>↗</span>
+    <div class="reveal">
+      <a href="articles.html" class="button">
+        Explore Articles & Publications ↗
       </a>
-
+      <p style="font-size:10px;margin-top:15px">
+        Research, articles, analytical reports and presentations.
+      </p>
     </div>
 
   </div>
-
 </section>
 
 
-<!-- PROFESSIONAL APPROACH -->
-<section class="section">
+<!-- CONTACT -->
 
-  <div class="container">
+<section class="contact">
+  <div class="container contact-content">
 
-    <div class="section-head reveal">
+    <div class="reveal">
+      <div class="eyebrow">Connect & collaborate</div>
 
-      <div>
-        <div class="eyebrow">How I approach work</div>
-        <h2>
-          Research.<br>
-          Analyse. Build.
-        </h2>
-      </div>
+      <h2>Let's connect.</h2>
 
       <p>
-        I enjoy independent investigation, collaborative projects
-        and translating complex information into clear,
-        practical insights.
+        Open to professional opportunities, internships,
+        research collaborations and meaningful connections
+        across finance, technology and global business.
       </p>
-
     </div>
 
-
-    <div class="grid-3">
-
-      <article class="card reveal">
-        <div class="number">01 / INVESTIGATE</div>
-        <h3>Independent Research</h3>
-        <p>
-          Exploring questions, reviewing evidence, understanding
-          industries and developing informed perspectives.
-        </p>
-      </article>
-
-      <article class="card reveal">
-        <div class="number">02 / ANALYSE</div>
-        <h3>Data & Decision Making</h3>
-        <p>
-          Using analytical thinking, financial tools and data
-          to examine patterns and evaluate business questions.
-        </p>
-      </article>
-
-      <article class="card reveal">
-        <div class="number">03 / CREATE</div>
-        <h3>Practical Projects</h3>
-        <p>
-          Developing research outputs, technical projects,
-          analytical reports and presentations.
-        </p>
-      </article>
-
+    <div class="reveal">
+      <a href="contact.html" class="button">
+        Get in Touch ↗
+      </a>
     </div>
 
   </div>
-
-</section>
-
-
-<!-- OPPORTUNITIES -->
-<section class="section compact">
-
-  <div class="container dark-band" style="padding:38px 42px">
-
-    <div class="eyebrow">Opportunities & collaboration</div>
-
-    <h2 style="margin:10px 0 12px">
-      Open to internships and professional opportunities.
-    </h2>
-
-    <p>
-      Interested in opportunities where finance, research,
-      analytics, technology and international business meet.
-    </p>
-
-    <div class="btn-row">
-
-      <a class="btn gold" href="contact.html">
-        Get in touch ↗
-      </a>
-
-      <a class="btn secondary"
-         style="color:white;border-color:#71809a"
-         href="cv.html">
-        View credentials
-      </a>
-
-    </div>
-
-  </div>
-
 </section>
 
 </main>
 
 
 <!-- FOOTER -->
-<footer class="site-footer">
 
+<footer class="footer">
   <div class="container">
 
-    <div class="footer-inner">
+    <div class="footer-content">
 
       <div>
-
         <div class="footer-name">Niloy Jhan</div>
-
-        <div class="small" style="color:#9eabba">
+        <div class="footer-note">
           Finance × Technology × Business Intelligence
         </div>
-
       </div>
-
 
       <div class="footer-links">
 
         <a href="https://www.linkedin.com/in/niloy-jha/"
-           target="_blank"
-           rel="noopener noreferrer">
-          LinkedIn
-        </a>
+           target="_blank" rel="noopener noreferrer">LinkedIn</a>
 
         <a href="https://github.com/NiloyJhan"
-           target="_blank"
-           rel="noopener noreferrer">
-          GitHub
-        </a>
+           target="_blank" rel="noopener noreferrer">GitHub</a>
 
         <a href="https://substack.com/@niloyjhan"
-           target="_blank"
-           rel="noopener noreferrer">
-          Substack
-        </a>
+           target="_blank" rel="noopener noreferrer">Substack</a>
 
         <a href="https://x.com/nilujha48519100"
-           target="_blank"
-           rel="noopener noreferrer">
-          X
-        </a>
+           target="_blank" rel="noopener noreferrer">X</a>
+
+        <a href="contact.html">Contact</a>
 
       </div>
 
     </div>
 
-
-    <div class="footer-bottom">
-      © <span data-year></span> Niloy Jhan.
-      Personal portfolio. Built with GitHub Pages.
+    <div class="copyright">
+      © <span id="currentYear"></span> Niloy Jhan. All rights reserved.
     </div>
 
   </div>
-
 </footer>
 
 
-<!-- LATEST PUBLICATIONS LOADER -->
 <script>
-(function () {
+/* MOBILE NAVIGATION */
 
-  const container = document.getElementById("latest-publications");
+const menuButton = document.getElementById("menuButton");
+const navigation = document.getElementById("navigation");
 
-  const API =
-    "https://api.github.com/repos/NiloyJhan/NiloyJhan.github.io/contents/content/articles?ref=main";
+menuButton.addEventListener("click", function() {
+  const open = navigation.classList.toggle("open");
 
-  function escapeHTML(value) {
-    return String(value || "").replace(/[&<>"']/g, function (char) {
-      return {
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#39;"
-      }[char];
-    });
-  }
+  menuButton.setAttribute("aria-expanded", String(open));
+  menuButton.textContent = open ? "Close" : "Menu";
+});
 
-  function parseArticle(text, filename) {
+navigation.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", function() {
+    navigation.classList.remove("open");
+    menuButton.setAttribute("aria-expanded", "false");
+    menuButton.textContent = "Menu";
+  });
+});
 
-    const match = text.match(
-      /^---\s*\r?\n([\s\S]*?)\r?\n---\s*\r?\n?([\s\S]*)$/
-    );
+/* CURRENT YEAR */
 
-    if (!match) return null;
+document.getElementById("currentYear").textContent =
+  new Date().getFullYear();
 
-    const data = {};
+/* SCROLL REVEAL ANIMATION */
 
-    match[1].split(/\r?\n/).forEach(function (line) {
+const revealItems = document.querySelectorAll(".reveal");
 
-      const item = line.match(/^([a-zA-Z0-9_-]+):\s*(.*)$/);
+if ("IntersectionObserver" in window) {
 
-      if (item) {
-        data[item[1]] = item[2].trim().replace(/^["']|["']$/g, "");
+  const revealObserver = new IntersectionObserver(entries => {
+
+    entries.forEach(entry => {
+
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        revealObserver.unobserve(entry.target);
       }
 
     });
 
-    return {
-      ...data,
-      filename: filename
-    };
+  }, { threshold:0.12 });
 
-  }
+  revealItems.forEach(item => revealObserver.observe(item));
 
+} else {
 
-  function formatDate(date) {
+  revealItems.forEach(item => item.classList.add("visible"));
 
-    if (!date) return "";
-
-    const value = new Date(date + "T00:00:00");
-
-    if (isNaN(value)) return escapeHTML(date);
-
-    return value.toLocaleDateString("en-GB", {
-      day: "numeric",
-      month: "short",
-      year: "numeric"
-    });
-
-  }
-
-
-  function renderArticle(article) {
-
-    const image = article.cover
-      ? `<img src="${escapeHTML(article.cover)}"
-              alt="${escapeHTML(article.title)}"
-              loading="lazy">`
-      : "";
-
-    return `
-      <article class="card reveal">
-
-        ${image}
-
-        <div class="card-content">
-
-          <div class="article-meta">
-            ${escapeHTML(article.category || "Publication")}
-          </div>
-
-          <h3>${escapeHTML(article.title)}</h3>
-
-          <div class="small">
-            ${formatDate(article.date)}
-          </div>
-
-          <p>
-            ${escapeHTML(article.summary || "Explore this publication and its analysis.")}
-          </p>
-
-          <a class="card-link"
-             href="articles.html?article=${encodeURIComponent(article.filename)}">
-            Read publication →
-          </a>
-
-        </div>
-
-      </article>
-    `;
-
-  }
-
-
-  async function loadLatestPublications() {
-
-    try {
-
-      const response = await fetch(API);
-
-      if (!response.ok) {
-        throw new Error("Unable to retrieve publications.");
-      }
-
-      const files = await response.json();
-
-      const markdownFiles = files.filter(function (file) {
-        return file.type === "file" && file.name.endsWith(".md");
-      });
-
-      const results = await Promise.all(
-
-        markdownFiles.map(async function (file) {
-
-          const fileResponse = await fetch(file.download_url);
-
-          if (!fileResponse.ok) return null;
-
-          const text = await fileResponse.text();
-
-          return parseArticle(text, file.name);
-
-        })
-
-      );
-
-
-      const published = results
-        .filter(function (article) {
-          return article && article.published === "true";
-        })
-        .sort(function (a, b) {
-          return (b.date || "").localeCompare(a.date || "");
-        })
-        .slice(0, 3);
-
-
-      if (!published.length) {
-
-        container.innerHTML = `
-          <div class="empty-state reveal">
-            <div class="eyebrow">Coming soon</div>
-            <h3>New publications are on the way.</h3>
-            <p>
-              Published articles and analysis will appear here.
-            </p>
-            <a class="card-link" href="articles.html">
-              Visit publications library →
-            </a>
-          </div>
-        `;
-
-        return;
-
-      }
-
-
-      container.innerHTML = published.map(renderArticle).join("");
-
-    } catch (error) {
-
-      console.error("Publication loading error:", error);
-
-      container.innerHTML = `
-        <div class="empty-state">
-          <h3>Explore the publication library</h3>
-          <p>
-            Visit the full collection of articles and publications.
-          </p>
-          <a class="card-link" href="articles.html">
-            View all publications →
-          </a>
-        </div>
-      `;
-
-    }
-
-  }
-
-
-  loadLatestPublications();
-
-})();
+}
 </script>
-
-
-<!-- EXISTING WEBSITE INTERACTIONS -->
-<script src="assets/script.js"></script>
 
 </body>
 </html>
