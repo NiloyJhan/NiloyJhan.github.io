@@ -1,0 +1,458 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Articles, publications and written analysis by Niloy Jhan.">
+<title>Articles & Publications | Niloy Jhan</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --navy:#10213d;
+  --gold:#b49b58;
+  --ink:#263044;
+  --muted:#747b88;
+  --paper:#faf9f6;
+  --line:#e8e5de;
+}
+* { box-sizing:border-box; }
+body {
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:'DM Sans',sans-serif;
+}
+header {
+  height:76px;
+  border-bottom:1px solid var(--line);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 6%;
+  background:#fff;
+}
+.brand {
+  text-decoration:none;
+  color:var(--navy);
+  font-weight:700;
+  letter-spacing:3px;
+}
+nav a {
+  text-decoration:none;
+  color:var(--ink);
+  margin-left:25px;
+  font-size:13px;
+}
+nav a:hover { color:var(--gold); }
+.hero {
+  padding:85px 8% 55px;
+  background:#f2f0e9;
+}
+.eyebrow {
+  color:var(--gold);
+  font-size:11px;
+  letter-spacing:3px;
+  font-weight:700;
+  text-transform:uppercase;
+}
+h1 {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(42px,6vw,70px);
+  color:var(--navy);
+  font-weight:500;
+  margin:15px 0;
+}
+.hero p {
+  color:var(--muted);
+  max-width:650px;
+  line-height:1.8;
+}
+main {
+  max-width:1150px;
+  margin:auto;
+  padding:55px 25px 100px;
+}
+.toolbar {
+  display:flex;
+  gap:15px;
+  margin-bottom:35px;
+  flex-wrap:wrap;
+}
+.toolbar input, .toolbar select {
+  padding:13px 16px;
+  border:1px solid var(--line);
+  background:white;
+  font:inherit;
+  border-radius:4px;
+}
+.toolbar input { flex:1; min-width:220px; }
+.toolbar select { min-width:180px; }
+.grid {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:25px;
+}
+.card {
+  background:white;
+  border:1px solid var(--line);
+  border-radius:5px;
+  overflow:hidden;
+  transition:transform .25s, box-shadow .25s;
+}
+.card:hover {
+  transform:translateY(-5px);
+  box-shadow:0 12px 30px #10213d12;
+}
+.card img {
+  width:100%;
+  height:210px;
+  object-fit:cover;
+  display:block;
+}
+.card-content { padding:24px; }
+.category {
+  color:var(--gold);
+  font-size:11px;
+  text-transform:uppercase;
+  letter-spacing:2px;
+  font-weight:700;
+}
+.card h2 {
+  font-family:'Playfair Display',serif;
+  font-size:24px;
+  line-height:1.35;
+  color:var(--navy);
+  margin:13px 0;
+}
+.card p {
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.8;
+}
+.date {
+  color:var(--muted);
+  font-size:12px;
+}
+.read-more {
+  display:inline-block;
+  margin-top:15px;
+  color:var(--navy);
+  font-size:13px;
+  font-weight:700;
+  text-decoration:none;
+  border-bottom:1px solid var(--gold);
+  padding-bottom:5px;
+}
+.empty {
+  padding:65px 20px;
+  text-align:center;
+  color:var(--muted);
+  grid-column:1/-1;
+}
+#article-view {
+  max-width:850px;
+  margin:auto;
+}
+.article-back {
+  display:inline-block;
+  margin-bottom:35px;
+  color:var(--navy);
+  text-decoration:none;
+}
+.article-title {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(35px,5vw,55px);
+  color:var(--navy);
+  line-height:1.2;
+}
+.article-summary {
+  font-size:18px;
+  line-height:1.8;
+  color:var(--muted);
+}
+.article-body {
+  margin-top:45px;
+  font-size:16px;
+  line-height:1.9;
+  overflow-wrap:anywhere;
+}
+.article-body h2, .article-body h3 {
+  font-family:'Playfair Display',serif;
+  color:var(--navy);
+  margin-top:40px;
+}
+.article-body img {
+  max-width:100%;
+  height:auto;
+  display:block;
+  margin:30px auto;
+}
+.article-body table {
+  width:100%;
+  border-collapse:collapse;
+  margin:25px 0;
+  display:block;
+  overflow-x:auto;
+}
+.article-body th, .article-body td {
+  border:1px solid var(--line);
+  padding:12px;
+  text-align:left;
+}
+.article-body th { background:#f2f0e9; }
+.article-body a { color:#8c7135; }
+.article-body blockquote {
+  border-left:3px solid var(--gold);
+  padding-left:20px;
+  color:var(--muted);
+}
+footer {
+  padding:30px;
+  text-align:center;
+  background:var(--navy);
+  color:white;
+  font-size:12px;
+}
+@media(max-width:850px) {
+  .grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  nav a { margin-left:10px; }
+}
+@media(max-width:580px) {
+  header { padding:0 5%; }
+  nav a { font-size:11px; margin-left:8px; }
+  .grid { grid-template-columns:1fr; }
+  .hero { padding:55px 6% 40px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a class="brand" href="index.html">NILOY JHAN</a>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="research.html">Research</a>
+    <a href="projects.html">Projects</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="eyebrow">Knowledge · Research · Perspectives</div>
+  <h1>Articles & Publications</h1>
+  <p>
+    A collection of original writings, research-based perspectives,
+    business analysis and explorations across finance, technology,
+    economics and international business.
+  </p>
+</section>
+
+<main>
+  <div id="article-view" hidden></div>
+
+  <section id="library">
+    <div class="toolbar">
+      <input id="search" type="search" placeholder="Search articles and topics...">
+      <select id="category">
+        <option value="">All categories</option>
+      </select>
+    </div>
+
+    <div id="articles-grid" class="grid">
+      <div class="empty">Loading publications...</div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  © <span id="year"></span> Niloy Jhan · Finance × Technology × Business Intelligence
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
+
+<script>
+const REPOSITORY = "NiloyJhan/NiloyJhan.github.io";
+const API = `https://api.github.com/repos/${REPOSITORY}/contents/content/articles?ref=main`;
+
+const grid = document.getElementById("articles-grid");
+const library = document.getElementById("library");
+const articleView = document.getElementById("article-view");
+const search = document.getElementById("search");
+const category = document.getElementById("category");
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+let articles = [];
+
+function escapeHTML(value) {
+  return String(value || "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;", "<":"&lt;", ">":"&gt;",
+    '"':"&quot;", "'":"&#39;"
+  })[char]);
+}
+
+function parseArticle(text, filename) {
+  const match = text.match(/^---\s*\r?\n([\s\S]*?)\r?\n---\s*\r?\n?([\s\S]*)$/);
+
+  if (!match) return null;
+
+  const metadata = {};
+
+  match[1].split(/\r?\n/).forEach(line => {
+    const item = line.match(/^([a-zA-Z0-9_-]+):\s*(.*)$/);
+    if (item) {
+      let value = item[2].trim();
+      value = value.replace(/^["']|["']$/g, "");
+      metadata[item[1]] = value;
+    }
+  });
+
+  return {
+    ...metadata,
+    filename,
+    body:match[2].trim()
+  };
+}
+
+function formatDate(date) {
+  if (!date) return "";
+  const parsed = new Date(date + "T00:00:00");
+  return isNaN(parsed) ? date : parsed.toLocaleDateString("en-GB", {
+    day:"numeric", month:"long", year:"numeric"
+  });
+}
+
+function renderCards() {
+  const query = search.value.toLowerCase();
+  const selected = category.value;
+
+  const filtered = articles.filter(article => {
+    const matchesSearch = [
+      article.title, article.summary, article.category, article.tags
+    ].join(" ").toLowerCase().includes(query);
+
+    const matchesCategory = !selected || article.category === selected;
+
+    return matchesSearch && matchesCategory;
+  });
+
+  if (!filtered.length) {
+    grid.innerHTML = `<div class="empty">No matching published articles found.</div>`;
+    return;
+  }
+
+  grid.innerHTML = filtered.map(article => `
+    <article class="card">
+      ${article.cover ? `<img src="${escapeHTML(article.cover)}" alt="${escapeHTML(article.title)}" loading="lazy">` : ""}
+      <div class="card-content">
+        <div class="category">${escapeHTML(article.category || "Publication")}</div>
+        <h2>${escapeHTML(article.title)}</h2>
+        <div class="date">${escapeHTML(formatDate(article.date))}</div>
+        <p>${escapeHTML(article.summary || "Explore this publication and its full analysis.")}</p>
+        <a class="read-more" href="articles.html?article=${encodeURIComponent(article.filename)}">Read full article →</a>
+      </div>
+    </article>
+  `).join("");
+}
+
+function showArticle(article) {
+  library.hidden = true;
+  articleView.hidden = false;
+
+  const parsedBody = window.marked
+    ? marked.parse(article.body || "")
+    : escapeHTML(article.body || "");
+
+  const safeBody = window.DOMPurify
+    ? DOMPurify.sanitize(parsedBody)
+    : parsedBody;
+
+  articleView.innerHTML = `
+    <a class="article-back" href="articles.html">← Back to all publications</a>
+    <div class="category">${escapeHTML(article.category || "Publication")}</div>
+    <h1 class="article-title">${escapeHTML(article.title)}</h1>
+    <div class="date">${escapeHTML(formatDate(article.date))}</div>
+    ${article.summary ? `<p class="article-summary">${escapeHTML(article.summary)}</p>` : ""}
+    ${article.cover ? `<img style="width:100%;margin-top:30px" src="${escapeHTML(article.cover)}" alt="${escapeHTML(article.title)}">` : ""}
+    <div class="article-body">${safeBody}</div>
+  `;
+
+  window.scrollTo(0,0);
+}
+
+async function loadArticles() {
+  try {
+    const response = await fetch(API);
+
+    if (!response.ok) throw new Error("Could not access the articles folder.");
+
+    const files = await response.json();
+
+    const markdownFiles = files.filter(file =>
+      file.type === "file" && file.name.endsWith(".md")
+    );
+
+    const results = await Promise.all(
+      markdownFiles.map(async file => {
+        const response = await fetch(file.download_url);
+        if (!response.ok) return null;
+
+        const text = await response.text();
+        return parseArticle(text, file.name);
+      })
+    );
+
+    articles = results.filter(article =>
+      article && article.published === "true"
+    );
+
+    articles.sort((a,b) => (b.date || "").localeCompare(a.date || ""));
+
+    const categories = [...new Set(
+      articles.map(article => article.category).filter(Boolean)
+    )];
+
+    category.innerHTML =
+      '<option value="">All categories</option>' +
+      categories.map(item =>
+        `<option value="${escapeHTML(item)}">${escapeHTML(item)}</option>`
+      ).join("");
+
+    const requested = new URLSearchParams(location.search).get("article");
+
+    if (requested) {
+      const article = articles.find(item => item.filename === requested);
+
+      if (article) {
+        showArticle(article);
+      } else {
+        grid.innerHTML = '<div class="empty">This article is unavailable or has not been published.</div>';
+      }
+    } else {
+      renderCards();
+    }
+
+  } catch(error) {
+    grid.innerHTML = `
+      <div class="empty">
+        Unable to load publications right now.<br>
+        Please try again later.
+      </div>`;
+    console.error(error);
+  }
+}
+
+search.addEventListener("input", renderCards);
+category.addEventListener("change", renderCards);
+
+loadArticles();
+</script>
+
+</body>
+</html>
