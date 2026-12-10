@@ -4,25 +4,26 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#14233D">
-<meta name="description" content="Niloy Jhan — Finance, Technology and Business Intelligence. Explore my projects, research and professional interests.">
-
-<title>Niloy Jhan | Personal Portfolio</title>
+<meta name="description" content="Niloy Jhan — Finance, Technology, Business Intelligence, Research and Global Business.">
+<meta name="theme-color" content="#12213b">
+<title>Niloy Jhan | Finance × Technology × Business Intelligence</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
 
 <style>
 :root {
-  --navy:#14233D;
-  --navy2:#203653;
-  --gold:#B49B58;
-  --ivory:#F8F7F3;
-  --white:#FFFFFF;
-  --ink:#263247;
-  --muted:#747C89;
-  --line:#E8E5DD;
+  --navy:#12213b;
+  --navy-light:#203653;
+  --gold:#b49b58;
+  --paper:#fbfaf7;
+  --white:#ffffff;
+  --ink:#202b3e;
+  --muted:#727987;
+  --line:#e9e6df;
+  --soft:#f1efe9;
+  --max:1200px;
 }
 
 * { box-sizing:border-box; }
@@ -34,7 +35,7 @@ html {
 
 body {
   margin:0;
-  background:var(--ivory);
+  background:var(--paper);
   color:var(--ink);
   font-family:'DM Sans',sans-serif;
   -webkit-font-smoothing:antialiased;
@@ -42,594 +43,731 @@ body {
 
 a { color:inherit; }
 
+button { font:inherit; }
+
 .container {
-  width:min(1160px,89%);
+  width:min(var(--max),88%);
   margin:auto;
 }
 
-/* NAVIGATION */
-
-.header {
+.site-header {
   position:sticky;
   top:0;
   z-index:100;
-  background:rgba(248,247,243,.96);
+  background:rgba(251,250,247,.96);
   border-bottom:1px solid var(--line);
-  backdrop-filter:blur(15px);
+  backdrop-filter:blur(14px);
 }
 
-.nav {
+.nav-wrap {
   min-height:76px;
   display:flex;
-  justify-content:space-between;
   align-items:center;
+  justify-content:space-between;
   gap:25px;
 }
 
 .brand {
   display:flex;
   align-items:center;
-  gap:12px;
+  gap:13px;
   text-decoration:none;
   color:var(--navy);
-  font-size:13px;
+  font-size:14px;
   font-weight:700;
   letter-spacing:3px;
+  white-space:nowrap;
 }
 
-.brand-symbol {
-  width:38px;
-  height:38px;
-  display:grid;
-  place-items:center;
+.brand-mark {
+  width:39px;
+  height:39px;
   border:1px solid var(--gold);
   border-radius:50%;
+  display:grid;
+  place-items:center;
   font-family:'Playfair Display',serif;
-  font-size:16px;
+  font-size:15px;
   letter-spacing:0;
 }
 
 .nav-links {
   display:flex;
   align-items:center;
-  gap:23px;
+  gap:25px;
 }
 
 .nav-links a {
+  position:relative;
   text-decoration:none;
-  font-size:11px;
+  font-size:12px;
   color:var(--muted);
-  transition:.2s;
+  transition:color .2s;
+  padding:8px 0;
 }
 
-.nav-links a:hover {
-  color:var(--gold);
-}
-
-.nav-links .contact-link {
-  border:1px solid var(--gold);
-  padding:11px 16px;
+.nav-links a:hover,
+.nav-links a.active {
   color:var(--navy);
 }
 
-.menu-button {
+.nav-links a.active::after {
+  content:"";
+  position:absolute;
+  bottom:0;
+  left:0;
+  width:100%;
+  height:2px;
+  background:var(--gold);
+}
+
+.menu-toggle {
   display:none;
-  background:none;
   border:1px solid var(--line);
-  padding:9px 13px;
+  background:white;
   color:var(--navy);
+  padding:9px 13px;
   cursor:pointer;
+  border-radius:3px;
 }
 
 /* HERO */
 
 .hero {
-  padding:75px 0 85px;
+  position:relative;
   overflow:hidden;
+  padding:85px 0 75px;
   background:
-    radial-gradient(circle at 85% 20%,rgba(180,155,88,.09),transparent 28%),
-    var(--ivory);
+    radial-gradient(circle at 90% 20%,rgba(180,155,88,.09),transparent 25%),
+    var(--paper);
 }
 
 .hero-grid {
   display:grid;
-  grid-template-columns:1.08fr .92fr;
+  grid-template-columns:1.15fr .85fr;
   align-items:center;
   gap:65px;
 }
 
 .eyebrow {
+  color:var(--gold);
   font-size:10px;
   font-weight:700;
   letter-spacing:3px;
-  color:var(--gold);
   text-transform:uppercase;
+  line-height:1.7;
 }
 
 .hero h1 {
-  font-family:'Playfair Display',serif;
-  font-size:clamp(44px,5.7vw,72px);
-  line-height:1.12;
-  letter-spacing:-1.5px;
-  font-weight:500;
+  margin:22px 0 18px;
   color:var(--navy);
-  margin:24px 0 22px;
+  font-family:'Playfair Display',serif;
+  font-size:clamp(46px,6.3vw,79px);
+  line-height:1.08;
+  font-weight:500;
+  letter-spacing:-2px;
 }
 
 .hero h1 span {
   color:var(--gold);
 }
 
-.hero-intro {
-  max-width:490px;
-  font-size:15px;
-  line-height:1.9;
-  color:#626C7C;
+.hero-subtitle {
+  max-width:510px;
+  color:var(--navy);
+  font-size:16px;
+  font-weight:600;
+  line-height:1.7;
 }
 
-.hero-rule {
+.hero-description {
+  max-width:520px;
+  margin-top:18px;
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.9;
+}
+
+.gold-rule {
   width:55px;
   height:2px;
   background:var(--gold);
-  margin:27px 0;
+  margin:26px 0;
 }
 
-.education {
-  font-size:11px;
-  color:var(--muted);
-  line-height:1.8;
-  margin-top:24px;
-}
-
-.education strong {
-  color:var(--navy);
-}
-
-.actions {
+.btn-row {
   display:flex;
   flex-wrap:wrap;
   gap:12px;
   margin-top:30px;
 }
 
-.button {
+.btn {
+  min-height:46px;
+  padding:13px 21px;
   display:inline-flex;
   align-items:center;
   justify-content:center;
   gap:12px;
-  min-height:46px;
-  padding:13px 21px;
   background:var(--navy);
   color:white;
-  text-decoration:none;
-  font-size:11px;
-  font-weight:600;
   border:1px solid var(--navy);
-  transition:.25s;
+  border-radius:3px;
+  text-decoration:none;
+  font-size:12px;
+  font-weight:600;
+  transition:transform .2s,background .2s;
 }
 
-.button:hover {
-  background:var(--navy2);
+.btn:hover {
   transform:translateY(-3px);
+  background:var(--navy-light);
 }
 
-.button.outline {
+.btn.secondary {
   background:transparent;
   color:var(--navy);
 }
 
-.button.outline:hover {
-  background:white;
+.btn.secondary:hover {
+  background:var(--soft);
 }
 
-/* PORTRAIT */
-
-.photo-column {
-  display:flex;
-  justify-content:flex-end;
-}
-
-.photo-wrap {
-  width:min(100%,425px);
+.hero-visual {
   position:relative;
-  padding:0 0 27px 27px;
-}
-
-.photo-wrap::before {
-  content:"";
-  position:absolute;
-  left:0;
-  bottom:0;
-  width:78%;
-  height:80%;
-  border:1px solid var(--gold);
-}
-
-.photo-frame {
-  position:relative;
-  z-index:1;
+  max-width:440px;
   width:100%;
-  height:520px;
-  overflow:hidden;
-  background:#E9E7E0;
-  border:8px solid white;
-  box-shadow:0 18px 55px rgba(20,35,61,.10);
+  margin-left:auto;
 }
 
-.photo-frame img {
-  display:block;
+.portrait-frame {
+  position:relative;
+  aspect-ratio:4/5;
+  overflow:hidden;
+  background:#e4e3df;
+  border:9px solid white;
+  box-shadow:0 20px 60px rgba(16,33,61,.12);
+}
+
+.portrait-frame img {
   width:100%;
   height:100%;
+  display:block;
   object-fit:cover;
   object-position:center 20%;
 }
 
-.photo-caption {
+.portrait-caption {
   position:absolute;
-  z-index:2;
-  right:-14px;
-  bottom:50px;
+  left:-28px;
+  bottom:30px;
+  max-width:245px;
+  padding:18px 20px;
   background:white;
   border-left:3px solid var(--gold);
-  padding:15px 20px;
-  box-shadow:0 8px 30px rgba(20,35,61,.10);
+  box-shadow:0 10px 30px rgba(16,33,61,.09);
 }
 
-.photo-caption strong {
+.portrait-caption strong {
   display:block;
   color:var(--navy);
-  font-size:11px;
-  letter-spacing:1.5px;
+  font-size:12px;
+  letter-spacing:1px;
 }
 
-.photo-caption span {
+.portrait-caption span {
   display:block;
   color:var(--muted);
-  font-size:10px;
+  font-size:11px;
   margin-top:6px;
 }
 
-/* SOCIAL LINKS */
+/* PROFILE STRIP */
 
-.social-row {
+.profile-strip {
+  background:var(--navy);
+  color:white;
+  padding:21px 0;
+}
+
+.profile-strip-inner {
   display:flex;
+  justify-content:space-between;
   align-items:center;
-  gap:20px;
-  margin-top:27px;
+  flex-wrap:wrap;
+  gap:15px;
 }
 
-.social-row a {
-  color:var(--muted);
+.profile-item {
   font-size:11px;
-  text-decoration:none;
-  border-bottom:1px solid transparent;
-  padding-bottom:4px;
+  color:#d9dfeb;
+  letter-spacing:.3px;
 }
 
-.social-row a:hover {
-  color:var(--navy);
-  border-color:var(--gold);
+.profile-item strong {
+  color:white;
+  font-weight:600;
 }
 
-/* INTERESTS */
+/* GENERAL SECTIONS */
 
-.interests {
-  background:white;
-  padding:82px 0;
+.section {
+  padding:95px 0;
 }
 
-.section-top {
+.section.soft {
+  background:var(--soft);
+}
+
+.section-heading {
   display:flex;
   justify-content:space-between;
   align-items:end;
-  gap:30px;
-  margin-bottom:35px;
+  gap:35px;
+  margin-bottom:40px;
 }
 
-.section-top h2 {
-  font-family:'Playfair Display',serif;
-  font-size:40px;
-  line-height:1.2;
-  font-weight:500;
-  color:var(--navy);
+.section-heading h2 {
   margin:12px 0 0;
+  color:var(--navy);
+  font-family:'Playfair Display',serif;
+  font-weight:500;
+  font-size:clamp(34px,4vw,49px);
+  line-height:1.2;
 }
 
-.section-top p {
-  max-width:390px;
+.section-heading p {
+  max-width:440px;
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.9;
+  margin:0;
+}
+
+/* ABOUT */
+
+.about-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:65px;
+  align-items:start;
+}
+
+.about-intro {
+  color:var(--navy);
+  font-family:'Playfair Display',serif;
+  font-size:29px;
+  line-height:1.5;
+  margin:0;
+}
+
+.about-copy {
+  color:var(--muted);
+  font-size:14px;
+  line-height:2;
+  margin:0;
+}
+
+.about-link {
+  display:inline-block;
+  margin-top:23px;
+  color:var(--navy);
+  text-decoration:none;
+  font-size:12px;
+  font-weight:700;
+  border-bottom:1px solid var(--gold);
+  padding-bottom:6px;
+}
+
+/* EXPERTISE */
+
+.expertise-grid {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:16px;
+}
+
+.expertise-card {
+  background:white;
+  border:1px solid var(--line);
+  padding:26px 22px;
+  min-height:225px;
+  transition:transform .25s,box-shadow .25s,border-color .25s;
+}
+
+.expertise-card:hover {
+  transform:translateY(-5px);
+  border-color:var(--gold);
+  box-shadow:0 14px 35px rgba(16,33,61,.07);
+}
+
+.card-number {
+  color:var(--gold);
+  font-size:11px;
+  letter-spacing:2px;
+  font-weight:700;
+}
+
+.expertise-card h3 {
+  color:var(--navy);
+  font-family:'Playfair Display',serif;
+  font-size:22px;
+  font-weight:500;
+  margin:28px 0 12px;
+}
+
+.expertise-card p {
   color:var(--muted);
   font-size:12px;
   line-height:1.9;
   margin:0;
 }
 
-.interest-grid {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  border-top:1px solid var(--line);
-  border-bottom:1px solid var(--line);
+.expand-details {
+  margin-top:15px;
 }
 
-.interest-card {
-  padding:32px 25px;
-  border-right:1px solid var(--line);
-  transition:background .25s;
-}
-
-.interest-card:first-child {
-  padding-left:0;
-}
-
-.interest-card:last-child {
-  border-right:0;
-}
-
-.interest-card:hover {
-  background:var(--ivory);
-}
-
-.interest-number {
-  color:var(--gold);
-  font-size:11px;
-  letter-spacing:2px;
-}
-
-.interest-card h3 {
-  font-family:'Playfair Display',serif;
-  font-size:23px;
-  font-weight:500;
+.expand-details summary {
+  cursor:pointer;
   color:var(--navy);
-  margin:25px 0 12px;
-}
-
-.interest-card p {
-  font-size:12px;
-  color:var(--muted);
-  line-height:1.9;
-  min-height:68px;
-}
-
-.interest-card a {
   font-size:11px;
   font-weight:700;
+  list-style:none;
+}
+
+.expand-details summary::-webkit-details-marker {
+  display:none;
+}
+
+.expand-details summary::after {
+  content:" +";
+  color:var(--gold);
+}
+
+.expand-details[open] summary::after {
+  content:" −";
+}
+
+.expand-details p {
+  margin-top:12px;
+  padding-top:12px;
+  border-top:1px solid var(--line);
+}
+
+/* PROJECTS */
+
+.project-feature {
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  background:var(--navy);
+  color:white;
+  overflow:hidden;
+}
+
+.project-content {
+  padding:45px;
+}
+
+.project-label {
+  color:#d4bd7c;
+  text-transform:uppercase;
+  letter-spacing:2px;
+  font-size:10px;
+  font-weight:700;
+}
+
+.project-content h3 {
+  font-family:'Playfair Display',serif;
+  font-size:42px;
+  font-weight:500;
+  margin:19px 0;
+}
+
+.project-content p {
+  color:#d4dce7;
+  font-size:13px;
+  line-height:1.9;
+  max-width:490px;
+}
+
+.project-visual {
+  min-height:300px;
+  background:
+    radial-gradient(circle at 65% 35%,#536887 0,transparent 36%),
+    linear-gradient(145deg,#263b58,#101e35);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  padding:35px;
+}
+
+.project-diagram {
+  width:100%;
+  max-width:350px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+
+.diagram-box {
+  padding:22px 13px;
+  border:1px solid rgba(255,255,255,.22);
+  background:rgba(255,255,255,.06);
+  text-align:center;
+  font-size:11px;
+  color:#e7eaf0;
+}
+
+.diagram-box strong {
+  display:block;
+  font-family:'Playfair Display',serif;
+  font-size:19px;
+  color:white;
+  margin-bottom:7px;
+}
+
+.project-more {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:16px;
+  margin-top:18px;
+}
+
+.project-mini {
+  background:white;
+  border:1px solid var(--line);
+  padding:27px;
+  transition:transform .2s;
+}
+
+.project-mini:hover {
+  transform:translateY(-4px);
+}
+
+.project-mini h3 {
   color:var(--navy);
+  font-family:'Playfair Display',serif;
+  font-size:22px;
+  font-weight:500;
+}
+
+.project-mini p {
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.9;
+}
+
+.text-link {
+  display:inline-block;
+  color:var(--navy);
+  font-size:12px;
+  font-weight:700;
   text-decoration:none;
   border-bottom:1px solid var(--gold);
   padding-bottom:5px;
 }
 
-.interest-card a:hover {
-  color:var(--gold);
-}
+/* PUBLICATIONS */
 
-/* FEATURED WORK */
-
-.work-section {
-  padding:85px 0;
-}
-
-.featured {
+.publication-grid {
   display:grid;
-  grid-template-columns:1fr 1fr;
-  background:var(--navy);
-  color:white;
-  min-height:350px;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:18px;
 }
 
-.featured-content {
-  padding:48px;
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
+.publication-card {
+  background:white;
+  border:1px solid var(--line);
+  padding:25px;
+  transition:transform .2s,box-shadow .2s;
 }
 
-.featured-label {
-  color:#D2B978;
+.publication-card:hover {
+  transform:translateY(-4px);
+  box-shadow:0 12px 28px rgba(16,33,61,.07);
+}
+
+.publication-category {
+  color:var(--gold);
   font-size:10px;
   letter-spacing:2px;
   text-transform:uppercase;
   font-weight:700;
 }
 
-.featured h2 {
+.publication-card h3 {
   font-family:'Playfair Display',serif;
-  font-size:43px;
+  font-size:21px;
   font-weight:500;
-  margin:20px 0;
-}
-
-.featured p {
-  color:#D4DCE7;
-  font-size:13px;
-  line-height:1.9;
-  max-width:450px;
-}
-
-.featured .button {
-  background:var(--gold);
+  line-height:1.4;
   color:var(--navy);
-  border-color:var(--gold);
-  align-self:flex-start;
+  margin:15px 0;
+}
+
+.publication-card p {
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.8;
+}
+
+.publication-date {
+  color:var(--muted);
+  font-size:10px;
   margin-top:15px;
 }
 
-.featured-art {
-  position:relative;
-  overflow:hidden;
-  min-height:350px;
-  background:
-    radial-gradient(circle at 65% 40%,#526985 0,transparent 32%),
-    linear-gradient(140deg,#293F5D,#0C192D);
-  display:flex;
-  align-items:center;
-  justify-content:center;
+.publication-cover {
+  width:100%;
+  height:155px;
+  object-fit:cover;
+  display:block;
+  margin-bottom:20px;
 }
 
-.art-panel {
-  width:76%;
-  padding:28px;
-  border:1px solid rgba(255,255,255,.22);
-  background:rgba(255,255,255,.055);
-  backdrop-filter:blur(8px);
-}
-
-.art-top {
-  display:flex;
-  justify-content:space-between;
-  font-size:9px;
-  letter-spacing:2px;
-  color:#D6C28D;
-  margin-bottom:30px;
-}
-
-.art-title {
-  font-family:'Playfair Display',serif;
-  font-size:32px;
-  color:white;
-}
-
-.art-subtitle {
-  color:#D4DCE7;
-  font-size:11px;
-  margin-top:9px;
-}
-
-.art-line {
-  height:1px;
-  background:rgba(255,255,255,.25);
-  margin:25px 0;
-}
-
-.art-bottom {
-  display:flex;
-  justify-content:space-between;
-  color:#D6C28D;
-  font-size:10px;
-  letter-spacing:1px;
-}
-
-/* WRITING */
-
-.writing {
-  padding:80px 0;
-  background:#EFEEE8;
-}
-
-.writing-content {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:35px;
-}
-
-.writing h2 {
-  font-family:'Playfair Display',serif;
-  font-size:37px;
-  font-weight:500;
-  color:var(--navy);
-  margin:12px 0;
-}
-
-.writing p {
+.publication-empty {
+  grid-column:1/-1;
+  padding:30px;
+  border:1px solid var(--line);
   color:var(--muted);
   font-size:13px;
-  line-height:1.9;
-  max-width:520px;
+  line-height:1.8;
+  background:white;
+}
+
+/* SKILLS */
+
+.skills-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px;
+}
+
+.skill-group {
+  background:white;
+  padding:25px;
+  border:1px solid var(--line);
+}
+
+.skill-group h3 {
+  color:var(--navy);
+  font-family:'Playfair Display',serif;
+  font-size:20px;
+  font-weight:500;
+  margin:0 0 18px;
+}
+
+.skill-tags {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+}
+
+.skill-tags span {
+  padding:9px 12px;
+  border:1px solid var(--line);
+  color:var(--muted);
+  font-size:11px;
+  background:var(--paper);
 }
 
 /* CONTACT */
 
-.contact {
-  padding:70px 0;
+.contact-band {
   background:var(--navy);
+  padding:65px 0;
   color:white;
 }
 
-.contact-content {
+.contact-inner {
   display:flex;
-  justify-content:space-between;
   align-items:center;
+  justify-content:space-between;
   gap:30px;
 }
 
-.contact h2 {
+.contact-inner h2 {
   font-family:'Playfair Display',serif;
-  font-size:39px;
+  font-size:clamp(32px,4vw,46px);
   font-weight:500;
-  margin:12px 0;
+  margin:13px 0;
 }
 
-.contact p {
-  color:#C8D2E0;
-  font-size:12px;
+.contact-inner p {
+  color:#d3dce7;
+  font-size:13px;
   line-height:1.8;
-  max-width:500px;
+  max-width:560px;
 }
 
-.contact .button {
+.btn.gold {
   background:var(--gold);
   border-color:var(--gold);
-  color:var(--navy);
+  color:#172238;
   white-space:nowrap;
+}
+
+.btn.gold:hover {
+  background:#c3aa68;
 }
 
 /* FOOTER */
 
-.footer {
-  background:#0C182B;
-  padding:30px 0;
+.site-footer {
+  padding:35px 0;
+  background:#0c182c;
   color:white;
 }
 
-.footer-content {
+.footer-inner {
   display:flex;
-  justify-content:space-between;
   align-items:center;
-  gap:20px;
+  justify-content:space-between;
+  gap:25px;
   flex-wrap:wrap;
 }
 
 .footer-name {
   font-family:'Playfair Display',serif;
-  font-size:21px;
+  font-size:23px;
 }
 
-.footer-note {
-  color:#AAB5C5;
-  font-size:10px;
+.footer-tagline {
+  color:#aeb9c8;
+  font-size:11px;
   margin-top:6px;
 }
 
 .footer-links {
   display:flex;
   flex-wrap:wrap;
-  gap:20px;
+  gap:22px;
 }
 
 .footer-links a {
-  color:#D4DCE7;
+  color:#d4dce7;
+  font-size:11px;
   text-decoration:none;
-  font-size:10px;
 }
 
 .footer-links a:hover {
-  color:#D6C28D;
+  color:#d4bd7c;
 }
 
-.copyright {
-  border-top:1px solid #29374D;
-  padding-top:17px;
-  margin-top:23px;
-  color:#8E9BAE;
+.footer-bottom {
+  border-top:1px solid #2a3850;
+  margin-top:25px;
+  padding-top:18px;
+  color:#9eabba;
   font-size:10px;
 }
 
-/* SCROLL EFFECT */
+/* INTERACTION */
 
 .reveal {
   opacity:0;
-  transform:translateY(16px);
-  transition:opacity .7s ease,transform .7s ease;
+  transform:translateY(18px);
+  transition:opacity .65s ease,transform .65s ease;
 }
 
 .reveal.visible {
@@ -637,30 +775,42 @@ a { color:inherit; }
   transform:translateY(0);
 }
 
-@media(prefers-reduced-motion:reduce) {
-  *,*::before,*::after {
-    scroll-behavior:auto!important;
-    transition:none!important;
-  }
-  .reveal {
-    opacity:1;
-    transform:none;
-  }
+.back-top {
+  position:fixed;
+  right:22px;
+  bottom:22px;
+  width:42px;
+  height:42px;
+  background:var(--navy);
+  color:white;
+  border:1px solid rgba(255,255,255,.2);
+  cursor:pointer;
+  opacity:0;
+  pointer-events:none;
+  transform:translateY(8px);
+  transition:.25s;
+  z-index:80;
 }
 
-/* RESPONSIVE */
+.back-top.show {
+  opacity:1;
+  pointer-events:auto;
+  transform:translateY(0);
+}
 
 @media(max-width:1000px) {
-  .nav-links { gap:13px; }
-  .nav-links a { font-size:10px; }
+  .nav-links { gap:14px; }
+  .nav-links a { font-size:11px; }
   .hero-grid { gap:35px; }
-  .photo-frame { height:460px; }
+  .expertise-grid { grid-template-columns:repeat(2,1fr); }
 }
 
 @media(max-width:760px) {
-  .nav { min-height:68px; }
+  .container { width:90%; }
 
-  .menu-button { display:block; }
+  .nav-wrap { min-height:68px; }
+
+  .menu-toggle { display:block; }
 
   .nav-links {
     display:none;
@@ -668,110 +818,125 @@ a { color:inherit; }
     top:68px;
     left:0;
     right:0;
-    padding:20px 6%;
-    background:var(--ivory);
+    padding:20px 5%;
+    background:var(--paper);
     border-bottom:1px solid var(--line);
     flex-direction:column;
     align-items:flex-start;
-    gap:18px;
+    gap:12px;
   }
 
   .nav-links.open { display:flex; }
 
-  .nav-links a { font-size:13px; }
+  .nav-links a {
+    font-size:13px;
+    width:100%;
+  }
 
-  .hero { padding:55px 0 70px; }
+  .hero { padding:55px 0 65px; }
 
-  .hero-grid {
+  .hero-grid,
+  .about-grid,
+  .project-feature {
     grid-template-columns:1fr;
-    gap:38px;
   }
 
-  .photo-column {
-    justify-content:center;
+  .hero-visual {
+    max-width:380px;
+    margin:25px auto 0;
   }
 
-  .photo-wrap {
-    max-width:390px;
-  }
+  .portrait-caption { left:-8px; }
 
-  .photo-frame { height:460px; }
+  .section { padding:70px 0; }
 
-  .section-top {
+  .section-heading {
     display:block;
   }
 
-  .section-top p { margin-top:18px; }
+  .section-heading p { margin-top:18px; }
 
-  .interest-grid {
-    grid-template-columns:1fr;
+  .expertise-grid,
+  .publication-grid,
+  .skills-grid {
+    grid-template-columns:1fr 1fr;
   }
 
-  .interest-card,
-  .interest-card:first-child {
-    padding:27px 0;
-    border-right:0;
-    border-bottom:1px solid var(--line);
-  }
+  .project-content { padding:32px; }
 
-  .interest-card:last-child { border-bottom:0; }
+  .project-visual { min-height:250px; }
 
-  .interest-card p { min-height:0; }
-
-  .featured {
-    grid-template-columns:1fr;
-  }
-
-  .featured-art { min-height:270px; }
-
-  .writing-content,
-  .contact-content {
-    flex-direction:column;
+  .contact-inner {
     align-items:flex-start;
+    flex-direction:column;
   }
 }
 
-@media(max-width:480px) {
-  .hero h1 { font-size:43px; }
-  .photo-frame { height:400px; }
-  .photo-caption { right:-5px; }
-  .section-top h2 { font-size:34px; }
-  .featured-content { padding:30px 24px; }
-  .featured h2 { font-size:36px; }
-  .writing h2,.contact h2 { font-size:33px; }
-  .footer-content { flex-direction:column; align-items:flex-start; }
+@media(max-width:500px) {
+  .hero h1 {
+    font-size:45px;
+    letter-spacing:-1px;
+  }
+
+  .expertise-grid,
+  .publication-grid,
+  .skills-grid,
+  .project-more {
+    grid-template-columns:1fr;
+  }
+
+  .profile-strip-inner {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+  }
+
+  .project-content h3 { font-size:34px; }
+
+  .footer-inner {
+    align-items:flex-start;
+    flex-direction:column;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    scroll-behavior:auto!important;
+    transition:none!important;
+    animation:none!important;
+  }
+
+  .reveal {
+    opacity:1;
+    transform:none;
+  }
 }
 </style>
 </head>
 
-<body>
+<body data-page="home">
 
-<!-- HEADER -->
-
-<header class="header">
-  <div class="container nav">
-
-    <a href="index.html" class="brand">
-      <span class="brand-symbol">NJ</span>
+<header class="site-header">
+  <div class="container nav-wrap">
+    <a class="brand" href="index.html">
+      <span class="brand-mark">NJ</span>
       <span>NILOY JHAN</span>
     </a>
 
-    <button class="menu-button" id="menuButton"
-      aria-expanded="false" aria-controls="navigation">
+    <button class="menu-toggle" id="menuToggle"
+      aria-expanded="false" aria-controls="mainNav">
       Menu
     </button>
 
-    <nav class="nav-links" id="navigation">
-      <a href="index.html">Home</a>
+    <nav class="nav-links" id="mainNav" aria-label="Main navigation">
+      <a href="index.html" class="active">Home</a>
       <a href="about.html">About</a>
       <a href="projects.html">Projects</a>
-      <a href="articles.html">Publications</a>
+      <a href="articles.html">Articles</a>
       <a href="finance-business.html">Finance & Business</a>
       <a href="research.html">Research</a>
       <a href="cv.html">CV</a>
-      <a href="contact.html" class="contact-link">Contact</a>
+      <a href="contact.html">Contact</a>
     </nav>
-
   </div>
 </header>
 
@@ -782,160 +947,206 @@ a { color:inherit; }
 <section class="hero">
   <div class="container hero-grid">
 
-    <div class="hero-copy reveal">
-
-      <div class="eyebrow">
-        Finance · Technology · Global Business
-      </div>
+    <div class="reveal">
+      <div class="eyebrow">Personal Portfolio · Bangladesh</div>
 
       <h1>
-        Ideas,<br>
-        Analysis <span>&</span><br>
-        Perspectives.
+        Finance <span>×</span><br>
+        Technology <span>×</span><br>
+        Business Intelligence
       </h1>
 
-      <p class="hero-intro">
-        I explore the intersection of finance, technology and global
-        business through research, analytical thinking and practical
+      <div class="hero-subtitle">
+        A multidisciplinary perspective on business, markets and technology.
+      </div>
+
+      <div class="gold-rule"></div>
+
+      <p class="hero-description">
+        I explore financial systems, economic developments and emerging
+        technologies through research, analytical thinking and practical
         projects.
       </p>
 
-      <div class="hero-rule"></div>
-
-      <div class="actions">
-        <a href="projects.html" class="button">
+      <div class="btn-row">
+        <a class="btn" href="projects.html">
           Explore My Work <span>↗</span>
         </a>
-
-        <a href="cv.html" class="button outline">
+        <a class="btn secondary" href="cv.html">
           View My CV
         </a>
       </div>
-
-      <div class="education">
-        <strong>BBA · Finance</strong><br>
-        Shahjalal University of Science and Technology (SUST), Bangladesh
-      </div>
-
-      <div class="social-row">
-        <a href="https://www.linkedin.com/in/niloy-jha/"
-           target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-
-        <a href="https://github.com/NiloyJhan"
-           target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-
-        <a href="https://substack.com/@niloyjhan"
-           target="_blank" rel="noopener noreferrer">Substack ↗</a>
-      </div>
-
     </div>
 
-    <!-- YOUR ACTUAL PROFESSIONAL PHOTO -->
-
-    <div class="photo-column reveal">
-
-      <div class="photo-wrap">
-
-        <div class="photo-frame">
-          <img
-            src="assets/niloy-jhan-profile.png"
-            alt="Niloy Jhan — professional portrait"
-            fetchpriority="high">
-        </div>
-
-        <div class="photo-caption">
-          <strong>NILOY JHAN</strong>
-          <span>Finance × Technology × Business</span>
-        </div>
-
+    <div class="hero-visual reveal">
+      <div class="portrait-frame">
+        <img
+          src="assets/niloy-jhan-profile.png"
+          alt="Professional portrait of Niloy Jhan"
+          fetchpriority="high">
       </div>
 
+      <div class="portrait-caption">
+        <strong>NILOY JHAN</strong>
+        <span>Finance · Technology · Global Business</span>
+      </div>
     </div>
 
   </div>
 </section>
 
+<!-- PROFILE INFORMATION -->
 
-<!-- PROFESSIONAL INTERESTS -->
+<section class="profile-strip">
+  <div class="container profile-strip-inner">
+    <div class="profile-item"><strong>Education</strong> · BBA, Finance</div>
+    <div class="profile-item"><strong>University</strong> · SUST</div>
+    <div class="profile-item"><strong>Focus</strong> · Finance & Technology</div>
+    <div class="profile-item"><strong>Interests</strong> · Global Business & Research</div>
+  </div>
+</section>
 
-<section class="interests">
-  <div class="container">
+<!-- ABOUT -->
 
-    <div class="section-top reveal">
-      <div>
-        <div class="eyebrow">Areas of interest</div>
-        <h2>Where my curiosity leads.</h2>
-      </div>
+<section class="section" id="introduction">
+  <div class="container about-grid">
 
-      <p>
-        Exploring connected disciplines through financial understanding,
-        business research and technology.
+    <div class="reveal">
+      <div class="eyebrow">A little about me</div>
+      <h2 class="about-intro">
+        Connecting financial understanding with technology and the wider
+        world of business.
+      </h2>
+      <a class="about-link" href="about.html">
+        Discover my background →
+      </a>
+    </div>
+
+    <div class="reveal">
+      <p class="about-copy">
+        I am a BBA student majoring in Finance at Shahjalal University
+        of Science and Technology (SUST), Bangladesh.
+        <br><br>
+        My academic and independent interests span financial markets,
+        international trade, economics, business strategy, data analytics
+        and emerging technologies.
+        <br><br>
+        I enjoy independent research, analytical problem-solving and
+        developing practical projects that connect ideas with evidence.
       </p>
     </div>
 
-    <div class="interest-grid">
+  </div>
+</section>
 
-      <article class="interest-card reveal">
-        <div class="interest-number">01 / FINANCE</div>
+<!-- AREAS OF EXPERTISE -->
+
+<section class="section soft" id="expertise">
+  <div class="container">
+
+    <div class="section-heading reveal">
+      <div>
+        <div class="eyebrow">Areas of exploration</div>
+        <h2>What I work across.</h2>
+      </div>
+      <p>
+        Four connected disciplines shape my academic interests,
+        research and practical work. Open each area to explore further.
+      </p>
+    </div>
+
+    <div class="expertise-grid">
+
+      <article class="expertise-card reveal">
+        <div class="card-number">01 / FINANCE</div>
         <h3>Finance & Investment</h3>
         <p>
-          Financial markets, corporate finance, company analysis
-          and investment research.
+          Financial markets, company analysis, investment research
+          and financial decision-making.
         </p>
-        <a href="finance-business.html">Explore finance →</a>
+        <details class="expand-details">
+          <summary>Explore this area</summary>
+          <p>
+            Corporate finance, financial reporting, investment
+            analysis, portfolio management and banking.
+          </p>
+        </details>
       </article>
 
-      <article class="interest-card reveal">
-        <div class="interest-number">02 / TECHNOLOGY</div>
+      <article class="expertise-card reveal">
+        <div class="card-number">02 / ECONOMICS</div>
+        <h3>Economics & Global Business</h3>
+        <p>
+          Global markets, international trade, macroeconomics
+          and the changing business environment.
+        </p>
+        <details class="expand-details">
+          <summary>Explore this area</summary>
+          <p>
+            Foreign direct investment, trade policy, geopolitics,
+            economic development and industry analysis.
+          </p>
+        </details>
+      </article>
+
+      <article class="expertise-card reveal">
+        <div class="card-number">03 / TECHNOLOGY</div>
         <h3>Technology & Analytics</h3>
         <p>
-          Python, data analytics, artificial intelligence and
-          technology-driven problem-solving.
+          Data-driven problem-solving, programming and practical
+          applications of emerging technology.
         </p>
-        <a href="projects.html">Explore projects →</a>
+        <details class="expand-details">
+          <summary>Explore this area</summary>
+          <p>
+            Python, SQL, AI and machine learning, data analytics,
+            automation and business intelligence.
+          </p>
+        </details>
       </article>
 
-      <article class="interest-card reveal">
-        <div class="interest-number">03 / GLOBAL BUSINESS</div>
-        <h3>Economics & Business</h3>
+      <article class="expertise-card reveal">
+        <div class="card-number">04 / RESEARCH</div>
+        <h3>Research & Strategy</h3>
         <p>
-          International trade, macroeconomics, foreign investment
-          and business strategy.
+          Evidence-based research, business questions and
+          structured analytical thinking.
         </p>
-        <a href="research.html">Explore research →</a>
+        <details class="expand-details">
+          <summary>Explore this area</summary>
+          <p>
+            Research methodology, statistics, consumer behaviour,
+            business strategy and analytical reporting.
+          </p>
+        </details>
       </article>
 
     </div>
   </div>
 </section>
 
+<!-- FEATURED PROJECTS -->
 
-<!-- SELECTED WORK -->
-
-<section class="work-section">
+<section class="section" id="featured-work">
   <div class="container">
 
-    <div class="section-top reveal">
+    <div class="section-heading reveal">
       <div>
         <div class="eyebrow">Selected work</div>
-        <h2>From ideas to application.</h2>
+        <h2>Ideas put into practice.</h2>
       </div>
-
       <p>
-        A selection of practical work connecting financial concepts,
-        analytical research and technology.
+        A growing collection of projects, analysis and research
+        connecting finance, technology and business.
       </p>
     </div>
 
-    <article class="featured reveal">
+    <div class="project-feature reveal">
 
-      <div class="featured-content">
+      <div class="project-content">
+        <div class="project-label">Featured Project · FINPATH AI</div>
 
-        <div class="featured-label">
-          Featured Project · FINPATH AI
-        </div>
-
-        <h2>FINPATH AI</h2>
+        <h3>FINPATH AI</h3>
 
         <p>
           An independently developed personal finance analytics
@@ -943,103 +1154,174 @@ a { color:inherit; }
         </p>
 
         <p>
-          Exploring how programming and financial analysis can
-          support data-driven financial planning.
+          The project explores historical market data and financial
+          planning outputs through analytical visualisations and reports.
         </p>
 
-        <a href="https://lnkd.in/gGpZK9hp"
-           target="_blank"
-           rel="noopener noreferrer"
-           class="button">
-          View Project Announcement ↗
-        </a>
-
-      </div>
-
-      <div class="featured-art">
-
-        <div class="art-panel">
-
-          <div class="art-top">
-            <span>FINANCIAL ANALYTICS</span>
-            <span>01 / 01</span>
-          </div>
-
-          <div class="art-title">FINPATH AI</div>
-
-          <div class="art-subtitle">
-            Finance · Python · Data Analytics
-          </div>
-
-          <div class="art-line"></div>
-
-          <div class="art-bottom">
-            <span>DATA</span>
-            <span>ANALYSIS</span>
-            <span>INSIGHTS</span>
-          </div>
-
+        <div class="btn-row">
+          <a class="btn gold" href="https://lnkd.in/gGpZK9hp"
+             target="_blank" rel="noopener noreferrer">
+            View Project Announcement ↗
+          </a>
+          <a class="btn secondary"
+             style="color:white;border-color:#71809a"
+             href="projects.html">
+            Explore Projects
+          </a>
         </div>
-
       </div>
 
-    </article>
+      <div class="project-visual">
+        <div class="project-diagram">
+          <div class="diagram-box">
+            <strong>01</strong>
+            Financial Data
+          </div>
+          <div class="diagram-box">
+            <strong>02</strong>
+            Analysis
+          </div>
+          <div class="diagram-box">
+            <strong>03</strong>
+            Modelling
+          </div>
+          <div class="diagram-box">
+            <strong>04</strong>
+            Reports
+          </div>
+        </div>
+      </div>
 
+    </div>
+
+    <div class="project-more">
+
+      <article class="project-mini reveal">
+        <div class="card-number">RESEARCH & ANALYSIS</div>
+        <h3>Research and Analytical Work</h3>
+        <p>
+          Academic research, data analysis, business questions
+          and evidence-based findings.
+        </p>
+        <a class="text-link" href="research.html">Explore research →</a>
+      </article>
+
+      <article class="project-mini reveal">
+        <div class="card-number">FINANCE & BUSINESS</div>
+        <h3>Financial and Business Analysis</h3>
+        <p>
+          Financial reporting, company analysis, markets,
+          business models and industry perspectives.
+        </p>
+        <a class="text-link" href="finance-business.html">
+          Explore analysis →
+        </a>
+      </article>
+
+    </div>
   </div>
 </section>
 
+<!-- LATEST PUBLICATIONS -->
 
-<!-- PUBLICATIONS -->
+<section class="section soft" id="latest-publications">
+  <div class="container">
 
-<section class="writing">
-  <div class="container writing-content">
-
-    <div class="reveal">
-
-      <div class="eyebrow">Research & independent writing</div>
-
-      <h2>Ideas worth exploring.</h2>
-
+    <div class="section-heading reveal">
+      <div>
+        <div class="eyebrow">Ideas, writing & perspectives</div>
+        <h2>Latest publications.</h2>
+      </div>
       <p>
-        My writing and analysis examine business, financial markets,
-        economics, technology and wider developments shaping the
-        global business environment.
+        Selected writing, research-based perspectives and
+        business analysis from my publication library.
       </p>
-
     </div>
 
-    <div class="reveal">
-      <a href="articles.html" class="button">
-        Explore Articles & Publications ↗
+    <div class="publication-grid" id="latestArticles">
+      <div class="publication-empty">
+        Loading latest publications...
+      </div>
+    </div>
+
+    <div style="margin-top:30px">
+      <a class="text-link" href="articles.html">
+        Explore all articles and publications →
       </a>
-      <p style="font-size:10px;margin-top:15px">
-        Research, articles, analytical reports and presentations.
-      </p>
     </div>
 
   </div>
 </section>
 
+<!-- SKILLS -->
+
+<section class="section" id="skills">
+  <div class="container">
+
+    <div class="section-heading reveal">
+      <div>
+        <div class="eyebrow">Tools & capabilities</div>
+        <h2>Tools I work with.</h2>
+      </div>
+      <p>
+        A practical toolkit supporting my analytical,
+        academic and technical projects.
+      </p>
+    </div>
+
+    <div class="skills-grid">
+
+      <div class="skill-group reveal">
+        <h3>Programming & Technology</h3>
+        <div class="skill-tags">
+          <span>Python</span>
+          <span>SQL</span>
+          <span>Git</span>
+          <span>GitHub</span>
+        </div>
+      </div>
+
+      <div class="skill-group reveal">
+        <h3>Data & Analytics</h3>
+        <div class="skill-tags">
+          <span>Excel</span>
+          <span>SPSS</span>
+          <span>Power BI</span>
+          <span>Data Analysis</span>
+        </div>
+      </div>
+
+      <div class="skill-group reveal">
+        <h3>Business & Research</h3>
+        <div class="skill-tags">
+          <span>PowerPoint</span>
+          <span>Financial Analysis</span>
+          <span>Research Methods</span>
+          <span>Statistics</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
 
 <!-- CONTACT -->
 
-<section class="contact">
-  <div class="container contact-content">
+<section class="contact-band">
+  <div class="container contact-inner">
 
     <div class="reveal">
       <div class="eyebrow">Connect & collaborate</div>
-
-      <h2>Let's connect.</h2>
-
+      <h2>Let's explore new possibilities.</h2>
       <p>
-        Open to professional opportunities, internships,
-        research collaborations and meaningful connections
-        across finance, technology and global business.
+        Interested in professional opportunities, research
+        collaborations, analytical projects and meaningful
+        connections across finance, technology and business.
       </p>
     </div>
 
     <div class="reveal">
-      <a href="contact.html" class="button">
+      <a class="btn gold" href="contact.html">
         Get in Touch ↗
       </a>
     </div>
@@ -1049,23 +1331,20 @@ a { color:inherit; }
 
 </main>
 
-
 <!-- FOOTER -->
 
-<footer class="footer">
+<footer class="site-footer">
   <div class="container">
 
-    <div class="footer-content">
-
+    <div class="footer-inner">
       <div>
         <div class="footer-name">Niloy Jhan</div>
-        <div class="footer-note">
+        <div class="footer-tagline">
           Finance × Technology × Business Intelligence
         </div>
       </div>
 
       <div class="footer-links">
-
         <a href="https://www.linkedin.com/in/niloy-jha/"
            target="_blank" rel="noopener noreferrer">LinkedIn</a>
 
@@ -1079,71 +1358,231 @@ a { color:inherit; }
            target="_blank" rel="noopener noreferrer">X</a>
 
         <a href="contact.html">Contact</a>
-
       </div>
-
     </div>
 
-    <div class="copyright">
-      © <span id="currentYear"></span> Niloy Jhan. All rights reserved.
+    <div class="footer-bottom">
+      © <span id="year"></span> Niloy Jhan. All rights reserved.
     </div>
 
   </div>
 </footer>
 
+<button class="back-top" id="backTop" aria-label="Back to top">
+  ↑
+</button>
 
 <script>
 /* MOBILE NAVIGATION */
 
-const menuButton = document.getElementById("menuButton");
-const navigation = document.getElementById("navigation");
+const menuToggle = document.getElementById("menuToggle");
+const mainNav = document.getElementById("mainNav");
 
-menuButton.addEventListener("click", function() {
-  const open = navigation.classList.toggle("open");
-
-  menuButton.setAttribute("aria-expanded", String(open));
-  menuButton.textContent = open ? "Close" : "Menu";
+menuToggle.addEventListener("click", () => {
+  const isOpen = mainNav.classList.toggle("open");
+  menuToggle.setAttribute("aria-expanded", String(isOpen));
+  menuToggle.textContent = isOpen ? "Close" : "Menu";
 });
 
-navigation.querySelectorAll("a").forEach(link => {
-  link.addEventListener("click", function() {
-    navigation.classList.remove("open");
-    menuButton.setAttribute("aria-expanded", "false");
-    menuButton.textContent = "Menu";
+mainNav.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => {
+    mainNav.classList.remove("open");
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.textContent = "Menu";
   });
 });
 
 /* CURRENT YEAR */
 
-document.getElementById("currentYear").textContent =
+document.getElementById("year").textContent =
   new Date().getFullYear();
 
-/* SCROLL REVEAL ANIMATION */
+/* SCROLL ANIMATIONS */
 
-const revealItems = document.querySelectorAll(".reveal");
+const revealElements = document.querySelectorAll(".reveal");
 
 if ("IntersectionObserver" in window) {
-
-  const revealObserver = new IntersectionObserver(entries => {
-
+  const observer = new IntersectionObserver(entries => {
     entries.forEach(entry => {
-
       if (entry.isIntersecting) {
         entry.target.classList.add("visible");
-        revealObserver.unobserve(entry.target);
+        observer.unobserve(entry.target);
       }
-
     });
-
   }, { threshold:0.12 });
 
-  revealItems.forEach(item => revealObserver.observe(item));
-
+  revealElements.forEach(element => observer.observe(element));
 } else {
-
-  revealItems.forEach(item => item.classList.add("visible"));
-
+  revealElements.forEach(element => element.classList.add("visible"));
 }
+
+/* BACK TO TOP */
+
+const backTop = document.getElementById("backTop");
+
+window.addEventListener("scroll", () => {
+  backTop.classList.toggle("show", window.scrollY > 500);
+}, { passive:true });
+
+backTop.addEventListener("click", () => {
+  window.scrollTo({ top:0, behavior:"smooth" });
+});
+
+/* LATEST ARTICLES FROM GITHUB THROUGH jsDelivr */
+
+const REPOSITORY = "NiloyJhan/NiloyJhan.github.io";
+const BRANCH = "main";
+
+const latestArticles = document.getElementById("latestArticles");
+
+function escapeHTML(value) {
+  return String(value || "").replace(/[&<>"']/g, character => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[character]);
+}
+
+function parseFrontMatter(text) {
+  const match = text.match(/^---\s*\r?\n([\s\S]*?)\r?\n---\s*\r?\n?([\s\S]*)$/);
+
+  if (!match) return null;
+
+  const metadata = {};
+
+  match[1].split(/\r?\n/).forEach(line => {
+    const item = line.match(/^([a-zA-Z0-9_-]+):\s*(.*)$/);
+
+    if (item) {
+      metadata[item[1]] = item[2].trim().replace(/^["']|["']$/g, "");
+    }
+  });
+
+  return metadata;
+}
+
+function formatArticleDate(date) {
+  if (!date) return "";
+
+  const parsed = new Date(date + "T00:00:00");
+
+  if (isNaN(parsed)) return "";
+
+  return parsed.toLocaleDateString("en-GB", {
+    day:"numeric",
+    month:"short",
+    year:"numeric"
+  });
+}
+
+async function loadLatestArticles() {
+  try {
+    const listURL =
+      `https://data.jsdelivr.com/v1/package/gh/${REPOSITORY}@${BRANCH}/flat`;
+
+    const response = await fetch(listURL);
+
+    if (!response.ok) {
+      throw new Error("Publication index unavailable.");
+    }
+
+    const data = await response.json();
+
+    const paths = (data.files || [])
+      .map(file => file.name)
+      .filter(path =>
+        path.startsWith("/content/articles/") &&
+        path.endsWith(".md")
+      );
+
+    const results = await Promise.all(
+      paths.map(async path => {
+        try {
+          const url =
+            `https://cdn.jsdelivr.net/gh/${REPOSITORY}@${BRANCH}${path}`;
+
+          const fileResponse = await fetch(url);
+
+          if (!fileResponse.ok) return null;
+
+          const text = await fileResponse.text();
+          const metadata = parseFrontMatter(text);
+
+          if (!metadata || metadata.published !== "true") return null;
+
+          return {
+            ...metadata,
+            path
+          };
+        } catch {
+          return null;
+        }
+      })
+    );
+
+    const published = results
+      .filter(Boolean)
+      .sort((a,b) => (b.date || "").localeCompare(a.date || ""))
+      .slice(0,3);
+
+    if (!published.length) {
+      latestArticles.innerHTML = `
+        <div class="publication-empty">
+          New articles and research publications will appear here.
+          <br><br>
+          <a class="text-link" href="articles.html">
+            Visit the publication library →
+          </a>
+        </div>`;
+      return;
+    }
+
+    latestArticles.innerHTML = published.map(article => {
+      const articleURL =
+        "articles.html?article=" + encodeURIComponent(article.path.split("/").pop());
+
+      return `
+        <article class="publication-card">
+          <div class="publication-category">
+            ${escapeHTML(article.category || "Publication")}
+          </div>
+
+          <h3>${escapeHTML(article.title || "Untitled publication")}</h3>
+
+          <p>
+            ${escapeHTML(article.summary || "Explore this publication and its analysis.")}
+          </p>
+
+          <div class="publication-date">
+            ${escapeHTML(formatArticleDate(article.date))}
+          </div>
+
+          <div style="margin-top:18px">
+            <a class="text-link" href="${escapeHTML(articleURL)}">
+              Read publication →
+            </a>
+          </div>
+        </article>`;
+    }).join("");
+
+  } catch (error) {
+    latestArticles.innerHTML = `
+      <div class="publication-empty">
+        The publication library is temporarily unavailable.
+        You can still explore all articles here:
+        <br><br>
+        <a class="text-link" href="articles.html">
+          Browse publications →
+        </a>
+      </div>`;
+
+    console.error("Latest publications:", error);
+  }
+}
+
+loadLatestArticles();
 </script>
 
 </body>
