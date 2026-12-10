@@ -1,78 +1,1212 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="About — Niloy Jhan, Finance × Technology × Business Intelligence.">
-  <meta name="theme-color" content="#10213d">
-  <title>About | Niloy Jhan</title>
-  <link rel="stylesheet" href="assets/styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#14233D">
+<meta name="description" content="About Niloy Jhan — academic background, finance, technology, economics, research and professional interests.">
+
+<title>About Me | Niloy Jhan</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --navy:#14233D;
+  --navy2:#203653;
+  --gold:#B49B58;
+  --ivory:#F8F7F3;
+  --white:#FFFFFF;
+  --ink:#263247;
+  --muted:#747C89;
+  --line:#E8E5DD;
+  --soft:#F0EFE9;
+}
+
+* { box-sizing:border-box; }
+
+html {
+  scroll-behavior:smooth;
+  scroll-padding-top:90px;
+}
+
+body {
+  margin:0;
+  background:var(--ivory);
+  color:var(--ink);
+  font-family:'DM Sans',sans-serif;
+}
+
+a { color:inherit; }
+
+/* NAVIGATION */
+
+.site-header {
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:rgba(248,247,243,.97);
+  border-bottom:1px solid var(--line);
+  backdrop-filter:blur(14px);
+}
+
+.container {
+  width:min(1160px,89%);
+  margin:auto;
+}
+
+.nav-wrap {
+  min-height:76px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+}
+
+.brand {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  text-decoration:none;
+  color:var(--navy);
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:3px;
+}
+
+.brand-mark {
+  width:38px;
+  height:38px;
+  display:grid;
+  place-items:center;
+  border:1px solid var(--gold);
+  border-radius:50%;
+  font-family:'Playfair Display',serif;
+  letter-spacing:0;
+}
+
+.nav-links {
+  display:flex;
+  align-items:center;
+  gap:20px;
+}
+
+.nav-links a {
+  text-decoration:none;
+  font-size:11px;
+  color:var(--muted);
+  transition:.2s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color:var(--navy);
+}
+
+.nav-links a.active {
+  border-bottom:2px solid var(--gold);
+  padding-bottom:8px;
+}
+
+.menu-toggle {
+  display:none;
+  background:transparent;
+  border:1px solid var(--line);
+  padding:9px 13px;
+  color:var(--navy);
+  cursor:pointer;
+}
+
+/* PAGE INTRODUCTION */
+
+.page-hero {
+  padding:80px 0 75px;
+  background:
+    radial-gradient(circle at 85% 20%,rgba(180,155,88,.09),transparent 27%),
+    var(--ivory);
+  border-bottom:1px solid var(--line);
+}
+
+.hero-grid {
+  display:grid;
+  grid-template-columns:1.15fr .85fr;
+  align-items:center;
+  gap:60px;
+}
+
+.eyebrow {
+  color:var(--gold);
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:3px;
+  text-transform:uppercase;
+}
+
+.page-hero h1 {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(43px,5.5vw,68px);
+  line-height:1.15;
+  font-weight:500;
+  color:var(--navy);
+  margin:20px 0;
+}
+
+.page-hero h1 span {
+  color:var(--gold);
+}
+
+.hero-description {
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.95;
+  max-width:600px;
+}
+
+.hero-rule {
+  width:55px;
+  height:2px;
+  background:var(--gold);
+  margin:25px 0;
+}
+
+.hero-card {
+  background:var(--navy);
+  color:white;
+  padding:35px;
+  position:relative;
+  overflow:hidden;
+}
+
+.hero-card::after {
+  content:"NJ";
+  position:absolute;
+  right:-12px;
+  bottom:-45px;
+  font-family:'Playfair Display',serif;
+  font-size:150px;
+  color:rgba(255,255,255,.045);
+}
+
+.hero-card-label {
+  color:#D6BF82;
+  font-size:10px;
+  letter-spacing:2px;
+}
+
+.hero-card h2 {
+  position:relative;
+  z-index:1;
+  font-family:'Playfair Display',serif;
+  font-size:31px;
+  font-weight:500;
+  line-height:1.4;
+  margin:22px 0;
+}
+
+.hero-card p {
+  position:relative;
+  z-index:1;
+  color:#D2DAE5;
+  font-size:12px;
+  line-height:1.9;
+}
+
+.hero-card-line {
+  height:1px;
+  background:rgba(255,255,255,.2);
+  margin:25px 0;
+}
+
+.hero-card-bottom {
+  position:relative;
+  z-index:1;
+  color:#D6BF82;
+  font-size:10px;
+  letter-spacing:1px;
+  line-height:2;
+}
+
+/* MAIN LAYOUT */
+
+.section {
+  padding:80px 0;
+}
+
+.content-layout {
+  display:grid;
+  grid-template-columns:1fr 300px;
+  gap:65px;
+  align-items:start;
+}
+
+.section-heading {
+  margin-bottom:35px;
+}
+
+.section-heading h2 {
+  font-family:'Playfair Display',serif;
+  color:var(--navy);
+  font-weight:500;
+  font-size:37px;
+  line-height:1.25;
+  margin:12px 0;
+}
+
+.section-heading p {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.9;
+  max-width:620px;
+}
+
+/* STORY SECTIONS */
+
+.story {
+  border-top:1px solid var(--line);
+  padding:30px 0;
+}
+
+.story:first-child {
+  border-top:0;
+  padding-top:0;
+}
+
+.story-number {
+  font-size:10px;
+  letter-spacing:2px;
+  color:var(--gold);
+  font-weight:700;
+}
+
+.story h3 {
+  font-family:'Playfair Display',serif;
+  font-size:25px;
+  color:var(--navy);
+  font-weight:500;
+  margin:12px 0;
+}
+
+.story p {
+  color:#687282;
+  font-size:13px;
+  line-height:2;
+  margin:10px 0;
+}
+
+.story strong {
+  color:var(--navy);
+  font-weight:600;
+}
+
+/* ACADEMIC DETAILS */
+
+.academic-highlight {
+  margin-top:20px;
+  background:white;
+  border-left:3px solid var(--gold);
+  padding:22px 25px;
+}
+
+.academic-highlight span {
+  display:block;
+  font-size:10px;
+  color:var(--gold);
+  letter-spacing:2px;
+  text-transform:uppercase;
+  font-weight:700;
+}
+
+.academic-highlight strong {
+  display:block;
+  color:var(--navy);
+  font-size:14px;
+  margin-top:12px;
+}
+
+.academic-highlight p {
+  font-size:12px;
+  color:var(--muted);
+  line-height:1.8;
+  margin-bottom:0;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+  position:sticky;
+  top:105px;
+}
+
+.sidebar-card {
+  background:white;
+  border:1px solid var(--line);
+  padding:25px;
+  margin-bottom:17px;
+}
+
+.sidebar-card h3 {
+  color:var(--navy);
+  font-family:'Playfair Display',serif;
+  font-size:21px;
+  font-weight:500;
+  margin:0 0 19px;
+}
+
+.sidebar-label {
+  display:block;
+  color:var(--gold);
+  font-size:9px;
+  font-weight:700;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  margin-top:17px;
+}
+
+.sidebar-value {
+  color:var(--ink);
+  font-size:12px;
+  line-height:1.7;
+  margin-top:5px;
+}
+
+.sidebar-divider {
+  border:0;
+  border-top:1px solid var(--line);
+  margin:19px 0;
+}
+
+.sidebar-links {
+  display:flex;
+  flex-direction:column;
+  gap:13px;
+}
+
+.sidebar-links a {
+  color:var(--muted);
+  font-size:12px;
+  text-decoration:none;
+  transition:.2s;
+}
+
+.sidebar-links a:hover {
+  color:var(--gold);
+}
+
+.sidebar-button {
+  display:block;
+  padding:13px;
+  text-align:center;
+  background:var(--navy);
+  color:white;
+  text-decoration:none;
+  font-size:11px;
+  font-weight:600;
+  margin-top:20px;
+  transition:.2s;
+}
+
+.sidebar-button:hover {
+  background:var(--navy2);
+}
+
+/* INTERESTS */
+
+.interest-section {
+  background:var(--soft);
+  padding:80px 0;
+}
+
+.interest-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px;
+}
+
+.interest-item {
+  padding:25px;
+  background:white;
+  border:1px solid var(--line);
+  transition:transform .25s,border-color .25s;
+}
+
+.interest-item:hover {
+  transform:translateY(-4px);
+  border-color:var(--gold);
+}
+
+.interest-item span {
+  color:var(--gold);
+  font-size:10px;
+  letter-spacing:2px;
+}
+
+.interest-item h3 {
+  font-family:'Playfair Display',serif;
+  color:var(--navy);
+  font-size:21px;
+  font-weight:500;
+  margin:18px 0 10px;
+}
+
+.interest-item p {
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.9;
+  margin:0;
+}
+
+/* COMMUNITY */
+
+.community {
+  padding:70px 0;
+  background:white;
+}
+
+.community-grid {
+  display:grid;
+  grid-template-columns:.8fr 1.2fr;
+  gap:55px;
+  align-items:center;
+}
+
+.community h2 {
+  font-family:'Playfair Display',serif;
+  color:var(--navy);
+  font-size:36px;
+  font-weight:500;
+  line-height:1.3;
+  margin:13px 0;
+}
+
+.community p {
+  color:var(--muted);
+  font-size:13px;
+  line-height:2;
+}
+
+.community-list {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+}
+
+.community-item {
+  background:var(--ivory);
+  padding:19px;
+  border:1px solid var(--line);
+  color:var(--ink);
+  font-size:12px;
+  line-height:1.7;
+}
+
+/* CLOSING */
+
+.closing {
+  padding:65px 0;
+  background:var(--navy);
+  color:white;
+}
+
+.closing-inner {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:30px;
+}
+
+.closing h2 {
+  font-family:'Playfair Display',serif;
+  font-size:35px;
+  font-weight:500;
+  margin:13px 0;
+}
+
+.closing p {
+  color:#D2DAE5;
+  font-size:12px;
+  line-height:1.9;
+  max-width:560px;
+}
+
+.button {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:14px 20px;
+  background:var(--gold);
+  color:var(--navy);
+  text-decoration:none;
+  font-size:11px;
+  font-weight:700;
+  white-space:nowrap;
+  transition:.2s;
+}
+
+.button:hover {
+  background:#C8B477;
+  transform:translateY(-3px);
+}
+
+/* FOOTER */
+
+.site-footer {
+  padding:30px 0;
+  background:#0C182B;
+  color:white;
+}
+
+.footer-inner {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+  flex-wrap:wrap;
+}
+
+.footer-name {
+  font-family:'Playfair Display',serif;
+  font-size:21px;
+}
+
+.footer-subtitle {
+  color:#AAB5C5;
+  font-size:10px;
+  margin-top:6px;
+}
+
+.footer-links {
+  display:flex;
+  flex-wrap:wrap;
+  gap:19px;
+}
+
+.footer-links a {
+  color:#D4DCE7;
+  text-decoration:none;
+  font-size:10px;
+}
+
+.footer-links a:hover {
+  color:#D6BF82;
+}
+
+.footer-bottom {
+  border-top:1px solid #29374D;
+  margin-top:23px;
+  padding-top:17px;
+  color:#8E9BAE;
+  font-size:10px;
+}
+
+/* ANIMATION */
+
+.reveal {
+  opacity:0;
+  transform:translateY(15px);
+  transition:opacity .6s ease,transform .6s ease;
+}
+
+.reveal.visible {
+  opacity:1;
+  transform:translateY(0);
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    scroll-behavior:auto!important;
+    transition:none!important;
+  }
+  .reveal {
+    opacity:1;
+    transform:none;
+  }
+}
+
+/* MOBILE */
+
+@media(max-width:950px) {
+  .nav-links { gap:12px; }
+  .nav-links a { font-size:10px; }
+  .content-layout { grid-template-columns:1fr 260px;gap:35px; }
+}
+
+@media(max-width:760px) {
+  .nav-wrap { min-height:68px; }
+  .menu-toggle { display:block; }
+
+  .nav-links {
+    display:none;
+    position:absolute;
+    top:68px;
+    left:0;
+    right:0;
+    padding:20px 6%;
+    background:var(--ivory);
+    border-bottom:1px solid var(--line);
+    flex-direction:column;
+    align-items:flex-start;
+    gap:17px;
+  }
+
+  .nav-links.open { display:flex; }
+
+  .nav-links a { font-size:13px; }
+
+  .hero-grid,
+  .content-layout,
+  .community-grid {
+    grid-template-columns:1fr;
+  }
+
+  .page-hero { padding:60px 0; }
+
+  .hero-card { max-width:480px; }
+
+  .section { padding:60px 0; }
+
+  .sidebar {
+    position:static;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+  }
+
+  .sidebar-card { margin:0; }
+
+  .interest-grid { grid-template-columns:1fr 1fr; }
+
+  .community-grid { gap:25px; }
+
+  .closing-inner {
+    flex-direction:column;
+    align-items:flex-start;
+  }
+}
+
+@media(max-width:500px) {
+  .page-hero h1 { font-size:43px; }
+
+  .hero-card { padding:27px; }
+
+  .section-heading h2 { font-size:32px; }
+
+  .sidebar,
+  .interest-grid,
+  .community-list {
+    grid-template-columns:1fr;
+  }
+
+  .closing h2 { font-size:31px; }
+
+  .footer-inner {
+    align-items:flex-start;
+    flex-direction:column;
+  }
+}
+</style>
 </head>
+
 <body data-page="about">
+
+<!-- HEADER -->
 
 <header class="site-header">
   <div class="container nav-wrap">
+
     <a class="brand" href="index.html" aria-label="Niloy Jhan home">
-      <span class="brand-mark">NJ</span><span class="brand-name">NILOY JHAN</span>
+      <span class="brand-mark">NJ</span>
+      <span class="brand-name">NILOY JHAN</span>
     </a>
-    <button class="menu-toggle" aria-expanded="false" aria-label="Open navigation">Menu</button>
-    <nav class="nav-links" aria-label="Main navigation">
+
+    <button class="menu-toggle" id="menuToggle"
+      aria-expanded="false" aria-controls="mainNav">
+      Menu
+    </button>
+
+    <nav class="nav-links" id="mainNav" aria-label="Main navigation">
       <a href="index.html" data-page="home">Home</a>
-      <a href="about.html" data-page="about">About</a>
+      <a href="about.html" class="active" data-page="about">About</a>
       <a href="projects.html" data-page="projects">Projects</a>
+      <a href="articles.html">Articles & Publications</a>
       <a href="finance-business.html" data-page="finance">Finance & Business</a>
       <a href="research.html" data-page="research">Research</a>
       <a href="cv.html" data-page="cv">CV & Credentials</a>
       <a href="contact.html" data-page="contact">Contact</a>
     </nav>
+
   </div>
 </header>
 
+
 <main>
 
-<section class="page-hero"><div class="container">
-  <div class="eyebrow">About</div><h1>Understanding business from more than one angle.</h1>
-  <p class="lead">I am Niloy Jhan, a BBA student majoring in Finance and Banking at Shahjalal University of Science and Technology (SUST), Bangladesh. My interests sit at the intersection of finance, technology, global economics and business intelligence.</p>
-</div></section>
-<section class="section"><div class="container content-grid">
-  <div class="prose reveal">
-    <h2>How I think about business</h2>
-    <p>I am interested in how organisations make decisions, how financial systems work and how changes in the global economy reshape commercial opportunities. I often approach a business question by connecting its economic context with financial consequences, operational realities and the role technology can play in understanding it.</p>
-    <p>For example, a disruption to an international trade route is not only a geopolitical event. It can affect freight costs, inventory decisions, production schedules, working capital, margins and investment plans. Understanding those connections is the kind of interdisciplinary problem-solving that motivates me.</p>
-    <h2>Academic foundation</h2>
-    <p>I am pursuing a Bachelor of Business Administration, majoring in Finance and Banking, at Shahjalal University of Science and Technology. My academic exposure includes finance, banking, accounting, economics, management, marketing, international business, business law, research methodology and data analytics.</p>
-    <h2>Learning through application</h2>
-    <p>I value learning that moves beyond definitions. I try to connect concepts with company reports, market developments, research questions and practical projects. My work so far includes academic research and reporting, financial analysis exercises and the independent development of FINPATH AI.</p>
-    <h2>Communication and collaboration</h2>
-    <p>I enjoy presenting ideas, communicating in English, preparing structured reports and working with others to develop solutions. I see clear communication as part of good analysis: an insight is more useful when its reasoning and limitations can be understood by others.</p>
-    <h2>Community involvement</h2>
-    <p>My community activities have included helping with local flood support, tree planting, tutoring children from disadvantaged families and assisting during local Durga Puja celebrations. These experiences are part of my background beyond academic and technical work.</p>
+<!-- INTRODUCTION -->
+
+<section class="page-hero">
+  <div class="container hero-grid">
+
+    <div class="reveal">
+
+      <div class="eyebrow">About me · My background</div>
+
+      <h1>
+        A perspective<br>
+        shaped by <span>curiosity.</span>
+      </h1>
+
+      <p class="hero-description">
+        I am Niloy Jhan, a BBA student majoring in Finance and Banking
+        at Shahjalal University of Science and Technology, Bangladesh.
+        I am interested in understanding how finance, technology
+        and global business connect.
+      </p>
+
+      <div class="hero-rule"></div>
+
+      <p class="hero-description">
+        My approach combines academic learning, independent research,
+        analytical thinking and practical projects.
+      </p>
+
+    </div>
+
+    <div class="hero-card reveal">
+
+      <div class="hero-card-label">
+        MY PROFESSIONAL PERSPECTIVE
+      </div>
+
+      <h2>
+        Understanding the connections behind business decisions.
+      </h2>
+
+      <p>
+        Financial systems, economic developments and emerging
+        technologies are connected. I enjoy exploring those
+        connections and understanding their practical implications.
+      </p>
+
+      <div class="hero-card-line"></div>
+
+      <div class="hero-card-bottom">
+        FINANCE<br>
+        TECHNOLOGY<br>
+        GLOBAL BUSINESS
+      </div>
+
+    </div>
+
   </div>
-  <aside class="sidebar reveal">
-    <div class="sidebar-block"><h3>Academic profile</h3><ul class="list-clean"><li>BBA, Finance and Banking</li><li>Shahjalal University of Science and Technology</li><li>Expected completion: 2027</li><li>Sylhet, Bangladesh (academic institution)</li></ul></div>
-    <div class="sidebar-block"><h3>Working principles</h3><ul class="list-clean"><li>Understand the fundamentals</li><li>Test assumptions against evidence</li><li>Connect disciplines</li><li>Communicate reasoning clearly</li><li>Keep learning through practice</li></ul></div>
-    <div class="sidebar-block"><h3>External profiles</h3><ul class="list-clean"><li><a href="https://www.linkedin.com/in/niloy-jha/" target="_blank" rel="noreferrer">LinkedIn ↗</a></li><li><a href="https://github.com/NiloyJhan" target="_blank" rel="noreferrer">GitHub ↗</a></li><li><a href="https://substack.com/@niloyjhan" target="_blank" rel="noreferrer">Substack ↗</a></li><li><a href="https://x.com/nilujha48519100" target="_blank" rel="noreferrer">X ↗</a></li></ul></div>
-  </aside>
-</div></section>
-<section class="section dark-band"><div class="container"><div class="eyebrow">Professional direction</div><h2>Finance × Technology × Business Intelligence</h2><p class="lead">A finance foundation, an interest in practical technology, and a multidisciplinary perspective on the businesses and economies shaping the world.</p></div></section>
+</section>
+
+
+<!-- BACKGROUND AND STORY -->
+
+<section class="section">
+  <div class="container">
+
+    <div class="section-heading reveal">
+      <div class="eyebrow">My background</div>
+      <h2>Education, thinking and application.</h2>
+      <p>
+        The academic foundation and experiences that shape my
+        interests and approach to professional work.
+      </p>
+    </div>
+
+    <div class="content-layout">
+
+      <div class="main-story">
+
+        <article class="story reveal">
+          <div class="story-number">01 / ACADEMIC FOUNDATION</div>
+          <h3>Building a foundation in finance.</h3>
+
+          <p>
+            I am pursuing a <strong>Bachelor of Business Administration
+            (BBA), majoring in Finance and Banking</strong>, at
+            Shahjalal University of Science and Technology (SUST),
+            Bangladesh.
+          </p>
+
+          <p>
+            My academic exposure includes finance, banking, accounting,
+            economics, management, marketing, international business,
+            business law, research methodology and data analytics.
+          </p>
+
+          <div class="academic-highlight">
+            <span>Academic profile</span>
+            <strong>Shahjalal University of Science and Technology</strong>
+            <p>BBA · Finance and Banking · Expected completion: 2027</p>
+          </div>
+        </article>
+
+
+        <article class="story reveal">
+          <div class="story-number">02 / INTERDISCIPLINARY THINKING</div>
+          <h3>Looking beyond a single discipline.</h3>
+
+          <p>
+            I am interested in how organisations make decisions,
+            how financial systems operate and how developments
+            in the global economy influence businesses.
+          </p>
+
+          <p>
+            I approach business questions by connecting economic
+            conditions with financial consequences, industry
+            developments and the role technology can play in
+            understanding them.
+          </p>
+        </article>
+
+
+        <article class="story reveal">
+          <div class="story-number">03 / LEARNING THROUGH APPLICATION</div>
+          <h3>Turning knowledge into practical work.</h3>
+
+          <p>
+            I value learning that goes beyond theory. I try to connect
+            academic concepts with company reports, market developments,
+            research questions and practical projects.
+          </p>
+
+          <p>
+            My work includes academic research, financial analysis,
+            structured reporting and the independent development
+            of FINPATH AI using Python and Streamlit.
+          </p>
+        </article>
+
+
+        <article class="story reveal">
+          <div class="story-number">04 / COMMUNICATION & COLLABORATION</div>
+          <h3>Making complex ideas understandable.</h3>
+
+          <p>
+            I enjoy presenting ideas, preparing structured reports
+            and working with others to explore problems and develop
+            solutions.
+          </p>
+
+          <p>
+            I consider clear communication an important part of
+            good analysis: conclusions should be understandable,
+            supported by reasoning and presented with their
+            limitations in mind.
+          </p>
+        </article>
+
+      </div>
+
+
+      <!-- SIDEBAR -->
+
+      <aside class="sidebar">
+
+        <div class="sidebar-card reveal">
+
+          <h3>Academic profile</h3>
+
+          <span class="sidebar-label">Degree</span>
+          <div class="sidebar-value">
+            Bachelor of Business Administration
+          </div>
+
+          <span class="sidebar-label">Major</span>
+          <div class="sidebar-value">
+            Finance and Banking
+          </div>
+
+          <span class="sidebar-label">University</span>
+          <div class="sidebar-value">
+            Shahjalal University of Science and Technology
+          </div>
+
+          <span class="sidebar-label">Expected completion</span>
+          <div class="sidebar-value">2027</div>
+
+          <span class="sidebar-label">Academic location</span>
+          <div class="sidebar-value">Sylhet, Bangladesh</div>
+
+          <a href="cv.html" class="sidebar-button">
+            View CV & Credentials →
+          </a>
+
+        </div>
+
+
+        <div class="sidebar-card reveal">
+
+          <h3>Working principles</h3>
+
+          <div class="sidebar-links">
+            <a href="#background">Understand fundamentals</a>
+            <a href="#background">Test assumptions against evidence</a>
+            <a href="#background">Connect different disciplines</a>
+            <a href="#background">Communicate reasoning clearly</a>
+            <a href="#background">Keep learning through practice</a>
+          </div>
+
+        </div>
+
+
+        <div class="sidebar-card reveal">
+
+          <h3>Find me online</h3>
+
+          <div class="sidebar-links">
+
+            <a href="https://www.linkedin.com/in/niloy-jha/"
+               target="_blank" rel="noopener noreferrer">
+              LinkedIn ↗
+            </a>
+
+            <a href="https://github.com/NiloyJhan"
+               target="_blank" rel="noopener noreferrer">
+              GitHub ↗
+            </a>
+
+            <a href="https://substack.com/@niloyjhan"
+               target="_blank" rel="noopener noreferrer">
+              Substack ↗
+            </a>
+
+            <a href="https://x.com/nilujha48519100"
+               target="_blank" rel="noopener noreferrer">
+              X ↗
+            </a>
+
+          </div>
+
+        </div>
+
+      </aside>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- INTERESTS -->
+
+<section class="interest-section">
+  <div class="container">
+
+    <div class="section-heading reveal">
+      <div class="eyebrow">Areas I explore</div>
+      <h2>What drives my curiosity.</h2>
+      <p>
+        My interests extend across connected areas of business,
+        finance and technology.
+      </p>
+    </div>
+
+    <div class="interest-grid">
+
+      <article class="interest-item reveal">
+        <span>01 / FINANCE</span>
+        <h3>Financial Markets</h3>
+        <p>
+          Corporate finance, financial reporting, investment
+          management, banking and company analysis.
+        </p>
+      </article>
+
+      <article class="interest-item reveal">
+        <span>02 / ECONOMICS</span>
+        <h3>Global Economics</h3>
+        <p>
+          International trade, macroeconomics, foreign investment,
+          geopolitics and global business developments.
+        </p>
+      </article>
+
+      <article class="interest-item reveal">
+        <span>03 / TECHNOLOGY</span>
+        <h3>Data & Emerging Technology</h3>
+        <p>
+          Python, data analytics, AI, machine learning
+          and technology-driven business solutions.
+        </p>
+      </article>
+
+    </div>
+
+  </div>
+</section>
+
+
+<!-- COMMUNITY EXPERIENCE -->
+
+<section class="community">
+  <div class="container community-grid">
+
+    <div class="reveal">
+      <div class="eyebrow">Beyond academics</div>
+      <h2>Community and social involvement.</h2>
+    </div>
+
+    <div class="reveal">
+
+      <p>
+        My experiences outside academic and technical work have
+        included participating in local community initiatives
+        and helping others through practical activities.
+      </p>
+
+      <div class="community-list">
+
+        <div class="community-item">
+          Local flood support activities
+        </div>
+
+        <div class="community-item">
+          Tree-planting initiatives
+        </div>
+
+        <div class="community-item">
+          Tutoring children from disadvantaged families
+        </div>
+
+        <div class="community-item">
+          Assistance during local Durga Puja celebrations
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+
+<!-- CLOSING -->
+
+<section class="closing">
+  <div class="container closing-inner">
+
+    <div class="reveal">
+
+      <div class="eyebrow">Looking ahead</div>
+
+      <h2>Always learning. Always exploring.</h2>
+
+      <p>
+        I am interested in opportunities that allow me to apply
+        financial knowledge, analytical thinking and technology
+        to meaningful business and research challenges.
+      </p>
+
+    </div>
+
+    <div class="reveal">
+      <a href="contact.html" class="button">
+        Get in Touch ↗
+      </a>
+    </div>
+
+  </div>
+</section>
 
 </main>
 
+
+<!-- FOOTER -->
+
 <footer class="site-footer">
   <div class="container">
+
     <div class="footer-inner">
-      <div><div class="footer-name">Niloy Jhan</div><div class="small" style="color:#9eabba">Finance × Technology × Business Intelligence</div></div>
-      <div class="footer-links">
-        <a href="https://www.linkedin.com/in/niloy-jha/" target="_blank" rel="noreferrer">LinkedIn</a>
-        <a href="https://github.com/NiloyJhan" target="_blank" rel="noreferrer">GitHub</a>
-        <a href="https://substack.com/@niloyjhan" target="_blank" rel="noreferrer">Substack</a>
-        <a href="https://x.com/nilujha48519100" target="_blank" rel="noreferrer">X</a>
+
+      <div>
+        <div class="footer-name">Niloy Jhan</div>
+        <div class="footer-subtitle">
+          Finance × Technology × Business Intelligence
+        </div>
       </div>
+
+      <div class="footer-links">
+
+        <a href="https://www.linkedin.com/in/niloy-jha/"
+           target="_blank" rel="noopener noreferrer">LinkedIn</a>
+
+        <a href="https://github.com/NiloyJhan"
+           target="_blank" rel="noopener noreferrer">GitHub</a>
+
+        <a href="https://substack.com/@niloyjhan"
+           target="_blank" rel="noopener noreferrer">Substack</a>
+
+        <a href="https://x.com/nilujha48519100"
+           target="_blank" rel="noopener noreferrer">X</a>
+
+        <a href="contact.html">Contact</a>
+
+      </div>
+
     </div>
-    <div class="footer-bottom">© <span data-year></span> Niloy Jhan. Personal portfolio. Built for GitHub Pages.</div>
+
+    <div class="footer-bottom">
+      © <span id="currentYear"></span> Niloy Jhan. All rights reserved.
+    </div>
+
   </div>
 </footer>
 
-<script src="assets/script.js"></script>
+
+<script>
+/* MOBILE NAVIGATION */
+
+const menuToggle = document.getElementById("menuToggle");
+const mainNav = document.getElementById("mainNav");
+
+menuToggle.addEventListener("click", function() {
+  const open = mainNav.classList.toggle("open");
+
+  menuToggle.setAttribute("aria-expanded", String(open));
+  menuToggle.textContent = open ? "Close" : "Menu";
+});
+
+mainNav.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", function() {
+    mainNav.classList.remove("open");
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.textContent = "Menu";
+  });
+});
+
+/* CURRENT YEAR */
+
+document.getElementById("currentYear").textContent =
+  new Date().getFullYear();
+
+/* SCROLL ANIMATIONS */
+
+const revealElements = document.querySelectorAll(".reveal");
+
+if ("IntersectionObserver" in window) {
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold:0.12 });
+
+  revealElements.forEach(element => observer.observe(element));
+
+} else {
+
+  revealElements.forEach(element => element.classList.add("visible"));
+
+}
+</script>
+
 </body>
 </html>
