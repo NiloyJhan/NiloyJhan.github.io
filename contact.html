@@ -1,79 +1,518 @@
+
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Contact — Niloy Jhan, Finance × Technology × Business Intelligence.">
-  <meta name="theme-color" content="#10213d">
-  <title>Contact | Niloy Jhan</title>
-  <link rel="stylesheet" href="assets/styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Contact Niloy Jhan for professional opportunities, research collaborations and business discussions.">
+<meta name="theme-color" content="#10213d">
+<title>Contact | Niloy Jhan</title>
+<link rel="stylesheet" href="assets/styles.css">
+
+<style>
+.contact-hero {
+  background:#10213d;
+  color:white;
+  padding:95px 0 85px;
+  position:relative;
+  overflow:hidden;
+}
+
+.contact-hero:after {
+  content:"NJ";
+  position:absolute;
+  right:7%;
+  top:5%;
+  font-family:Georgia,serif;
+  font-size:clamp(150px,25vw,300px);
+  color:rgba(255,255,255,.035);
+  pointer-events:none;
+}
+
+.contact-hero-inner {
+  position:relative;
+  z-index:1;
+  max-width:780px;
+}
+
+.contact-eyebrow {
+  color:#c4a968;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:3px;
+  text-transform:uppercase;
+}
+
+.contact-hero h1 {
+  font-family:Georgia,serif;
+  font-size:clamp(43px,6vw,70px);
+  font-weight:400;
+  line-height:1.13;
+  margin:22px 0;
+}
+
+.contact-hero h1 span {color:#c4a968}
+
+.contact-hero p {
+  color:#d1d9e4;
+  font-size:14px;
+  line-height:1.9;
+  max-width:650px;
+}
+
+.contact-grid-new {
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  gap:45px;
+  align-items:start;
+}
+
+.contact-heading {
+  font-family:Georgia,serif;
+  color:#10213d;
+  font-size:34px;
+  font-weight:400;
+  margin:0 0 12px;
+}
+
+.contact-intro {
+  color:#747c89;
+  font-size:12px;
+  line-height:1.9;
+  margin-bottom:25px;
+}
+
+.contact-social-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:13px;
+}
+
+.contact-social {
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  min-height:135px;
+  padding:20px;
+  background:white;
+  border:1px solid #e7e4dc;
+  text-decoration:none;
+  transition:transform .25s,border-color .25s,box-shadow .25s;
+}
+
+.contact-social:hover {
+  transform:translateY(-5px);
+  border-color:#b49b58;
+  box-shadow:0 12px 30px rgba(16,33,61,.07);
+}
+
+.social-top {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+.social-icon {
+  width:35px;
+  height:35px;
+  display:grid;
+  place-items:center;
+  background:#f4f2ec;
+  color:#10213d;
+  font-family:Georgia,serif;
+  font-size:16px;
+}
+
+.social-arrow {
+  color:#b49b58;
+  font-size:18px;
+}
+
+.contact-social strong {
+  color:#10213d;
+  font-size:13px;
+  margin-top:18px;
+}
+
+.contact-social small {
+  color:#747c89;
+  font-size:10px;
+  margin-top:5px;
+}
+
+.contact-feature {
+  background:#f7f6f2;
+  padding:32px;
+  border:1px solid #e7e4dc;
+}
+
+.contact-feature h2 {
+  font-family:Georgia,serif;
+  font-size:29px;
+  font-weight:400;
+  color:#10213d;
+  margin:12px 0;
+}
+
+.contact-feature p {
+  color:#747c89;
+  font-size:12px;
+  line-height:1.9;
+}
+
+.contact-opportunity {
+  padding:16px 0;
+  border-bottom:1px solid #e4e0d6;
+}
+
+.contact-opportunity:last-child {border:0}
+
+.contact-opportunity strong {
+  display:block;
+  color:#10213d;
+  font-size:12px;
+  margin-bottom:5px;
+}
+
+.contact-opportunity span {
+  color:#747c89;
+  font-size:11px;
+  line-height:1.7;
+}
+
+.contact-cta {
+  background:#10213d;
+  color:white;
+  padding:55px 35px;
+  text-align:center;
+}
+
+.contact-cta h2 {
+  font-family:Georgia,serif;
+  font-size:36px;
+  font-weight:400;
+  margin:12px 0;
+}
+
+.contact-cta p {
+  color:#d1d9e4;
+  font-size:12px;
+  line-height:1.9;
+  max-width:600px;
+  margin:0 auto 22px;
+}
+
+.contact-cta .btn {
+  display:inline-block;
+}
+
+.contact-note {
+  margin-top:18px;
+  color:#747c89;
+  font-size:10px;
+  line-height:1.8;
+}
+
+@media(max-width:800px) {
+  .contact-grid-new {
+    grid-template-columns:1fr;
+    gap:28px;
+  }
+
+  .contact-hero {padding:65px 0}
+}
+
+@media(max-width:480px) {
+  .contact-social-grid {grid-template-columns:1fr 1fr}
+  .contact-social {padding:14px;min-height:125px}
+  .contact-feature {padding:23px}
+  .contact-cta {padding:40px 20px}
+}
+</style>
 </head>
+
 <body data-page="contact">
 
 <header class="site-header">
   <div class="container nav-wrap">
+
     <a class="brand" href="index.html" aria-label="Niloy Jhan home">
-      <span class="brand-mark">NJ</span><span class="brand-name">NILOY JHAN</span>
+      <span class="brand-mark">NJ</span>
+      <span class="brand-name">NILOY JHAN</span>
     </a>
-    <button class="menu-toggle" aria-expanded="false" aria-label="Open navigation">Menu</button>
+
+    <button class="menu-toggle" aria-expanded="false" aria-label="Open navigation">
+      Menu
+    </button>
+
     <nav class="nav-links" aria-label="Main navigation">
       <a href="index.html" data-page="home">Home</a>
       <a href="about.html" data-page="about">About</a>
       <a href="projects.html" data-page="projects">Projects</a>
+      <a href="articles.html" data-page="articles">Articles & Publications</a>
       <a href="finance-business.html" data-page="finance">Finance & Business</a>
       <a href="research.html" data-page="research">Research</a>
       <a href="cv.html" data-page="cv">CV & Credentials</a>
       <a href="contact.html" data-page="contact">Contact</a>
     </nav>
+
   </div>
 </header>
 
 <main>
 
-<section class="page-hero"><div class="container">
-  <div class="eyebrow">Contact</div><h1>Let's connect around ideas and opportunities.</h1>
-  <p class="lead">I am open to internships and professional opportunities related to finance, business research, analytics, technology and international business.</p>
-</div></section>
-<section class="section"><div class="container contact-grid">
-  <div class="reveal">
-    <h2 style="font-size:32px">Professional links</h2>
-    <div class="contact-item"><span>LinkedIn</span><strong><a href="https://www.linkedin.com/in/niloy-jha/" target="_blank" rel="noreferrer">linkedin.com/in/niloy-jha ↗</a></strong></div>
-    <div class="contact-item"><span>GitHub</span><strong><a href="https://github.com/NiloyJhan" target="_blank" rel="noreferrer">github.com/NiloyJhan ↗</a></strong></div>
-    <div class="contact-item"><span>Substack</span><strong><a href="https://substack.com/@niloyjhan" target="_blank" rel="noreferrer">substack.com/@niloyjhan ↗</a></strong></div>
-    <div class="contact-item"><span>X</span><strong><a href="https://x.com/nilujha48519100" target="_blank" rel="noreferrer">@nilujha48519100 ↗</a></strong></div>
-    <p class="small" style="margin-top:18px">Email address and phone number are intentionally not displayed until you approve which details should be public.</p>
+<!-- HERO -->
+
+<section class="contact-hero">
+  <div class="container contact-hero-inner">
+
+    <div class="contact-eyebrow">CONTACT & PROFESSIONAL NETWORK</div>
+
+    <h1>
+      Good ideas begin<br>
+      with <span>a conversation.</span>
+    </h1>
+
+    <p>
+      I welcome conversations with professionals, researchers,
+      organisations and individuals interested in finance,
+      technology, business intelligence and international business.
+    </p>
+
+    <div class="btn-row" style="margin-top:28px">
+      <a class="btn gold"
+        href="https://www.linkedin.com/in/niloy-jha/"
+        target="_blank"
+        rel="noopener noreferrer">
+        Connect on LinkedIn ↗
+      </a>
+
+      <a class="btn secondary"
+        href="cv.html"
+        style="color:white;border-color:#71809a">
+        Explore My CV
+      </a>
+    </div>
+
   </div>
-  <div class="reveal">
-    <h2 style="font-size:32px">Send a message</h2>
-    <div class="form-note">The form layout is ready, but it is not connected to a submission service yet. Before publishing, create a free form endpoint (for example, Formspree) and add its endpoint to this form. Do not publish a non-working form.</div>
-    <form data-contact-form>
-      <label for="name">Name</label><input id="name" name="name" required placeholder="Your name">
-      <label for="email">Email</label><input id="email" name="email" type="email" required placeholder="you@example.com">
-      <label for="subject">Subject</label><input id="subject" name="subject" placeholder="What would you like to discuss?">
-      <label for="message">Message</label><textarea id="message" name="message" required placeholder="Write your message…"></textarea>
-      <div class="btn-row"><button class="btn" type="submit">Preview form setup</button></div>
-      <p class="small" data-form-status aria-live="polite"></p>
-    </form>
+</section>
+
+
+<!-- CONTACT CONTENT -->
+
+<section class="section">
+  <div class="container contact-grid-new">
+
+    <!-- SOCIAL PROFILES -->
+
+    <div>
+
+      <div class="contact-eyebrow">Find me online</div>
+
+      <h2 class="contact-heading">Professional profiles</h2>
+
+      <p class="contact-intro">
+        Explore my professional background, technical work,
+        research interests and independent writing through
+        the following platforms.
+      </p>
+
+      <div class="contact-social-grid">
+
+        <a class="contact-social"
+          href="https://www.linkedin.com/in/niloy-jha/"
+          target="_blank"
+          rel="noopener noreferrer">
+
+          <div class="social-top">
+            <span class="social-icon">in</span>
+            <span class="social-arrow">↗</span>
+          </div>
+
+          <strong>LinkedIn</strong>
+          <small>Professional networking and opportunities</small>
+
+        </a>
+
+
+        <a class="contact-social"
+          href="https://github.com/NiloyJhan"
+          target="_blank"
+          rel="noopener noreferrer">
+
+          <div class="social-top">
+            <span class="social-icon">GH</span>
+            <span class="social-arrow">↗</span>
+          </div>
+
+          <strong>GitHub</strong>
+          <small>Projects, code and technical exploration</small>
+
+        </a>
+
+
+        <a class="contact-social"
+          href="https://substack.com/@niloyjhan"
+          target="_blank"
+          rel="noopener noreferrer">
+
+          <div class="social-top">
+            <span class="social-icon">S</span>
+            <span class="social-arrow">↗</span>
+          </div>
+
+          <strong>Substack · Legatus</strong>
+          <small>Independent writing and ideas</small>
+
+        </a>
+
+
+        <a class="contact-social"
+          href="https://x.com/nilujha48519100"
+          target="_blank"
+          rel="noopener noreferrer">
+
+          <div class="social-top">
+            <span class="social-icon">X</span>
+            <span class="social-arrow">↗</span>
+          </div>
+
+          <strong>X</strong>
+          <small>Public commentary and discussions</small>
+
+        </a>
+
+      </div>
+
+      <p class="contact-note">
+        My professional profiles provide the current public
+        channels for networking and communication.
+      </p>
+
+    </div>
+
+
+    <!-- COLLABORATION AREAS -->
+
+    <aside class="contact-feature">
+
+      <div class="contact-eyebrow">Areas of interest</div>
+
+      <h2>What can we work on together?</h2>
+
+      <p>
+        I am interested in connecting with people and organisations
+        working across several related disciplines.
+      </p>
+
+      <div class="contact-opportunity">
+        <strong>01. Internships & Career Opportunities</strong>
+        <span>
+          Finance, financial analysis, business analytics,
+          research and international business.
+        </span>
+      </div>
+
+      <div class="contact-opportunity">
+        <strong>02. Research Collaboration</strong>
+        <span>
+          Academic research, economic analysis,
+          financial markets and business studies.
+        </span>
+      </div>
+
+      <div class="contact-opportunity">
+        <strong>03. Technology & Data Projects</strong>
+        <span>
+          Python, data analytics, AI applications,
+          financial technology and automation.
+        </span>
+      </div>
+
+      <div class="contact-opportunity">
+        <strong>04. Business & Industry Discussions</strong>
+        <span>
+          International trade, global economics,
+          corporate strategy and industry developments.
+        </span>
+      </div>
+
+    </aside>
+
   </div>
-</div></section>
+</section>
+
+
+<!-- FINAL CTA -->
+
+<section class="section compact">
+  <div class="container">
+
+    <div class="contact-cta">
+
+      <div class="contact-eyebrow">Let's connect</div>
+
+      <h2>Have an idea or opportunity?</h2>
+
+      <p>
+        Whether it is a professional opportunity,
+        research discussion, collaboration or an interesting
+        business question, I would be glad to connect.
+      </p>
+
+      <a class="btn gold"
+        href="https://www.linkedin.com/in/niloy-jha/"
+        target="_blank"
+        rel="noopener noreferrer">
+        Start a Conversation ↗
+      </a>
+
+    </div>
+
+  </div>
+</section>
 
 </main>
 
+
 <footer class="site-footer">
   <div class="container">
+
     <div class="footer-inner">
-      <div><div class="footer-name">Niloy Jhan</div><div class="small" style="color:#9eabba">Finance × Technology × Business Intelligence</div></div>
-      <div class="footer-links">
-        <a href="https://www.linkedin.com/in/niloy-jha/" target="_blank" rel="noreferrer">LinkedIn</a>
-        <a href="https://github.com/NiloyJhan" target="_blank" rel="noreferrer">GitHub</a>
-        <a href="https://substack.com/@niloyjhan" target="_blank" rel="noreferrer">Substack</a>
-        <a href="https://x.com/nilujha48519100" target="_blank" rel="noreferrer">X</a>
+
+      <div>
+        <div class="footer-name">Niloy Jhan</div>
+        <div class="small" style="color:#9eabba">
+          Finance × Technology × Business Intelligence
+        </div>
       </div>
+
+      <div class="footer-links">
+
+        <a href="https://www.linkedin.com/in/niloy-jha/"
+          target="_blank" rel="noopener noreferrer">LinkedIn</a>
+
+        <a href="https://github.com/NiloyJhan"
+          target="_blank" rel="noopener noreferrer">GitHub</a>
+
+        <a href="https://substack.com/@niloyjhan"
+          target="_blank" rel="noopener noreferrer">Substack</a>
+
+        <a href="https://x.com/nilujha48519100"
+          target="_blank" rel="noopener noreferrer">X</a>
+
+      </div>
+
     </div>
-    <div class="footer-bottom">© <span data-year></span> Niloy Jhan. Personal portfolio. Built for GitHub Pages.</div>
+
+    <div class="footer-bottom">
+      © <span data-year></span> Niloy Jhan. Personal portfolio.
+    </div>
+
   </div>
 </footer>
 
 <script src="assets/script.js"></script>
+
 </body>
 </html>
