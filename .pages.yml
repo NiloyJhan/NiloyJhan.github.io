@@ -1,18 +1,22 @@
 
 media:
   - name: images
-    label: Images
+    label: Images, Graphs & Charts
     input: assets/uploads/images
     output: /assets/uploads/images
     extensions: [jpg, jpeg, png, webp, gif, svg]
 
   - name: documents
-    label: Documents & Presentations
+    label: Documents, Excel & Presentations
     input: assets/uploads/documents
     output: /assets/uploads/documents
-    extensions: [pdf, ppt, pptx, doc, docx, xls, xlsx, csv]
+    extensions: [pdf, ppt, pptx, pptm, doc, docx, xls, xlsx, xlsm, csv, ods, odt, odp, txt]
 
 content:
+  # ==========================================
+  # WEBSITE PAGES
+  # ==========================================
+
   - name: home
     label: Home
     type: file
@@ -48,11 +52,16 @@ content:
     type: file
     path: contact.html
 
+  # ==========================================
+  # ARTICLES & PUBLICATIONS
+  # ==========================================
+
   - name: articles
     label: Articles & Publications
     type: collection
     path: content/articles
     filename: "{year}-{month}-{day}-{primary}.md"
+
     view:
       primary: title
       fields: [title, date, category, published]
@@ -60,36 +69,71 @@ content:
         sort: date
         order: desc
       search: [title, category, tags]
+
     fields:
       - name: title
+        label: Article Title
         type: string
         required: true
+
       - name: date
+        label: Publication Date
         type: date
+
       - name: category
+        label: Category
         type: string
+
       - name: summary
+        label: Short Introduction
         type: text
+
       - name: cover
+        label: Cover Image
         type: image
         options:
           media: images
+
+      - name: gallery
+        label: Additional Images & Graphs
+        type: image
+        options:
+          media: images
+          multiple: true
+
       - name: tags
+        label: Keywords & Tags
         type: string
         list: true
+
+      - name: attachments
+        label: Supporting Files (Excel, PDF, Word, PowerPoint)
+        type: file
+        options:
+          media: documents
+          multiple: true
+
       - name: published
+        label: Publish on Website
         type: boolean
         default: false
+
       - name: body
+        label: Complete Article Content
         type: rich-text
         options:
           media: images
+
+  # ==========================================
+  # RESEARCH & ANALYSIS REPORTS
+  # ==========================================
 
   - name: research-reports
     label: Research & Analysis Reports
     type: collection
     path: content/research
     filename: "{year}-{month}-{day}-{primary}.md"
+
     view:
       primary: title
       fields: [title, date, category, published]
@@ -97,122 +141,252 @@ content:
         sort: date
         order: desc
       search: [title, category]
+
     fields:
       - name: title
+        label: Report Title
         type: string
         required: true
+
       - name: date
+        label: Publication Date
         type: date
+
       - name: category
+        label: Research Category
         type: string
+
       - name: summary
+        label: Executive Summary
         type: text
+
       - name: cover
+        label: Report Cover
         type: image
         options:
           media: images
+
+      - name: gallery
+        label: Figures, Graphs & Charts
+        type: image
+        options:
+          media: images
+          multiple: true
+
       - name: report_file
-        label: Report and supporting files
+        label: Complete Reports & Supporting Files
         type: file
         options:
           media: documents
           multiple: true
+
+      - name: tags
+        label: Research Keywords
+        type: string
+        list: true
+
       - name: published
+        label: Publish on Website
         type: boolean
         default: false
+
       - name: body
+        label: Full Research & Analysis
         type: rich-text
         options:
           media: images
+
+  # ==========================================
+  # BUSINESS CASE STUDIES
+  # ==========================================
 
   - name: case-studies
     label: Business Case Studies
     type: collection
     path: content/case-studies
     filename: "{year}-{month}-{day}-{primary}.md"
+
+    view:
+      primary: title
+      fields: [title, date, industry, published]
+      default:
+        sort: date
+        order: desc
+      search: [title, industry]
+
     fields:
       - name: title
+        label: Case Study Title
         type: string
         required: true
+
       - name: date
+        label: Date
         type: date
+
       - name: industry
+        label: Industry
         type: string
+
       - name: summary
+        label: Case Overview
         type: text
+
       - name: cover
+        label: Cover Image
         type: image
         options:
           media: images
+
+      - name: gallery
+        label: Images, Charts & Figures
+        type: image
+        options:
+          media: images
+          multiple: true
+
       - name: attachments
+        label: Supporting Documents & Data
         type: file
         options:
           media: documents
           multiple: true
+
       - name: published
+        label: Publish on Website
         type: boolean
         default: false
+
       - name: body
+        label: Complete Case Study
         type: rich-text
         options:
           media: images
+
+  # ==========================================
+  # PROJECTS & TECHNICAL WORK
+  # ==========================================
 
   - name: project-library
     label: Projects & Technical Work
     type: collection
     path: content/projects
     filename: "{year}-{month}-{day}-{primary}.md"
+
+    view:
+      primary: title
+      fields: [title, date, category, published]
+      default:
+        sort: date
+        order: desc
+      search: [title, category, tools]
+
     fields:
       - name: title
+        label: Project Title
         type: string
         required: true
+
       - name: date
+        label: Date
         type: date
+
       - name: category
+        label: Project Category
         type: string
+
       - name: tools
+        label: Technologies & Tools
         type: string
         list: true
+
       - name: summary
+        label: Project Overview
         type: text
+
       - name: cover
+        label: Project Cover
         type: image
         options:
           media: images
+
+      - name: gallery
+        label: Project Images & Visualisations
+        type: image
+        options:
+          media: images
+          multiple: true
+
       - name: attachments
+        label: Project Files & Documentation
         type: file
         options:
           media: documents
           multiple: true
+
       - name: published
+        label: Publish on Website
         type: boolean
         default: false
+
       - name: body
+        label: Complete Project Details
         type: rich-text
         options:
           media: images
+
+  # ==========================================
+  # PRESENTATIONS & DOCUMENTS
+  # ==========================================
 
   - name: presentations
     label: Presentations & Documents
     type: collection
     path: content/presentations
     filename: "{year}-{month}-{day}-{primary}.md"
+
+    view:
+      primary: title
+      fields: [title, date, published]
+      default:
+        sort: date
+        order: desc
+      search: [title]
+
     fields:
       - name: title
+        label: Presentation or Document Title
         type: string
         required: true
+
       - name: date
+        label: Publication Date
         type: date
+
       - name: description
+        label: Description
         type: text
+
       - name: preview
+        label: Preview Image
         type: image
         options:
           media: images
+
       - name: presentation_file
+        label: Upload Presentation & Documents
         type: file
         options:
           media: documents
+          multiple: true
+
       - name: published
+        label: Publish on Website
         type: boolean
         default: false
+
+      - name: body
+        label: Additional Description & Details
+        type: rich-text
+        options:
+          media: images
