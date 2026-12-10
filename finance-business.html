@@ -1,81 +1,1502 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Finance & Business — Niloy Jhan, Finance × Technology × Business Intelligence.">
-  <meta name="theme-color" content="#10213d">
-  <title>Finance & Business | Niloy Jhan</title>
-  <link rel="stylesheet" href="assets/styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#14233D">
+<meta name="description" content="Finance, investment, global economics and business analysis by Niloy Jhan.">
+<title>Finance & Business | Niloy Jhan</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --navy:#14233D;
+  --navy2:#203653;
+  --gold:#B49B58;
+  --ivory:#F8F7F3;
+  --white:#FFFFFF;
+  --ink:#263247;
+  --muted:#747C89;
+  --line:#E8E5DD;
+  --soft:#F0EFE9;
+}
+
+* {box-sizing:border-box}
+
+html {
+  scroll-behavior:smooth;
+  scroll-padding-top:100px;
+}
+
+body {
+  margin:0;
+  background:var(--ivory);
+  color:var(--ink);
+  font-family:'DM Sans',sans-serif;
+}
+
+a {color:inherit}
+button {font-family:inherit}
+
+.container {
+  width:min(1160px,89%);
+  margin:auto;
+}
+
+/* NAVIGATION */
+
+.site-header {
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:rgba(248,247,243,.97);
+  border-bottom:1px solid var(--line);
+  backdrop-filter:blur(14px);
+}
+
+.nav-wrap {
+  min-height:76px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+}
+
+.brand {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  color:var(--navy);
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:3px;
+  text-decoration:none;
+}
+
+.brand-mark {
+  width:38px;
+  height:38px;
+  display:grid;
+  place-items:center;
+  border:1px solid var(--gold);
+  border-radius:50%;
+  font-family:'Playfair Display',serif;
+}
+
+.nav-links {
+  display:flex;
+  align-items:center;
+  gap:18px;
+}
+
+.nav-links a {
+  color:var(--muted);
+  text-decoration:none;
+  font-size:10px;
+  transition:.2s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {color:var(--navy)}
+
+.nav-links a.active {
+  border-bottom:2px solid var(--gold);
+  padding-bottom:8px;
+}
+
+.menu-toggle {
+  display:none;
+  padding:9px 13px;
+  background:transparent;
+  border:1px solid var(--line);
+  color:var(--navy);
+  cursor:pointer;
+}
+
+/* HERO */
+
+.eyebrow {
+  color:var(--gold);
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:3px;
+  text-transform:uppercase;
+}
+
+.page-hero {
+  padding:85px 0;
+  background:
+    radial-gradient(circle at 85% 20%,rgba(180,155,88,.11),transparent 30%),
+    var(--ivory);
+  border-bottom:1px solid var(--line);
+}
+
+.hero-grid {
+  display:grid;
+  grid-template-columns:1.15fr .85fr;
+  align-items:center;
+  gap:65px;
+}
+
+.page-hero h1 {
+  font-family:'Playfair Display',serif;
+  color:var(--navy);
+  font-size:clamp(43px,5.5vw,68px);
+  font-weight:500;
+  line-height:1.15;
+  margin:22px 0;
+}
+
+.page-hero h1 span {color:var(--gold)}
+
+.hero-description {
+  max-width:590px;
+  color:var(--muted);
+  font-size:14px;
+  line-height:2;
+}
+
+.hero-buttons {
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-top:28px;
+}
+
+.button {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:14px 20px;
+  background:var(--navy);
+  border:1px solid var(--navy);
+  color:white;
+  text-decoration:none;
+  font-size:11px;
+  font-weight:600;
+  transition:.2s;
+}
+
+.button:hover {
+  background:var(--navy2);
+  transform:translateY(-3px);
+}
+
+.button.outline {
+  background:transparent;
+  color:var(--navy);
+}
+
+.button.outline:hover {background:white}
+
+/* HERO VISUAL */
+
+.hero-visual {
+  min-height:330px;
+  background:var(--navy);
+  padding:35px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  overflow:hidden;
+}
+
+.hero-visual:before {
+  content:"";
+  position:absolute;
+  width:300px;
+  height:300px;
+  border:1px solid rgba(214,191,130,.25);
+  border-radius:50%;
+}
+
+.hero-visual:after {
+  content:"";
+  position:absolute;
+  width:215px;
+  height:215px;
+  border:1px solid rgba(214,191,130,.2);
+  border-radius:50%;
+}
+
+.hero-visual-content {
+  position:relative;
+  z-index:1;
+  text-align:center;
+}
+
+.hero-visual-content strong {
+  display:block;
+  color:white;
+  font-family:'Playfair Display',serif;
+  font-size:35px;
+  font-weight:500;
+}
+
+.hero-visual-content p {
+  color:#D6BF82;
+  font-size:9px;
+  letter-spacing:2px;
+  line-height:2;
+}
+
+.visual-rule {
+  width:50px;
+  height:1px;
+  background:var(--gold);
+  margin:22px auto;
+}
+
+.hero-visual-content small {
+  color:#D2DAE5;
+  font-size:10px;
+  line-height:2;
+}
+
+/* SECTIONS */
+
+.section {padding:80px 0}
+
+.section-heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  gap:30px;
+  margin-bottom:36px;
+}
+
+.section-heading h2 {
+  font-family:'Playfair Display',serif;
+  color:var(--navy);
+  font-size:39px;
+  font-weight:500;
+  margin:12px 0 0;
+}
+
+.section-heading p {
+  max-width:430px;
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.9;
+}
+
+/* FOCUS AREA FILTERS */
+
+.focus-section {background:white}
+
+.filter-area {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:20px;
+  margin-bottom:28px;
+}
+
+.filter-buttons {
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+}
+
+.filter-btn {
+  padding:11px 16px;
+  border:1px solid var(--line);
+  background:transparent;
+  color:var(--muted);
+  font-size:10px;
+  cursor:pointer;
+  transition:.2s;
+}
+
+.filter-btn:hover {
+  border-color:var(--gold);
+  color:var(--navy);
+}
+
+.filter-btn.active {
+  background:var(--navy);
+  color:white;
+  border-color:var(--navy);
+}
+
+.filter-btn:focus-visible,
+.topic-details summary:focus-visible {
+  outline:2px solid var(--gold);
+  outline-offset:3px;
+}
+
+.result-count {
+  color:var(--muted);
+  font-size:10px;
+}
+
+.focus-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:17px;
+}
+
+.focus-card {
+  background:var(--ivory);
+  border:1px solid var(--line);
+  padding:27px;
+  transition:transform .25s,border-color .25s;
+}
+
+.focus-card:hover {
+  transform:translateY(-4px);
+  border-color:var(--gold);
+}
+
+.focus-card[hidden] {display:none}
+
+.card-number {
+  color:var(--gold);
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:2px;
+}
+
+.focus-card h3 {
+  font-family:'Playfair Display',serif;
+  font-size:23px;
+  font-weight:500;
+  line-height:1.35;
+  color:var(--navy);
+  margin:18px 0 10px;
+}
+
+.focus-card > p {
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.9;
+  min-height:68px;
+}
+
+.card-tags {
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+  margin:17px 0;
+}
+
+.tag {
+  padding:6px 9px;
+  background:white;
+  border:1px solid var(--line);
+  color:var(--navy);
+  font-size:9px;
+}
+
+.topic-details {
+  border-top:1px solid var(--line);
+  margin-top:17px;
+}
+
+.topic-details summary {
+  padding:15px 0 3px;
+  color:var(--navy);
+  font-size:11px;
+  font-weight:700;
+  cursor:pointer;
+  list-style:none;
+  display:flex;
+  justify-content:space-between;
+}
+
+.topic-details summary::-webkit-details-marker {display:none}
+
+.topic-details summary:after {
+  content:"+";
+  color:var(--gold);
+  font-size:18px;
+}
+
+.topic-details[open] summary:after {content:"−"}
+
+.topic-details p,
+.topic-details ul {
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.9;
+}
+
+.topic-details ul {padding-left:18px}
+
+.empty-message {
+  display:none;
+  padding:35px;
+  border:1px dashed var(--line);
+  color:var(--muted);
+  text-align:center;
+  font-size:12px;
+}
+
+.empty-message.visible {display:block}
+
+/* ANALYSIS METHOD */
+
+.method-section {
+  background:var(--navy);
+  color:white;
+}
+
+.method-section .section-heading h2 {color:white}
+
+.method-section .section-heading p {color:#D2DAE5}
+
+.method-grid {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:15px;
+}
+
+.method-card {
+  padding:25px 20px;
+  border:1px solid rgba(255,255,255,.18);
+  background:rgba(255,255,255,.035);
+  transition:.2s;
+}
+
+.method-card:hover {
+  border-color:var(--gold);
+  transform:translateY(-4px);
+}
+
+.method-card span {
+  color:#D6BF82;
+  font-size:11px;
+  letter-spacing:2px;
+}
+
+.method-card h3 {
+  color:white;
+  font-family:'Playfair Display',serif;
+  font-size:21px;
+  font-weight:500;
+  margin:17px 0 10px;
+}
+
+.method-card p {
+  color:#D2DAE5;
+  font-size:11px;
+  line-height:1.9;
+  margin:0;
+}
+
+/* TOOLKIT */
+
+.toolkit-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+}
+
+.toolkit-card {
+  padding:28px;
+  background:white;
+  border:1px solid var(--line);
+}
+
+.toolkit-card h3 {
+  font-family:'Playfair Display',serif;
+  color:var(--navy);
+  font-size:23px;
+  font-weight:500;
+  margin:0 0 18px;
+}
+
+.tool-list {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+}
+
+.tool-chip {
+  padding:9px 11px;
+  background:var(--ivory);
+  border:1px solid var(--line);
+  color:var(--ink);
+  font-size:10px;
+}
+
+.tool-note {
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.9;
+  margin-top:25px;
+}
+
+/* PUBLISHING LIBRARY */
+
+.library-section {
+  background:var(--soft);
+}
+
+.library-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:16px;
+}
+
+.library-card {
+  padding:27px;
+  background:white;
+  border:1px solid var(--line);
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+}
+
+.library-card .library-number {
+  color:var(--gold);
+  font-size:10px;
+  letter-spacing:2px;
+}
+
+.library-card h3 {
+  color:var(--navy);
+  font-family:'Playfair Display',serif;
+  font-size:23px;
+  font-weight:500;
+  margin:18px 0 10px;
+}
+
+.library-card p {
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.9;
+  flex:1;
+}
+
+.library-link {
+  display:inline-block;
+  margin-top:15px;
+  color:var(--navy);
+  font-size:11px;
+  font-weight:700;
+  text-decoration:none;
+  border-bottom:1px solid var(--gold);
+  padding-bottom:5px;
+}
+
+.library-link:hover {color:var(--gold)}
+
+/* CLOSING */
+
+.cta {
+  background:var(--navy);
+  padding:65px 0;
+  color:white;
+}
+
+.cta-inner {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:30px;
+}
+
+.cta h2 {
+  font-family:'Playfair Display',serif;
+  font-size:36px;
+  font-weight:500;
+  margin:12px 0;
+}
+
+.cta p {
+  max-width:550px;
+  color:#D2DAE5;
+  font-size:12px;
+  line-height:1.9;
+}
+
+.cta .button {
+  background:var(--gold);
+  border-color:var(--gold);
+  color:var(--navy);
+  white-space:nowrap;
+}
+
+/* FOOTER */
+
+.site-footer {
+  background:#0C182B;
+  color:white;
+  padding:30px 0;
+}
+
+.footer-inner {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+  flex-wrap:wrap;
+}
+
+.footer-name {
+  font-family:'Playfair Display',serif;
+  font-size:21px;
+}
+
+.footer-subtitle {
+  color:#AAB5C5;
+  font-size:10px;
+  margin-top:6px;
+}
+
+.footer-links {
+  display:flex;
+  flex-wrap:wrap;
+  gap:19px;
+}
+
+.footer-links a {
+  color:#D4DCE7;
+  text-decoration:none;
+  font-size:10px;
+}
+
+.footer-links a:hover {color:#D6BF82}
+
+.footer-bottom {
+  border-top:1px solid #29374D;
+  margin-top:23px;
+  padding-top:17px;
+  color:#8E9BAE;
+  font-size:10px;
+}
+
+/* ANIMATION */
+
+.reveal {
+  opacity:0;
+  transform:translateY(15px);
+  transition:opacity .6s ease,transform .6s ease;
+}
+
+.reveal.visible {
+  opacity:1;
+  transform:translateY(0);
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    scroll-behavior:auto!important;
+    transition:none!important;
+  }
+  .reveal {
+    opacity:1;
+    transform:none;
+  }
+}
+
+/* RESPONSIVE */
+
+@media(max-width:950px) {
+  .nav-links {gap:11px}
+  .nav-links a {font-size:9px}
+  .focus-grid {grid-template-columns:repeat(2,1fr)}
+  .method-grid {grid-template-columns:repeat(2,1fr)}
+}
+
+@media(max-width:760px) {
+  .nav-wrap {min-height:68px}
+  .menu-toggle {display:block}
+
+  .nav-links {
+    display:none;
+    position:absolute;
+    top:68px;
+    left:0;
+    right:0;
+    padding:20px 6%;
+    background:var(--ivory);
+    border-bottom:1px solid var(--line);
+    flex-direction:column;
+    align-items:flex-start;
+    gap:17px;
+  }
+
+  .nav-links.open {display:flex}
+  .nav-links a {font-size:13px}
+
+  .hero-grid {grid-template-columns:1fr}
+  .page-hero {padding:60px 0}
+  .hero-visual {min-height:250px}
+  .section {padding:60px 0}
+
+  .section-heading {display:block}
+  .section-heading p {margin-top:15px}
+
+  .toolkit-grid,
+  .library-grid {grid-template-columns:1fr 1fr}
+
+  .cta-inner {
+    flex-direction:column;
+    align-items:flex-start;
+  }
+}
+
+@media(max-width:500px) {
+  .page-hero h1 {font-size:43px}
+  .section-heading h2 {font-size:33px}
+  .focus-grid,
+  .method-grid,
+  .toolkit-grid,
+  .library-grid {grid-template-columns:1fr}
+
+  .filter-area {
+    align-items:flex-start;
+    flex-direction:column;
+  }
+
+  .footer-inner {
+    align-items:flex-start;
+    flex-direction:column;
+  }
+}
+</style>
 </head>
+
 <body data-page="finance">
+
+<!-- NAVIGATION -->
 
 <header class="site-header">
   <div class="container nav-wrap">
-    <a class="brand" href="index.html" aria-label="Niloy Jhan home">
-      <span class="brand-mark">NJ</span><span class="brand-name">NILOY JHAN</span>
+
+    <a class="brand" href="index.html">
+      <span class="brand-mark">NJ</span>
+      <span>NILOY JHAN</span>
     </a>
-    <button class="menu-toggle" aria-expanded="false" aria-label="Open navigation">Menu</button>
-    <nav class="nav-links" aria-label="Main navigation">
-      <a href="index.html" data-page="home">Home</a>
-      <a href="about.html" data-page="about">About</a>
-      <a href="projects.html" data-page="projects">Projects</a>
-      <a href="finance-business.html" data-page="finance">Finance & Business</a>
-      <a href="research.html" data-page="research">Research</a>
-      <a href="cv.html" data-page="cv">CV & Credentials</a>
-      <a href="contact.html" data-page="contact">Contact</a>
+
+    <button class="menu-toggle" id="menuToggle"
+      aria-expanded="false" aria-controls="mainNav">
+      Menu
+    </button>
+
+    <nav class="nav-links" id="mainNav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="projects.html">Projects</a>
+      <a href="articles.html">Articles & Publications</a>
+      <a href="finance-business.html" class="active">Finance & Business</a>
+      <a href="research.html">Research</a>
+      <a href="cv.html">CV & Credentials</a>
+      <a href="contact.html">Contact</a>
     </nav>
+
   </div>
 </header>
 
+
 <main>
 
-<section class="page-hero"><div class="container">
-  <div class="eyebrow">Finance & business intelligence</div><h1>Following the connections behind business performance.</h1>
-  <p class="lead">I am interested in how financial decisions, market forces, economic developments and industry conditions shape the performance of organisations.</p>
-</div></section>
-<section class="section"><div class="container">
-  <div class="grid-2">
-    <article class="card reveal"><div class="number">01 / CORPORATE FINANCE</div><h3>Financial performance and decisions</h3><p>Capital allocation, financial statements, profitability, liquidity, working capital, investment decisions and corporate financial strategy.</p></article>
-    <article class="card reveal"><div class="number">02 / INVESTMENT</div><h3>Equity and investment research</h3><p>Business-model analysis, financial statement interpretation, valuation concepts, market behaviour, risk and evidence-based investment reasoning.</p></article>
-    <article class="card reveal"><div class="number">03 / MACROECONOMICS</div><h3>Markets and economic conditions</h3><p>Interest rates, inflation, monetary policy, foreign exchange, commodities, international capital flows and their business implications.</p></article>
-    <article class="card reveal"><div class="number">04 / GLOBAL BUSINESS</div><h3>Trade, geopolitics and industry</h3><p>International trade, supply chains, energy markets, industrial economics, geopolitical risk and multinational corporate strategy.</p></article>
+<!-- HERO -->
+
+<section class="page-hero">
+  <div class="container hero-grid">
+
+    <div class="reveal">
+
+      <div class="eyebrow">Finance · Economics · Global Business</div>
+
+      <h1>
+        Understanding<br>
+        the forces behind<br>
+        <span>business.</span>
+      </h1>
+
+      <p class="hero-description">
+        I explore how financial decisions, market forces,
+        economic developments and industry conditions
+        influence organisations and the global business environment.
+      </p>
+
+      <p class="hero-description">
+        This section brings together my interests in financial
+        analysis, investment research, macroeconomics,
+        international trade and business strategy.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="#focus-areas" class="button">Explore Focus Areas ↓</a>
+        <a href="research.html" class="button outline">Research Library ↗</a>
+      </div>
+
+    </div>
+
+    <div class="hero-visual reveal">
+      <div class="hero-visual-content">
+        <strong>FINANCE</strong>
+        <p>MARKETS · ECONOMICS · STRATEGY</p>
+        <div class="visual-rule"></div>
+        <small>
+          Capital and markets.<br>
+          Companies and industries.<br>
+          Economies and global connections.
+        </small>
+      </div>
+    </div>
+
   </div>
-</div></section>
-<section class="section dark-band"><div class="container grid-2">
-  <div><div class="eyebrow">How I approach a question</div><h2>From event to business consequence.</h2><p>I am interested in tracing how an external development moves through markets, industries and company decisions — while separating observed facts from assumptions and possible scenarios.</p></div>
-  <div>
-    <div class="pillar"><div class="pillar-no">01</div><div><h3>Understand the event</h3><p>Identify what changed, the relevant actors and the available evidence.</p></div></div>
-    <div class="pillar"><div class="pillar-no">02</div><div><h3>Trace the economic channels</h3><p>Consider prices, costs, demand, trade, financing and operational effects.</p></div></div>
-    <div class="pillar"><div class="pillar-no">03</div><div><h3>Examine company exposure</h3><p>Ask which business models, industries and financial measures may be affected.</p></div></div>
-    <div class="pillar"><div class="pillar-no">04</div><div><h3>Explain uncertainty</h3><p>Show the reasoning, limitations and evidence that would change the conclusion.</p></div></div>
+</section>
+
+
+<!-- FOCUS AREAS -->
+
+<section class="section focus-section" id="focus-areas">
+  <div class="container">
+
+    <div class="section-heading reveal">
+      <div>
+        <div class="eyebrow">Areas of exploration</div>
+        <h2>Finance meets the wider economy.</h2>
+      </div>
+
+      <p>
+        Explore the subjects I study, investigate and write about.
+        Each area can connect to detailed articles, reports
+        and analytical projects.
+      </p>
+    </div>
+
+
+    <!-- FILTERS -->
+
+    <div class="filter-area reveal">
+
+      <div class="filter-buttons">
+
+        <button class="filter-btn active"
+          data-filter="all" aria-pressed="true">
+          All Areas
+        </button>
+
+        <button class="filter-btn"
+          data-filter="finance" aria-pressed="false">
+          Finance
+        </button>
+
+        <button class="filter-btn"
+          data-filter="investment" aria-pressed="false">
+          Investment
+        </button>
+
+        <button class="filter-btn"
+          data-filter="economics" aria-pressed="false">
+          Economics
+        </button>
+
+        <button class="filter-btn"
+          data-filter="global" aria-pressed="false">
+          Global Business
+        </button>
+
+      </div>
+
+      <div class="result-count" id="resultCount" aria-live="polite">
+        Showing 6 areas
+      </div>
+
+    </div>
+
+
+    <div class="focus-grid" id="focusGrid">
+
+
+      <!-- 01 CORPORATE FINANCE -->
+
+      <article class="focus-card reveal" data-category="finance">
+
+        <div class="card-number">01 / CORPORATE FINANCE</div>
+
+        <h3>Corporate Finance & Financial Management</h3>
+
+        <p>
+          Exploring how organisations manage capital,
+          allocate resources and make financial decisions.
+        </p>
+
+        <div class="card-tags">
+          <span class="tag">Capital Allocation</span>
+          <span class="tag">Working Capital</span>
+          <span class="tag">Corporate Finance</span>
+        </div>
+
+        <details class="topic-details">
+          <summary>Explore this area</summary>
+          <p>Areas of interest include:</p>
+          <ul>
+            <li>Capital budgeting and investment decisions</li>
+            <li>Working capital management</li>
+            <li>Cost of capital and financing choices</li>
+            <li>Profitability and financial performance</li>
+            <li>Corporate financial strategy</li>
+          </ul>
+        </details>
+
+      </article>
+
+
+      <!-- 02 FINANCIAL STATEMENTS -->
+
+      <article class="focus-card reveal" data-category="finance">
+
+        <div class="card-number">02 / FINANCIAL REPORTING</div>
+
+        <h3>Company Financial Statement Analysis</h3>
+
+        <p>
+          Examining company performance through financial
+          statements, accounting information and financial ratios.
+        </p>
+
+        <div class="card-tags">
+          <span class="tag">IAS / IFRS</span>
+          <span class="tag">Ratio Analysis</span>
+          <span class="tag">Excel</span>
+        </div>
+
+        <details class="topic-details">
+          <summary>Explore this area</summary>
+          <p>Areas of interest include:</p>
+          <ul>
+            <li>Income statement analysis</li>
+            <li>Balance sheet analysis</li>
+            <li>Cash flow analysis</li>
+            <li>Profitability and liquidity ratios</li>
+            <li>Accounting standards and disclosures</li>
+            <li>Company performance comparisons</li>
+          </ul>
+        </details>
+
+      </article>
+
+
+      <!-- 03 INVESTMENT -->
+
+      <article class="focus-card reveal" data-category="investment">
+
+        <div class="card-number">03 / INVESTMENT</div>
+
+        <h3>Investment & Financial Markets</h3>
+
+        <p>
+          Exploring equity markets, investment principles,
+          company valuation, financial instruments and risk.
+        </p>
+
+        <div class="card-tags">
+          <span class="tag">Equity Research</span>
+          <span class="tag">Valuation</span>
+          <span class="tag">Risk</span>
+        </div>
+
+        <details class="topic-details">
+          <summary>Explore this area</summary>
+          <p>Areas of interest include:</p>
+          <ul>
+            <li>Equity market developments</li>
+            <li>Investment and portfolio management</li>
+            <li>Business valuation concepts</li>
+            <li>Risk and return</li>
+            <li>Financial market behaviour</li>
+            <li>IPO and capital market developments</li>
+          </ul>
+        </details>
+
+      </article>
+
+
+      <!-- 04 MACROECONOMICS -->
+
+      <article class="focus-card reveal" data-category="economics">
+
+        <div class="card-number">04 / MACROECONOMICS</div>
+
+        <h3>Macroeconomic Analysis</h3>
+
+        <p>
+          Understanding the economic forces that influence
+          financial markets, businesses and national economies.
+        </p>
+
+        <div class="card-tags">
+          <span class="tag">Inflation</span>
+          <span class="tag">Interest Rates</span>
+          <span class="tag">Monetary Policy</span>
+        </div>
+
+        <details class="topic-details">
+          <summary>Explore this area</summary>
+          <p>Areas of interest include:</p>
+          <ul>
+            <li>Inflation and purchasing power</li>
+            <li>Monetary and fiscal policy</li>
+            <li>Interest rate developments</li>
+            <li>Foreign exchange markets</li>
+            <li>Economic growth and employment</li>
+            <li>International capital flows</li>
+          </ul>
+        </details>
+
+      </article>
+
+
+      <!-- 05 INTERNATIONAL BUSINESS -->
+
+      <article class="focus-card reveal" data-category="global economics">
+
+        <div class="card-number">05 / INTERNATIONAL BUSINESS</div>
+
+        <h3>International Trade & FDI</h3>
+
+        <p>
+          Examining cross-border commerce, foreign investment,
+          trade relationships and the changing global economy.
+        </p>
+
+        <div class="card-tags">
+          <span class="tag">International Trade</span>
+          <span class="tag">FDI</span>
+          <span class="tag">Supply Chains</span>
+        </div>
+
+        <details class="topic-details">
+          <summary>Explore this area</summary>
+          <p>Areas of interest include:</p>
+          <ul>
+            <li>International trade and trade policy</li>
+            <li>Foreign direct investment</li>
+            <li>Global supply chains</li>
+            <li>Trade agreements and economic integration</li>
+            <li>Multinational corporations</li>
+            <li>Emerging markets</li>
+          </ul>
+        </details>
+
+      </article>
+
+
+      <!-- 06 STRATEGY AND INDUSTRY -->
+
+      <article class="focus-card reveal" data-category="global">
+
+        <div class="card-number">06 / STRATEGY & INDUSTRY</div>
+
+        <h3>Business Strategy & Industry Analysis</h3>
+
+        <p>
+          Understanding competition, business models,
+          industry structures and the strategic decisions
+          that shape organisations.
+        </p>
+
+        <div class="card-tags">
+          <span class="tag">Business Strategy</span>
+          <span class="tag">Industry Research</span>
+          <span class="tag">Geopolitics</span>
+        </div>
+
+        <details class="topic-details">
+          <summary>Explore this area</summary>
+          <p>Areas of interest include:</p>
+          <ul>
+            <li>Industry structure and competition</li>
+            <li>Corporate strategy</li>
+            <li>Business model analysis</li>
+            <li>Geopolitical business risks</li>
+            <li>Technology and industry transformation</li>
+            <li>Global corporate developments</li>
+          </ul>
+        </details>
+
+      </article>
+
+    </div>
+
+    <div class="empty-message" id="emptyMessage">
+      No areas found in this category.
+    </div>
+
   </div>
-</div></section>
-<section class="section"><div class="container">
-  <div class="eyebrow">Tools and methods</div><h2>Analytical toolkit</h2>
-  <div class="skill-group"><h3>Financial analysis</h3><div class="skill-list"><span class="skill-chip">Financial statement analysis</span><span class="skill-chip">Ratio analysis</span><span class="skill-chip">Financial modelling</span><span class="skill-chip">Investment fundamentals</span></div></div>
-  <div class="skill-group"><h3>Data and statistics</h3><div class="skill-list"><span class="skill-chip">Microsoft Excel</span><span class="skill-chip">SPSS</span><span class="skill-chip">Python</span><span class="skill-chip">SQL</span><span class="skill-chip">Power BI</span></div></div>
-  <div class="skill-group"><h3>Communication</h3><div class="skill-list"><span class="skill-chip">PowerPoint</span><span class="skill-chip">Research reports</span><span class="skill-chip">Presentations</span><span class="skill-chip">Analytical writing</span></div></div>
-  <p class="small">Tools are listed as areas of use or development, not as claims of expert-level proficiency. Specific proficiency descriptions will be verified before publication.</p>
-</div></section>
+</section>
+
+
+<!-- ANALYTICAL METHOD -->
+
+<section class="section method-section">
+  <div class="container">
+
+    <div class="section-heading reveal">
+      <div>
+        <div class="eyebrow">Analytical framework</div>
+        <h2>From global events to business consequences.</h2>
+      </div>
+
+      <p>
+        My preferred approach is to connect the event,
+        its economic channels, company exposure and
+        supporting evidence.
+      </p>
+    </div>
+
+    <div class="method-grid">
+
+      <article class="method-card reveal">
+        <span>01</span>
+        <h3>Understand the event</h3>
+        <p>
+          Identify what happened, the relevant actors,
+          the timeline and the available evidence.
+        </p>
+      </article>
+
+      <article class="method-card reveal">
+        <span>02</span>
+        <h3>Trace the impact</h3>
+        <p>
+          Examine the possible effects on prices,
+          costs, demand, trade, financing and markets.
+        </p>
+      </article>
+
+      <article class="method-card reveal">
+        <span>03</span>
+        <h3>Examine businesses</h3>
+        <p>
+          Consider how industries, company strategies
+          and financial performance may be affected.
+        </p>
+      </article>
+
+      <article class="method-card reveal">
+        <span>04</span>
+        <h3>Evaluate evidence</h3>
+        <p>
+          Distinguish established facts from assumptions,
+          scenarios and uncertainties.
+        </p>
+      </article>
+
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ANALYTICAL TOOLKIT -->
+
+<section class="section">
+  <div class="container">
+
+    <div class="section-heading reveal">
+      <div>
+        <div class="eyebrow">Tools & methods</div>
+        <h2>My analytical toolkit.</h2>
+      </div>
+
+      <p>
+        A combination of financial knowledge, quantitative
+        tools, data analysis and professional communication.
+      </p>
+    </div>
+
+    <div class="toolkit-grid">
+
+      <article class="toolkit-card reveal">
+        <h3>Financial Analysis</h3>
+        <div class="tool-list">
+          <span class="tool-chip">Financial Statements</span>
+          <span class="tool-chip">Ratio Analysis</span>
+          <span class="tool-chip">Financial Modelling</span>
+          <span class="tool-chip">Investment Fundamentals</span>
+          <span class="tool-chip">Corporate Finance</span>
+        </div>
+      </article>
+
+      <article class="toolkit-card reveal">
+        <h3>Data & Technology</h3>
+        <div class="tool-list">
+          <span class="tool-chip">Excel</span>
+          <span class="tool-chip">Python</span>
+          <span class="tool-chip">SPSS</span>
+          <span class="tool-chip">SQL</span>
+          <span class="tool-chip">Power BI</span>
+          <span class="tool-chip">Git & GitHub</span>
+        </div>
+      </article>
+
+      <article class="toolkit-card reveal">
+        <h3>Research & Communication</h3>
+        <div class="tool-list">
+          <span class="tool-chip">Research Methodology</span>
+          <span class="tool-chip">Statistical Analysis</span>
+          <span class="tool-chip">PowerPoint</span>
+          <span class="tool-chip">Analytical Writing</span>
+          <span class="tool-chip">Presentations</span>
+          <span class="tool-chip">Reporting</span>
+        </div>
+      </article>
+
+    </div>
+
+    <p class="tool-note">
+      These represent my areas of use and development.
+      Specific proficiency levels and project applications
+      should be assessed from the corresponding work samples.
+    </p>
+
+  </div>
+</section>
+
+
+<!-- PUBLICATION AND ANALYSIS LIBRARY -->
+
+<section class="section library-section">
+  <div class="container">
+
+    <div class="section-heading reveal">
+      <div>
+        <div class="eyebrow">Knowledge & publications</div>
+        <h2>Explore my analytical work.</h2>
+      </div>
+
+      <p>
+        Articles, reports, financial analysis and research
+        will be organised into dedicated libraries.
+      </p>
+    </div>
+
+    <div class="library-grid">
+
+      <article class="library-card reveal">
+        <span class="library-number">01 / WRITING</span>
+        <h3>Articles & Publications</h3>
+        <p>
+          Full-length articles, independent writing,
+          economic commentary and business perspectives.
+        </p>
+        <a href="articles.html" class="library-link">
+          Explore publications →
+        </a>
+      </article>
+
+      <article class="library-card reveal">
+        <span class="library-number">02 / RESEARCH</span>
+        <h3>Research & Analysis</h3>
+        <p>
+          Research reports, methodologies, findings,
+          analytical documents and supporting materials.
+        </p>
+        <a href="research.html" class="library-link">
+          Explore research →
+        </a>
+      </article>
+
+      <article class="library-card reveal">
+        <span class="library-number">03 / PROJECTS</span>
+        <h3>Projects & Case Studies</h3>
+        <p>
+          Practical projects, company analysis,
+          financial exercises and business case studies.
+        </p>
+        <a href="projects.html" class="library-link">
+          Explore projects →
+        </a>
+      </article>
+
+    </div>
+
+  </div>
+</section>
+
+
+<!-- CONTACT -->
+
+<section class="cta">
+  <div class="container cta-inner">
+
+    <div class="reveal">
+      <div class="eyebrow">Professional opportunities</div>
+
+      <h2>Let's connect through ideas.</h2>
+
+      <p>
+        I am interested in research, financial analysis,
+        international business and opportunities that
+        connect finance with technology.
+      </p>
+    </div>
+
+    <div class="reveal">
+      <a href="contact.html" class="button">
+        Get in Touch ↗
+      </a>
+    </div>
+
+  </div>
+</section>
 
 </main>
 
+
+<!-- FOOTER -->
+
 <footer class="site-footer">
   <div class="container">
+
     <div class="footer-inner">
-      <div><div class="footer-name">Niloy Jhan</div><div class="small" style="color:#9eabba">Finance × Technology × Business Intelligence</div></div>
-      <div class="footer-links">
-        <a href="https://www.linkedin.com/in/niloy-jha/" target="_blank" rel="noreferrer">LinkedIn</a>
-        <a href="https://github.com/NiloyJhan" target="_blank" rel="noreferrer">GitHub</a>
-        <a href="https://substack.com/@niloyjhan" target="_blank" rel="noreferrer">Substack</a>
-        <a href="https://x.com/nilujha48519100" target="_blank" rel="noreferrer">X</a>
+
+      <div>
+        <div class="footer-name">Niloy Jhan</div>
+        <div class="footer-subtitle">
+          Finance × Technology × Business Intelligence
+        </div>
       </div>
+
+      <div class="footer-links">
+        <a href="https://www.linkedin.com/in/niloy-jha/"
+           target="_blank" rel="noopener noreferrer">LinkedIn</a>
+
+        <a href="https://github.com/NiloyJhan"
+           target="_blank" rel="noopener noreferrer">GitHub</a>
+
+        <a href="https://substack.com/@niloyjhan"
+           target="_blank" rel="noopener noreferrer">Substack</a>
+
+        <a href="https://x.com/nilujha48519100"
+           target="_blank" rel="noopener noreferrer">X</a>
+
+        <a href="contact.html">Contact</a>
+      </div>
+
     </div>
-    <div class="footer-bottom">© <span data-year></span> Niloy Jhan. Personal portfolio. Built for GitHub Pages.</div>
+
+    <div class="footer-bottom">
+      © <span id="currentYear"></span> Niloy Jhan. All rights reserved.
+    </div>
+
   </div>
 </footer>
 
-<script src="assets/script.js"></script>
+
+<script>
+
+/* MOBILE NAVIGATION */
+
+const menuToggle = document.getElementById("menuToggle");
+const mainNav = document.getElementById("mainNav");
+
+menuToggle.addEventListener("click", function() {
+  const open = mainNav.classList.toggle("open");
+
+  menuToggle.setAttribute("aria-expanded", String(open));
+  menuToggle.textContent = open ? "Close" : "Menu";
+});
+
+mainNav.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", function() {
+    mainNav.classList.remove("open");
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.textContent = "Menu";
+  });
+});
+
+
+/* INTERACTIVE TOPIC FILTERS */
+
+const filterButtons = document.querySelectorAll(".filter-btn");
+const focusCards = document.querySelectorAll(".focus-card");
+const resultCount = document.getElementById("resultCount");
+const emptyMessage = document.getElementById("emptyMessage");
+
+function filterAreas(category) {
+
+  let visibleCount = 0;
+
+  focusCards.forEach(card => {
+
+    const categories = card.dataset.category.split(" ");
+
+    const matches =
+      category === "all" || categories.includes(category);
+
+    card.hidden = !matches;
+
+    if (matches) visibleCount++;
+
+  });
+
+  resultCount.textContent =
+    `Showing ${visibleCount} ${visibleCount === 1 ? "area" : "areas"}`;
+
+  emptyMessage.classList.toggle("visible", visibleCount === 0);
+}
+
+filterButtons.forEach(button => {
+
+  button.addEventListener("click", function() {
+
+    filterButtons.forEach(item => {
+      item.classList.remove("active");
+      item.setAttribute("aria-pressed", "false");
+    });
+
+    button.classList.add("active");
+    button.setAttribute("aria-pressed", "true");
+
+    filterAreas(button.dataset.filter);
+
+  });
+
+});
+
+
+/* CURRENT YEAR */
+
+document.getElementById("currentYear").textContent =
+  new Date().getFullYear();
+
+
+/* SCROLL ANIMATIONS */
+
+const revealElements = document.querySelectorAll(".reveal");
+
+if ("IntersectionObserver" in window) {
+
+  const observer = new IntersectionObserver(entries => {
+
+    entries.forEach(entry => {
+
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        observer.unobserve(entry.target);
+      }
+
+    });
+
+  }, {threshold:0.12});
+
+  revealElements.forEach(element => observer.observe(element));
+
+} else {
+
+  revealElements.forEach(element => {
+    element.classList.add("visible");
+  });
+
+}
+
+</script>
+
 </body>
 </html>
